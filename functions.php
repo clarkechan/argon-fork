@@ -2623,7 +2623,7 @@ add_shortcode('checkbox','shortcode_checkbox');
 function shortcode_checkbox($attr,$content=""){
 	$content = shortcode_content_preprocess($attr, $content);
 	$checked = isset( $attr['checked'] ) ? $attr['checked'] : 'false';
-	$inline = isset($attr['inline']) ? $attr['checked'] : 'false';
+	$inline = isset($attr['inline']) ? $attr['inline'] : 'false';
 	$out = "<div class='shortcode-todo custom-control custom-checkbox";
 	if ($inline == 'true'){
 		$out .= " inline";
