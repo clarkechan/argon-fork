@@ -9,22 +9,18 @@ function theme_slug_setup() {
 }
 add_action('after_setup_theme','theme_slug_setup');
 
-// 修改 CSP 头部以允许 vendor 库使用 eval (highlight.js, argon_js_merged.js 等需要)
-function argon_modify_csp_header($headers) {
-	if (isset($headers['Content-Security-Policy'])) {
-		// 如果已有 CSP，在 script-src 中添加 'unsafe-eval'
-		$csp = $headers['Content-Security-Policy'];
-		if (strpos($csp, 'script-src') !== false) {
-			$headers['Content-Security-Policy'] = preg_replace(
-				'/(script-src[^;]*?)([;\s]|$)/',
-				'$1 \'unsafe-eval\'$2',
-				$csp
-			);
-		}
-	}
-	return $headers;
+// 修改 CSP 以允许 vendor 库使用 eval (highlight.js, argon_js_merged.js 等需要)
+// 方法1: 通过响应头
+function argon_modify_csp_header() {
+	header("Content-Security-Policy: script-src 'self' 'unsafe-inline' 'unsafe-eval' https: http:; style-src 'self' 'unsafe-inline' https: http:; img-src 'self' data: https: http:;");
 }
-add_filter('wp_headers', 'argon_modify_csp_header', 10, 1);
+add_action('send_headers', 'argon_modify_csp_header', 1);
+
+// 方法2: 通过 meta 标签（作为后备）
+function argon_add_csp_meta() {
+	echo '<meta http-equiv="Content-Security-Policy" content="script-src \'self\' \'unsafe-inline\' \'unsafe-eval\' https: http:; style-src \'self\' \'unsafe-inline\' https: http:; img-src \'self\' data: https: http:;">' . "\n";
+}
+add_action('wp_head', 'argon_add_csp_meta', 1);
 
 $argon_version = !(wp_get_theme() -> Template) ? wp_get_theme() -> Version : wp_get_theme(wp_get_theme() -> Template) -> Version;
 $GLOBALS['theme_version'] = $argon_version;
