@@ -1692,7 +1692,24 @@ function pin_comment(){
 			'msg' => __('您没有权限进行此操作', 'argon')
 		)));
 	}
-	$id = $_POST["id"];
+
+	// 检查必要参数
+	if (!isset($_POST["id"]) || !isset($_POST["pinned"]) || !isset($_POST['nonce'])){
+		exit(json_encode(array(
+			'status' => 'failed',
+			'msg' => __('缺少必要参数', 'argon')
+		)));
+	}
+
+	// 验证 nonce
+	if (!wp_verify_nonce($_POST['nonce'], 'argon_pin_comment_nonce')){
+		exit(json_encode(array(
+			'status' => 'failed',
+			'msg' => __('安全验证失败', 'argon')
+		)));
+	}
+
+	$id = intval($_POST["id"]);
 	$newPinnedStat = $_POST["pinned"] == "true";
 	$origPinnedStat = get_comment_meta($id, "pinned", true) == "true";
 	if ($newPinnedStat == $origPinnedStat){
