@@ -1325,6 +1325,15 @@ function ajax_get_captcha(){
 	if (get_option('argon_get_captcha_by_ajax', 'false') != 'true') {
 		return;
 	}
+	header('Content-Type:application/json; charset=utf-8');
+
+	// 验证 nonce
+	if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'argon_captcha_nonce')){
+		exit(json_encode(array(
+			'captcha' => ''
+		)));
+	}
+
 	exit(json_encode(array(
 		'captcha' => get_comment_captcha(get_comment_captcha_seed())
 	)));
