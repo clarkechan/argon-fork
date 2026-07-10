@@ -2540,7 +2540,7 @@ function argon_add_gutenberg_category($block_categories, $editor_context) {
 }
 add_filter('block_categories_all', 'argon_add_gutenberg_category', 10, 2);
 function argon_admin_i18n_info(){
-	echo "<script>var argon_language = '" . argon_get_locate() . "';</script>";
+	echo "<script>var argon_language = '" . esc_js(argon_get_locate()) . "';</script>";
 }
 add_filter('admin_head', 'argon_admin_i18n_info');
 //主题文章短代码解析
