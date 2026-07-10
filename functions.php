@@ -2137,7 +2137,14 @@ function alert_footer_copyright_changed(){ ?>
 	</div>
 <?php }
 function check_footer_copyright(){
-	$footer = file_get_contents(get_theme_root() . "/" . wp_get_theme() -> template . "/footer.php");
+	$footer_path = get_theme_root() . "/" . wp_get_theme()->template . "/footer.php";
+	if (!file_exists($footer_path)) {
+		return;
+	}
+	$footer = file_get_contents($footer_path);
+	if ($footer === false) {
+		return;
+	}
 	if ((strpos($footer, "github.com/solstice23/argon-theme") === false) && (strpos($footer, "solstice23.top") === false)){
 		add_action('admin_notices', 'alert_footer_copyright_changed');
 	}
