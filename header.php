@@ -123,10 +123,11 @@
 		wp_enqueue_script("argon_js_merged", $GLOBALS['assets_path'] . "/assets/argon_js_merged.js", null, $GLOBALS['theme_version']);
 		wp_enqueue_script("argonjs", $GLOBALS['assets_path'] . "/assets/js/argon.min.js", null, $GLOBALS['theme_version']);
 	?>
-	<?php
-		// 移除 3.6MB 字体的 preload，改为按需加载以提升页面加载速度
-		// 原代码: <link rel="preload" href="https://static.mrcxy.com/wp-content/themes/argon/fonts/13.woff2" as="font" type="font/woff2" crossorigin>
-	?>
+	<link rel="preload"
+	      href="https://static.mrcxy.com/wp-content/themes/argon/fonts/13.woff2"
+	      as="font"
+	      type="font/woff2"
+	      crossorigin>
 	<?php wp_head(); ?>
 	<?php $GLOBALS['wp_path'] = get_option('argon_wp_path') == '' ? '/' : get_option('argon_wp_path'); ?>
 	<script>
