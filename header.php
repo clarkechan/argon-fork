@@ -123,11 +123,11 @@
 		wp_enqueue_script("argon_js_merged", $GLOBALS['assets_path'] . "/assets/argon_js_merged.js", null, $GLOBALS['theme_version']);
 		wp_enqueue_script("argonjs", $GLOBALS['assets_path'] . "/assets/js/argon.min.js", null, $GLOBALS['theme_version']);
 	?>
-	<link rel="preload"
-	      href="https://static.mrcxy.com/wp-content/themes/argon/fonts/13.woff2"
-	      as="font"
-	      type="font/woff2"
-	      crossorigin>
+	<?php
+		// 移除无用的 13.woff2 字体预加载（3.6MB）
+		// 主题实际使用 Google Fonts 的 Open Sans 和 Noto Serif SC (第 122 行)
+		// 此字体在整个主题中没有 @font-face 定义，从未被使用
+	?>
 	<?php wp_head(); ?>
 	<?php $GLOBALS['wp_path'] = get_option('argon_wp_path') == '' ? '/' : get_option('argon_wp_path'); ?>
 	<script>
