@@ -2289,17 +2289,36 @@ function argon_save_meta_data($post_id){
 }
 add_action('save_post', 'argon_save_meta_data');
 function update_post_meta_ajax(){
-	if (!isset($_POST['argon_meta_box_nonce'])){
-		return;
+	header('Content-Type:application/json; charset=utf-8');
+
+	// 检查 POST 数据是否存在
+	if (!isset($_POST['argon_meta_box_nonce']) || !isset($_POST['post_id']) || !isset($_POST['meta_key']) || !isset($_POST['meta_value'])){
+		exit(json_encode(array(
+			'status' => 'failed',
+			'msg' => 'Missing required parameters'
+		)));
 	}
+
+	// 验证 nonce
 	$nonce = $_POST['argon_meta_box_nonce'];
 	if (!wp_verify_nonce($nonce, 'argon_meta_box_nonce_action')){
-		return;
+		exit(json_encode(array(
+			'status' => 'failed',
+			'msg' => 'Nonce verification failed'
+		)));
 	}
-	header('Content-Type:application/json; charset=utf-8');
+
 	$post_id = intval($_POST["post_id"]);
-	$meta_key = $_POST["meta_key"];
+	$meta_key = sanitize_text_field($_POST["meta_key"]);
 	$meta_value = $_POST["meta_value"];
+
+	// 检查用户权限：必须能编辑这篇文章
+	if (!current_user_can('edit_post', $post_id)){
+		exit(json_encode(array(
+			'status' => 'failed',
+			'msg' => 'Permission denied'
+		)));
+	}
 
 	if (get_post_meta($post_id, $meta_key, true) == $meta_value){
 		exit(json_encode(array(
@@ -2321,7 +2340,8 @@ function update_post_meta_ajax(){
 	}
 }
 add_action('wp_ajax_update_post_meta_ajax' , 'update_post_meta_ajax');
-add_action('wp_ajax_nopriv_update_post_meta_ajax' , 'update_post_meta_ajax');
+// 移除 nopriv 访问 - 非登录用户不应该能修改文章 meta
+// add_action('wp_ajax_nopriv_update_post_meta_ajax' , 'update_post_meta_ajax');
 //首页显示说说
 function argon_home_add_post_type_shuoshuo($query){
 	if (is_home() && $query -> is_main_query()){
