@@ -1608,7 +1608,24 @@ function user_edit_comment(){
 			'msg' => __('博主关闭了编辑评论功能', 'argon')
 		)));
 	}
-	$id = $_POST["id"];
+
+	// 检查必要参数
+	if (!isset($_POST["id"]) || !isset($_POST["comment"]) || !isset($_POST['nonce'])){
+		exit(json_encode(array(
+			'status' => 'failed',
+			'msg' => __('缺少必要参数', 'argon')
+		)));
+	}
+
+	// 验证 nonce
+	if (!wp_verify_nonce($_POST['nonce'], 'argon_edit_comment_nonce')){
+		exit(json_encode(array(
+			'status' => 'failed',
+			'msg' => __('安全验证失败', 'argon')
+		)));
+	}
+
+	$id = intval($_POST["id"]);
 	$content = $_POST["comment"];
 	$contentSource = $content;
 	if (!check_comment_token($id) && !check_login_user_same(get_comment_user_id_by_id($id))){
