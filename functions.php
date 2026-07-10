@@ -9,6 +9,23 @@ function theme_slug_setup() {
 }
 add_action('after_setup_theme','theme_slug_setup');
 
+// 修改 CSP 头部以允许 vendor 库使用 eval (highlight.js, argon_js_merged.js 等需要)
+function argon_modify_csp_header($headers) {
+	if (isset($headers['Content-Security-Policy'])) {
+		// 如果已有 CSP，在 script-src 中添加 'unsafe-eval'
+		$csp = $headers['Content-Security-Policy'];
+		if (strpos($csp, 'script-src') !== false) {
+			$headers['Content-Security-Policy'] = preg_replace(
+				'/(script-src[^;]*?)([;\s]|$)/',
+				'$1 \'unsafe-eval\'$2',
+				$csp
+			);
+		}
+	}
+	return $headers;
+}
+add_filter('wp_headers', 'argon_modify_csp_header', 10, 1);
+
 $argon_version = !(wp_get_theme() -> Template) ? wp_get_theme() -> Version : wp_get_theme(wp_get_theme() -> Template) -> Version;
 $GLOBALS['theme_version'] = $argon_version;
 $argon_assets_path = get_option("argon_assets_path");
