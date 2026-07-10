@@ -899,10 +899,28 @@ function can_visit_comment_edit_history($id){
 }
 //获取评论编辑记录
 function get_comment_edit_history(){
-	$id = $_POST['id'];
+	header('Content-Type:application/json; charset=utf-8');
+
+	// 检查必要参数
+	if (!isset($_POST['id']) || !isset($_POST['nonce'])){
+		exit(json_encode(array(
+			'id' => '',
+			'history' => ""
+		)));
+	}
+
+	// 验证 nonce
+	if (!wp_verify_nonce($_POST['nonce'], 'argon_comment_edit_history_nonce')){
+		exit(json_encode(array(
+			'id' => '',
+			'history' => ""
+		)));
+	}
+
+	$id = intval($_POST['id']);
 	if (!can_visit_comment_edit_history($id)){
 		exit(json_encode(array(
-			'id' => $_POST['id'],
+			'id' => $id,
 			'history' => ""
 		)));
 	}
@@ -916,16 +934,16 @@ function get_comment_edit_history(){
 		$res .= "<div class='comment-edit-history-item'>
 					<div class='comment-edit-history-title'>
 						<div class='comment-edit-history-id'>
-							#" . $position . "
+							#" . esc_html($position) . "
 						</div>
 						" . ($edition -> isfirst ? "<span class='badge badge-primary badge-admin'>" . __("最初版本", 'argon') . "</span>" : "") . "
 					</div>
-					<div class='comment-edit-history-time'>" . date('Y-m-d H:i:s', $edition -> time) . "</div>
-					<div class='comment-edit-history-content'>" . str_replace("\n", "</br>", $edition -> content) . "</div>
+					<div class='comment-edit-history-time'>" . esc_html(date('Y-m-d H:i:s', $edition -> time)) . "</div>
+					<div class='comment-edit-history-content'>" . wp_kses_post(str_replace("\n", "</br>", $edition -> content)) . "</div>
 				</div>";
 	}
 	exit(json_encode(array(
-		'id' => $_POST['id'],
+		'id' => $id,
 		'history' => $res
 	)));
 }
