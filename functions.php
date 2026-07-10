@@ -3001,14 +3001,21 @@ function shortcode_github($attr,$content=""){
 					)
 				)
 			);
-			$json = file_get_contents("https://api.github.com/repos/" . $author . "/" . $project, false, $contexts);
+			$response = wp_remote_get("https://api.github.com/repos/" . $author . "/" . $project, array(
+				'timeout' => 10,
+				'user-agent' => 'ArgonTheme'
+			));
+			if (is_wp_error($response) || wp_remote_retrieve_response_code($response) != 200){
+				throw new Exception("");
+			}
+			$json = wp_remote_retrieve_body($response);
 			if (empty($json)){
 				throw new Exception("");
 			}
 			$json = json_decode($json);
 			$description = esc_html($json -> description);
 			if (!empty($json -> homepage)){
-				$description .= esc_html(" <a href='" . $json -> homepage . "' target='_blank' no-pjax>" . $json -> homepage . "</a>");
+				$description .= " <a href='" . esc_url($json -> homepage) . "' target='_blank' no-pjax>" . esc_html($json -> homepage) . "</a>";
 			}
 			$stars = $json -> stargazers_count;
 			$forks = $json -> forks_count;
