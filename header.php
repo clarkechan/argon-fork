@@ -123,12 +123,8 @@
 		wp_enqueue_script("argon_js_merged", $GLOBALS['assets_path'] . "/assets/argon_js_merged.js", null, $GLOBALS['theme_version']);
 		wp_enqueue_script("argonjs", $GLOBALS['assets_path'] . "/assets/js/argon.min.js", null, $GLOBALS['theme_version']);
 	?>
-	<?php
-		// 根据 assets_path 配置决定字体加载路径
-		$font_url = $GLOBALS['assets_path'] . "/fonts/13.woff2";
-	?>
 	<link rel="preload"
-	      href="<?php echo $font_url; ?>"
+	      href="https://static.mrcxy.com/wp-content/themes/argon/fonts/13.woff2"
 	      as="font"
 	      type="font/woff2"
 	      crossorigin>
