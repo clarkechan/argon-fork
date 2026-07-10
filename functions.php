@@ -160,22 +160,21 @@ switch ($argon_update_source) {
 
 //初次使用时发送安装量统计信息 (数据仅用于统计安装量)
 function post_analytics_info(){
-	if(function_exists('file_get_contents')){
-		$contexts = stream_context_create(
-			array(
-				'http' => array(
-					'method'=>"GET",
-					'header'=>"User-Agent: ArgonTheme\r\n"
-				)
-			)
-		);
-		$domain = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'unknown';
-		$result = file_get_contents('http://api.solstice23.top/argon_analytics/index.php?domain=' . urlencode($domain) . '&version='. urlencode($GLOBALS['theme_version']), false, $contexts);
-		update_option('argon_has_inited', 'true');
-		return $result;
-	}else{
-		update_option('argon_has_inited', 'true');
+	$domain = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'unknown';
+	$url = 'http://api.solstice23.top/argon_analytics/index.php?domain=' . urlencode($domain) . '&version=' . urlencode($GLOBALS['theme_version']);
+
+	$response = wp_remote_get($url, array(
+		'timeout' => 5,
+		'user-agent' => 'ArgonTheme'
+	));
+
+	update_option('argon_has_inited', 'true');
+
+	if (is_wp_error($response)) {
+		return false;
 	}
+
+	return wp_remote_retrieve_body($response);
 }
 if (get_option('argon_has_inited') != 'true'){
 	post_analytics_info();
