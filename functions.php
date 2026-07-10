@@ -1969,7 +1969,20 @@ function get_banner_background_url(){
 		if ($now - $lastUpdated < 3600){
 			return get_option("argon_bing_banner_background_last_updated_url");
 		}else{
-			$data = json_decode(@file_get_contents('https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=1') , true);
+			$response = wp_remote_get('https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=1', array(
+				'timeout' => 10
+			));
+			if (is_wp_error($response)) {
+				// 如果请求失败，返回缓存的 URL（如果有）
+				$cached_url = get_option("argon_bing_banner_background_last_updated_url");
+				return $cached_url ? $cached_url : $url;
+			}
+			$data = json_decode(wp_remote_retrieve_body($response), true);
+			if (empty($data) || !isset($data['images'][0]['url'])) {
+				// 如果数据无效，返回缓存的 URL（如果有）
+				$cached_url = get_option("argon_bing_banner_background_last_updated_url");
+				return $cached_url ? $cached_url : $url;
+			}
 			$url = "//bing.com" . $data['images'][0]['url'];
 			update_option("argon_bing_banner_background_last_updated_time" , $now);
 			update_option("argon_bing_banner_background_last_updated_url" , $url);
