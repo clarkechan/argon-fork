@@ -2850,7 +2850,6 @@ function shortcode_friend_link_simple($attr,$content=""){
 		foreach ($entries as $index => $value){
 			$now = explode("|" , $value);
 			if ($now[0] == 'category'){
-				echo ($index-1).",".$group_start." | ";
 				for ($i = $index - 1; $i >= $group_start; $i--){
 					echo $i."#";
 					$tar = mt_rand($group_start , $i);
