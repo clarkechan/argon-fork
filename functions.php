@@ -1342,7 +1342,8 @@ add_action('wp_ajax_get_captcha', 'ajax_get_captcha');
 add_action('wp_ajax_nopriv_get_captcha', 'ajax_get_captcha');
 //Ajax 发送评论
 function ajax_post_comment(){
-	$parentID = $_POST['comment_parent'];
+	// 检查 comment_parent 是否存在
+	$parentID = isset($_POST['comment_parent']) ? intval($_POST['comment_parent']) : 0;
 	if (is_comment_private_mode($parentID)){
 		if (!user_can_view_comment($parentID)){
 			//如果父级评论是悄悄话模式且当前 Token 与父级不相同则返回
@@ -1354,7 +1355,7 @@ function ajax_post_comment(){
 		}
 	}
 	if (get_option('argon_comment_enable_qq_avatar') == 'true'){
-		if (check_qqnumber($_POST['email'])){
+		if (isset($_POST['email']) && check_qqnumber($_POST['email'])){
 			$_POST['qq'] = $_POST['email'];
 			$_POST['email'] .= "@qq.com";
 		}else{
@@ -1378,7 +1379,7 @@ function ajax_post_comment(){
 	if (isset($_POST['qq'])){
 		if (!empty($_POST['qq']) && get_option('argon_comment_enable_qq_avatar') == 'true'){
 			$_comment = $comment;
-			$_comment -> comment_author_email = $_POST['qq'] . "@avatarqq.com";
+			$_comment -> comment_author_email = sanitize_text_field($_POST['qq']) . "@avatarqq.com";
 			do_action('set_comment_cookies', $_comment, $user);
 		}
 	}
