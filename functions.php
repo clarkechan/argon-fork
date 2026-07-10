@@ -2074,9 +2074,30 @@ function set_shuoshuo_upvotes($ID){
 }
 function upvote_shuoshuo(){
 	header('Content-Type:application/json; charset=utf-8');
-	$ID = $_POST["shuoshuo_id"];
-	$upvotedList = isset( $_COOKIE['argon_shuoshuo_upvoted'] ) ? $_COOKIE['argon_shuoshuo_upvoted'] : '';
-	if (in_array($ID, explode(',', $upvotedList))){
+
+	// 检查必要参数
+	if (!isset($_POST["shuoshuo_id"]) || !isset($_POST['nonce'])){
+		exit(json_encode(array(
+			'status' => 'failed',
+			'msg' => __('缺少必要参数', 'argon'),
+			'total_upvote' => 0
+		)));
+	}
+
+	// 验证 nonce
+	if (!wp_verify_nonce($_POST['nonce'], 'argon_shuoshuo_upvote_nonce')){
+		exit(json_encode(array(
+			'status' => 'failed',
+			'msg' => __('安全验证失败', 'argon'),
+			'total_upvote' => 0
+		)));
+	}
+
+	$ID = intval($_POST["shuoshuo_id"]);
+	$upvotedList = isset($_COOKIE['argon_shuoshuo_upvoted']) ? $_COOKIE['argon_shuoshuo_upvoted'] : '';
+	// 修复空 cookie 的 explode 问题
+	$upvotedArray = $upvotedList ? explode(',', $upvotedList) : array();
+	if (in_array($ID, $upvotedArray)){
 		exit(json_encode(array(
 			'status' => 'failed',
 			'msg' => __('该说说已被赞过', 'argon'),
