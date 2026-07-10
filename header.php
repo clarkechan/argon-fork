@@ -42,7 +42,8 @@
 		$htmlclasses .= 'toolbar-blur ';
 	}
 	$htmlclasses .= get_option('argon_article_header_style', 'article-header-style-default') . ' ';
-	if(strpos($_SERVER['HTTP_USER_AGENT'], 'Safari') !== false && strpos($_SERVER['HTTP_USER_AGENT'], 'Chrome') === false){
+	$user_agent = isset($_SERVER['HTTP_USER_AGENT']) ? $_SERVER['HTTP_USER_AGENT'] : '';
+	if(strpos($user_agent, 'Safari') !== false && strpos($user_agent, 'Chrome') === false){
 		$htmlclasses .= ' using-safari';
 	}
 ?>
