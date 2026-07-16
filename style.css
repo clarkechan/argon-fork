@@ -5659,3 +5659,16 @@ html.darkmode #navbar_global .nav-item > .nav-link:hover .nav-link-wave-text {
 		padding-bottom: 0 !important;
 	}
 }
+
+
+/* Hard-disable legacy nav wave container; only .nav-link-wave-text may draw waves. */
+#navbar_global .navbar-nav > .current-menu-item > .nav-link .nav-link-inner--text,
+#navbar_global .navbar-nav > .current_page_item > .nav-link .nav-link-inner--text,
+#navbar_global .navbar-nav > .current-menu-ancestor > .nav-link .nav-link-inner--text,
+#navbar_global .navbar-nav > .current-menu-parent > .nav-link .nav-link-inner--text,
+body.home #navbar_global .navbar-nav > .nav-item:first-child > .nav-link .nav-link-inner--text,
+#navbar_global .navbar-nav > .nav-item > .nav-link:hover .nav-link-inner--text {
+	background-image: none !important;
+	background-size: auto !important;
+	padding-bottom: 0 !important;
+}
