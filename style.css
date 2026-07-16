@@ -5503,3 +5503,108 @@ html.darkmode body.search {
 		box-shadow: none !important;
 	}
 }
+
+
+/* ============================================================
+   Editorial Wavy Link Underline - inspired by u.sb design.md
+   Scope: article body links + active top nav only. Pure CSS.
+   Replaces Argon's straight pseudo-element underline inside
+   .post-content to avoid double underlines.
+   ============================================================ */
+:root {
+	--mrcxy-wave-light: rgba(var(--themecolor-rgbstr), 0.72);
+	--mrcxy-wave-dark: #ffcc00;
+}
+html.darkmode {
+	--mrcxy-wave-light: var(--mrcxy-wave-dark);
+}
+article .post-content a:not([class*="button"]):not(.no-hover-underline),
+.shuoshuo-content a:not([class*="button"]):not(.no-hover-underline) {
+	text-decoration: none;
+	background-image: url("data:image/svg+xml,%3Csvg width='20' height='6' viewBox='0 0 20 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q2.5 0.5 5 3 T10 3 T15 3 T20 3' fill='none' stroke='%235e72e4' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+	background-repeat: repeat-x;
+	background-position: 0 100%;
+	background-size: 0 6px;
+	padding-bottom: 2px;
+	transition: color 0.2s ease, background-size 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+html.darkmode article .post-content a:not([class*="button"]):not(.no-hover-underline),
+html.darkmode .shuoshuo-content a:not([class*="button"]):not(.no-hover-underline) {
+	background-image: url("data:image/svg+xml,%3Csvg width='20' height='6' viewBox='0 0 20 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q2.5 0.5 5 3 T10 3 T15 3 T20 3' fill='none' stroke='%23ffcc00' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+article .post-content a:not([class*="button"]):not(.no-hover-underline):before,
+.shuoshuo-content a:not([class*="button"]):not(.no-hover-underline):before {
+	display: none;
+}
+article .post-content a:not([class*="button"]):not(.no-hover-underline):hover,
+.shuoshuo-content a:not([class*="button"]):not(.no-hover-underline):hover,
+article .post-content a[href^="http"]:not([href*="mrcxy.com"]):not([class*="button"]):not(.no-hover-underline),
+.shuoshuo-content a[href^="http"]:not([href*="mrcxy.com"]):not([class*="button"]):not(.no-hover-underline) {
+	color: var(--mrcxy-wave-light);
+	background-size: 20px 6px;
+}
+#navbar_global .navbar-nav > .current-menu-item > .nav-link .nav-link-inner--text,
+#navbar_global .navbar-nav > .current_page_item > .nav-link .nav-link-inner--text,
+#navbar_global .navbar-nav > .current-menu-ancestor > .nav-link .nav-link-inner--text,
+#navbar_global .navbar-nav > .current-menu-parent > .nav-link .nav-link-inner--text,
+body.home #navbar_global .navbar-nav > .nav-item:first-child > .nav-link .nav-link-inner--text {
+	background-image: url("data:image/svg+xml,%3Csvg width='20' height='6' viewBox='0 0 20 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q2.5 0.5 5 3 T10 3 T15 3 T20 3' fill='none' stroke='%235e72e4' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+	background-repeat: repeat-x;
+	background-position: 0 100%;
+	background-size: 20px 6px;
+	padding-bottom: 5px;
+}
+html.darkmode #navbar_global .navbar-nav > .current-menu-item > .nav-link .nav-link-inner--text,
+html.darkmode #navbar_global .navbar-nav > .current_page_item > .nav-link .nav-link-inner--text,
+html.darkmode #navbar_global .navbar-nav > .current-menu-ancestor > .nav-link .nav-link-inner--text,
+html.darkmode #navbar_global .navbar-nav > .current-menu-parent > .nav-link .nav-link-inner--text,
+html.darkmode body.home #navbar_global .navbar-nav > .nav-item:first-child > .nav-link .nav-link-inner--text {
+	background-image: url("data:image/svg+xml,%3Csvg width='20' height='6' viewBox='0 0 20 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q2.5 0.5 5 3 T10 3 T15 3 T20 3' fill='none' stroke='%23ffcc00' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+#navbar_global .navbar-nav > .nav-item > .nav-link .nav-link-inner--text {
+	transition: color 0.2s ease, background-size 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+#navbar_global .navbar-nav > .nav-item > .nav-link:hover .nav-link-inner--text {
+	background-image: url("data:image/svg+xml,%3Csvg width='20' height='6' viewBox='0 0 20 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q2.5 0.5 5 3 T10 3 T15 3 T20 3' fill='none' stroke='%235e72e4' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+	background-repeat: repeat-x;
+	background-position: 0 100%;
+	background-size: 20px 6px;
+	padding-bottom: 5px;
+}
+html.darkmode #navbar_global .navbar-nav > .nav-item > .nav-link:hover .nav-link-inner--text {
+	background-image: url("data:image/svg+xml,%3Csvg width='20' height='6' viewBox='0 0 20 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q2.5 0.5 5 3 T10 3 T15 3 T20 3' fill='none' stroke='%23ffcc00' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+@media (prefers-reduced-motion: reduce) {
+	article .post-content a:not([class*="button"]):not(.no-hover-underline),
+	.shuoshuo-content a:not([class*="button"]):not(.no-hover-underline),
+	#navbar_global .navbar-nav > .nav-item > .nav-link .nav-link-inner--text {
+		transition: none;
+	}
+}
+@media print {
+	article .post-content a,
+	.shuoshuo-content a,
+	#navbar_global .nav-link-inner--text {
+		background-image: none !important;
+		padding-bottom: 0 !important;
+	}
+}
+
+
+/* Wavy nav fallback for single posts whose WP menu item has no current-* class. */
+@supports selector(body:has(a)) {
+	body.single-post:has(article .post-meta-detail-catagory-link[href*="/category/ai/"]) #navbar_global .nav-item:has(.dropdown-item[href*="/category/ai/"]) > .nav-link .nav-link-inner--text,
+	body.single-post:has(article .post-meta-detail-catagory-link[href*="/category/docker/"]) #navbar_global .nav-item:has(.dropdown-item[href*="/category/docker/"]) > .nav-link .nav-link-inner--text,
+	body.single-post:has(article .post-meta-detail-catagory-link[href*="%e4%b8%93%e9%a2%98"]) #navbar_global .nav-item:has(.nav-link[href*="%e4%b8%93%e9%a2%98"]) > .nav-link .nav-link-inner--text {
+		background-image: url("data:image/svg+xml,%3Csvg width='20' height='6' viewBox='0 0 20 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q2.5 0.5 5 3 T10 3 T15 3 T20 3' fill='none' stroke='%235e72e4' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+		background-repeat: repeat-x;
+		background-position: 0 100%;
+		background-size: 20px 6px;
+		padding-bottom: 5px;
+	}
+	html.darkmode body.single-post:has(article .post-meta-detail-catagory-link[href*="/category/ai/"]) #navbar_global .nav-item:has(.dropdown-item[href*="/category/ai/"]) > .nav-link .nav-link-inner--text,
+	html.darkmode body.single-post:has(article .post-meta-detail-catagory-link[href*="/category/docker/"]) #navbar_global .nav-item:has(.dropdown-item[href*="/category/docker/"]) > .nav-link .nav-link-inner--text,
+	html.darkmode body.single-post:has(article .post-meta-detail-catagory-link[href*="%e4%b8%93%e9%a2%98"]) #navbar_global .nav-item:has(.nav-link[href*="%e4%b8%93%e9%a2%98"]) > .nav-link .nav-link-inner--text {
+		background-image: url("data:image/svg+xml,%3Csvg width='20' height='6' viewBox='0 0 20 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q2.5 0.5 5 3 T10 3 T15 3 T20 3' fill='none' stroke='%23ffcc00' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+	}
+}

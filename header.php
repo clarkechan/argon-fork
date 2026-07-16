@@ -118,7 +118,7 @@
 	<?php endif; ?>
 	<?php
 		wp_enqueue_style("argon_css_merged", $GLOBALS['assets_path'] . "/assets/argon_css_merged.css", null, $GLOBALS['theme_version']);
-		wp_enqueue_style("style", $GLOBALS['assets_path'] . "/style.css", null, $GLOBALS['theme_version']);
+		wp_enqueue_style("style", $GLOBALS['assets_path'] . "/style.css", null, $GLOBALS['theme_version'] . '.' . filemtime(get_template_directory() . '/style.css'));
 		if (get_option('argon_disable_googlefont') != 'true') {wp_enqueue_style("googlefont", "//fonts.googleapis.com/css?family=Open+Sans:300,400,600,700|Noto+Serif+SC:300,600&display=swap");}
 		wp_enqueue_script("argon_js_merged", $GLOBALS['assets_path'] . "/assets/argon_js_merged.js", null, $GLOBALS['theme_version']);
 		wp_enqueue_script("argonjs", $GLOBALS['assets_path'] . "/assets/js/argon.min.js", null, $GLOBALS['theme_version']);
@@ -335,16 +335,20 @@
 							}
 							public function start_el( &$output, $object, $depth = 0, $args = array(), $current_object_id = 0 ) {
 								if ($depth == 0){
-									if ($args -> walker -> has_children == 1){
+									$classes = empty($object -> classes) ? array() : (array) $object -> classes;
+					$classes[] = 'nav-item';
+					$classes = array_filter(array_map('sanitize_html_class', $classes));
+					if ($args -> walker -> has_children == 1){
+						$classes[] = 'dropdown';
 										$output .= "\n
-										<li class='nav-item dropdown'>
+										<li class='" . esc_attr(implode(' ', array_unique($classes))) . "'>
 											<a href='" . $object -> url . "' class='nav-link' data-toggle='dropdown' no-pjax onclick='return false;' title='" . $object -> description . "'>
 										  		<i class='ni ni-book-bookmark d-lg-none'></i>
 												<span class='nav-link-inner--text'>" . $object -> title . "</span>
 										  </a>";
 									}else{
 										$output .= "\n
-										<li class='nav-item'>
+										<li class='" . esc_attr(implode(' ', array_unique($classes))) . "'>
 											<a href='" . $object -> url . "' class='nav-link' target='" . $object -> target . "' title='" . $object -> description . "'>
 										  		<i class='ni ni-book-bookmark d-lg-none'></i>
 												<span class='nav-link-inner--text'>" . $object -> title . "</span>
