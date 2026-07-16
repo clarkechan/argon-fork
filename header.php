@@ -160,6 +160,8 @@
 			pjax_animation_durtion: <?php echo (get_option("argon_disable_pjax_animation") == 'true' ? '0' : '600'); ?>,
 			headroom: "<?php echo get_option('argon_enable_headroom', 'false'); ?>",
 			waterflow_columns: "<?php echo get_option('argon_article_list_waterflow', '1'); ?>",
+			comment_upvote_nonce: "<?php echo wp_create_nonce('argon_comment_upvote_nonce'); ?>",
+			shuoshuo_upvote_nonce: "<?php echo wp_create_nonce('argon_shuoshuo_upvote_nonce'); ?>",
 			code_highlight: {
 				enable: <?php echo get_option('argon_enable_code_highlight', 'false'); ?>,
 				hide_linenumber: <?php echo get_option('argon_code_highlight_hide_linenumber', 'false'); ?>,

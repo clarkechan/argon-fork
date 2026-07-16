@@ -1379,6 +1379,7 @@ $(document).on("click" , ".comment-upvote" , function(){
 		data : {
 			action: "upvote_comment",
 			comment_id : ID,
+			nonce: argonConfig.comment_upvote_nonce
 		},
 		success : function(result){
 			$this.removeClass("comment-upvoting");
@@ -2067,6 +2068,7 @@ $(document).on("click" , ".shuoshuo-upvote" , function(){
 		data : {
 			action: "upvote_shuoshuo",
 			shuoshuo_id : ID,
+			nonce: argonConfig.shuoshuo_upvote_nonce
 		},
 		success : function(result){
 			$this.removeClass("shuoshuo-upvoting");
