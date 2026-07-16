@@ -5236,3 +5236,270 @@ html.using-safari #blog_setting_card_radius_to_default:before {
 html.using-safari .friend-link-description:after {
 	display: none;
 }
+/* ============================================================
+   Argon UI Refinement — appended override block
+   Author: Clarke (fork maintenance)  Date: 2026-07-16
+   Goal: refined editorial polish for the homepage / blog list.
+   Notes:
+     - Pure CSS. No JS/PHP change, so it is PJAX-safe on both
+       direct load and PJAX navigation.
+     - Scoped to listing pages (.home/.blog/.archive/.search/
+       .category/.tag) so the single-article view is untouched.
+     - Dark mode aware (uses theme color vars, subtle shadows).
+     - Respects user-configurable --card-radius and the small/big
+       shadow toggle: we only enhance the hover state, we do not
+       hardcode radius or fight the resting .shadow-sm.
+     - Mobile: lift/hover gated behind @media (hover: hover) to
+       avoid sticky-hover on touch. Motion respects
+       prefers-reduced-motion. Print styles below neutralize it.
+   To revert: delete this whole block.
+   ============================================================ */
+
+/* Smooth depth transition on list cards. Include `opacity` so the
+   optional .post-preview PJAX fade (transition: all .5s) is preserved
+   even though these selectors have higher specificity. */
+.home .post.card,
+.blog .post.card,
+.archive .post.card,
+.search .post.card,
+.category .post.card,
+.tag .post.card {
+	transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+		box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+		opacity 0.5s ease;
+}
+
+/* Editorial title treatment on the list: crisper rendering and a
+   calmer resting color that resolves to the theme color on hover.
+   Titles over a thumbnail keep their white !important color untouched. */
+.home .post.card .post-title,
+.blog .post.card .post-title,
+.archive .post.card .post-title,
+.search .post.card .post-title,
+.category .post.card .post-title,
+.tag .post.card .post-title {
+	color: var(--color-text-deeper);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+@media (hover: hover) {
+	.home .post.card:hover,
+	.blog .post.card:hover,
+	.archive .post.card:hover,
+	.search .post.card:hover,
+	.category .post.card:hover,
+	.tag .post.card:hover {
+		transform: translateY(-3px);
+		box-shadow: 0 12px 32px rgba(50, 50, 93, 0.11), 0 6px 16px rgba(0, 0, 0, 0.06) !important;
+	}
+
+	.home .post.card:hover .post-title,
+	.blog .post.card:hover .post-title,
+	.archive .post.card:hover .post-title,
+	.search .post.card:hover .post-title,
+	.category .post.card:hover .post-title,
+	.tag .post.card:hover .post-title {
+		color: var(--themecolor);
+	}
+}
+
+/* Respect users who prefer reduced motion: keep the depth cue on
+   hover but drop the translate and transition. */
+@media (prefers-reduced-motion: reduce) {
+	.home .post.card,
+	.blog .post.card,
+	.archive .post.card,
+	.search .post.card,
+	.category .post.card,
+	.tag .post.card {
+		transition: none;
+	}
+	.home .post.card:hover,
+	.blog .post.card:hover,
+	.archive .post.card:hover,
+	.search .post.card:hover,
+	.category .post.card:hover,
+	.tag .post.card:hover {
+		transform: none;
+	}
+}
+
+/* Print: no lift, no synthetic shadow. */
+@media print {
+	.post.card {
+		transform: none !important;
+		box-shadow: none !important;
+	}
+}
+
+/* ------------------------------------------------------------
+   Editorial polish (part 2) — spacing, depth, background,
+   meta/excerpt readability, tags, sidebar. Same scope + safety
+   rules as above. All values are additive overrides; delete this
+   block to fully revert.
+   ------------------------------------------------------------ */
+
+/* Soft ambient top-glow on listing pages. We only set
+   background-image (with !important to beat the body shorthand's
+   implicit background-image:none) and keep the themed
+   --color-background color underneath, so light/dark/immersion
+   modes all stay correct. no-repeat keeps it a single wash. */
+body.home,
+body.blog,
+body.archive,
+body.search {
+	background-image: radial-gradient(
+		1200px 520px at 50% -8%,
+		rgba(var(--themecolor-rgbstr), 0.06),
+		transparent 70%
+	) !important;
+	background-repeat: no-repeat !important;
+	background-attachment: scroll;
+}
+html.darkmode body.home,
+html.darkmode body.blog,
+html.darkmode body.archive,
+html.darkmode body.search {
+	background-image: radial-gradient(
+		1200px 520px at 50% -8%,
+		rgba(var(--themecolor-rgbstr), 0.1),
+		transparent 72%
+	) !important;
+}
+
+/* List cards: a touch more vertical rhythm between entries and a
+   hairline border that reads as crisp on white and gentle in dark
+   mode (uses the theme's on-foreground border var, not a hardcoded
+   color). Radius is left to the user-configurable --card-radius. */
+.home .post.card,
+.blog .post.card,
+.archive .post.card,
+.search .post.card,
+.category .post.card,
+.tag .post.card {
+	margin-bottom: 30px;
+	border: 1px solid var(--color-border-on-foreground) !important;
+}
+
+/* Meta line: slightly tighter tracking + a hair more contrast so
+   date / views / category read as a clean editorial byline. */
+.home .post.card .post-meta-detail,
+.blog .post.card .post-meta-detail,
+.archive .post.card .post-meta-detail,
+.search .post.card .post-meta-detail,
+.category .post.card .post-meta-detail,
+.tag .post.card .post-meta-detail {
+	opacity: 0.72;
+	letter-spacing: 0.2px;
+}
+
+/* Excerpt: keep Argon's 1.8 leading but calm the color a touch and
+   add a whisper of tracking for long Chinese/English paragraphs. */
+.home .post.card .post-content,
+.blog .post.card .post-content,
+.archive .post.card .post-content,
+.search .post.card .post-content,
+.category .post.card .post-content,
+.tag .post.card .post-content {
+	opacity: 0.92;
+	letter-spacing: 0.1px;
+}
+
+/* Tag pills under list entries: rounder, quieter, with a themed
+   hover so they feel intentional rather than default badges. */
+.home .post.card .post-tags .tag.badge,
+.blog .post.card .post-tags .tag.badge,
+.archive .post.card .post-tags .tag.badge,
+.search .post.card .post-tags .tag.badge,
+.category .post.card .post-tags .tag.badge,
+.tag .post.card .post-tags .tag.badge {
+	border-radius: 100px;
+	transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+@media (hover: hover) {
+	.home .post.card .post-tags .tag.badge:hover,
+	.blog .post.card .post-tags .tag.badge:hover,
+	.archive .post.card .post-tags .tag.badge:hover,
+	.search .post.card .post-tags .tag.badge:hover,
+	.category .post.card .post-tags .tag.badge:hover,
+	.tag .post.card .post-tags .tag.badge:hover {
+		color: var(--themecolor);
+		border-color: rgba(var(--themecolor-rgbstr), 0.4);
+	}
+}
+
+/* Sidebar (right) cards: match the list's hairline + gentle hover
+   lift so the whole column feels cohesive. Scoped to #rightbar so
+   inner nested cards and the leftbar are untouched. */
+#rightbar > .card {
+	border: 1px solid var(--color-border-on-foreground) !important;
+	transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+		box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@media (hover: hover) {
+	#rightbar > .card:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 10px 26px rgba(50, 50, 93, 0.1), 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+	}
+}
+
+/* Sidebar section headings get a small themed accent bar for a
+   more designed, editorial masthead feel. */
+#rightbar > .card > h6 {
+	position: relative;
+	padding-left: 12px;
+}
+#rightbar > .card > h6:before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 3px;
+	height: 0.95em;
+	border-radius: 2px;
+	background: var(--themecolor);
+	opacity: 0.75;
+}
+
+/* Mobile: trim the hover lift's reach and tighten card spacing so
+   the list stays compact on small screens. */
+@media screen and (max-width: 690px) {
+	.home .post.card,
+	.blog .post.card,
+	.archive .post.card,
+	.search .post.card,
+	.category .post.card,
+	.tag .post.card {
+		margin-bottom: 22px;
+	}
+	body.home,
+	body.blog,
+	body.archive,
+	body.search {
+		background-image: radial-gradient(
+			800px 360px at 50% -6%,
+			rgba(var(--themecolor-rgbstr), 0.05),
+			transparent 70%
+		) !important;
+	}
+}
+
+/* Reduced motion: drop the sidebar lift/transition too. */
+@media (prefers-reduced-motion: reduce) {
+	#rightbar > .card {
+		transition: none;
+	}
+	#rightbar > .card:hover {
+		transform: none;
+	}
+}
+
+/* Print: neutralize part-2 sidebar depth as well. */
+@media print {
+	#rightbar > .card {
+		transform: none !important;
+		box-shadow: none !important;
+	}
+}
