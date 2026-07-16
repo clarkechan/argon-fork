@@ -1967,7 +1967,7 @@ $(document).pjax("a[href]:not([no-pjax]):not(.no-pjax):not([target='_blank']):no
 function mrcxySyncWavyActiveNav(){
 	var currentPath = window.location.pathname.replace(/\/$/, '') || '/';
 	var $items = $("#navbar_global .navbar-nav > .nav-item");
-	$items.removeClass("mrcxy-current-nav");
+	$items.removeClass("mrcxy-current-nav current-menu-item current_page_item current-menu-ancestor current-menu-parent");
 	if (currentPath === '/'){
 		$items.first().addClass("mrcxy-current-nav");
 		return;

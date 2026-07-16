@@ -5546,8 +5546,7 @@ article .post-content a[href^="http"]:not([href*="mrcxy.com"]):not([class*="butt
 #navbar_global .navbar-nav > .current-menu-item > .nav-link .nav-link-inner--text,
 #navbar_global .navbar-nav > .current_page_item > .nav-link .nav-link-inner--text,
 #navbar_global .navbar-nav > .current-menu-ancestor > .nav-link .nav-link-inner--text,
-#navbar_global .navbar-nav > .current-menu-parent > .nav-link .nav-link-inner--text,
-body.home #navbar_global .navbar-nav > .nav-item:first-child > .nav-link .nav-link-inner--text {
+#navbar_global .navbar-nav > .current-menu-parent > .nav-link .nav-link-inner--text {
 	background-image: url("data:image/svg+xml,%3Csvg width='20' height='6' viewBox='0 0 20 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q2.5 0.5 5 3 T10 3 T15 3 T20 3' fill='none' stroke='%235e72e4' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
 	background-repeat: repeat-x;
 	background-position: 0 100%;
@@ -5557,8 +5556,7 @@ body.home #navbar_global .navbar-nav > .nav-item:first-child > .nav-link .nav-li
 html.darkmode #navbar_global .navbar-nav > .current-menu-item > .nav-link .nav-link-inner--text,
 html.darkmode #navbar_global .navbar-nav > .current_page_item > .nav-link .nav-link-inner--text,
 html.darkmode #navbar_global .navbar-nav > .current-menu-ancestor > .nav-link .nav-link-inner--text,
-html.darkmode #navbar_global .navbar-nav > .current-menu-parent > .nav-link .nav-link-inner--text,
-html.darkmode body.home #navbar_global .navbar-nav > .nav-item:first-child > .nav-link .nav-link-inner--text {
+html.darkmode #navbar_global .navbar-nav > .current-menu-parent > .nav-link .nav-link-inner--text {
 	background-image: url("data:image/svg+xml,%3Csvg width='20' height='6' viewBox='0 0 20 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q2.5 0.5 5 3 T10 3 T15 3 T20 3' fill='none' stroke='%23ffcc00' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 #navbar_global .navbar-nav > .nav-item > .nav-link .nav-link-inner--text {
@@ -5666,7 +5664,6 @@ html.darkmode #navbar_global .nav-item > .nav-link:hover .nav-link-wave-text {
 #navbar_global .navbar-nav > .current_page_item > .nav-link .nav-link-inner--text,
 #navbar_global .navbar-nav > .current-menu-ancestor > .nav-link .nav-link-inner--text,
 #navbar_global .navbar-nav > .current-menu-parent > .nav-link .nav-link-inner--text,
-body.home #navbar_global .navbar-nav > .nav-item:first-child > .nav-link .nav-link-inner--text,
 #navbar_global .navbar-nav > .nav-item > .nav-link:hover .nav-link-inner--text {
 	background-image: none !important;
 	background-size: auto !important;
