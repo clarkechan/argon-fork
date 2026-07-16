@@ -5608,3 +5608,54 @@ html.darkmode #navbar_global .navbar-nav > .nav-item > .nav-link:hover .nav-link
 		background-image: url("data:image/svg+xml,%3Csvg width='20' height='6' viewBox='0 0 20 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q2.5 0.5 5 3 T10 3 T15 3 T20 3' fill='none' stroke='%23ffcc00' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
 	}
 }
+
+
+/* Wavy corrections after visual QA: hover-only links, text-only nav, PJAX active state. */
+article .post-content a[href^="http"]:not([href*="mrcxy.com"]):not([class*="button"]):not(.no-hover-underline),
+.shuoshuo-content a[href^="http"]:not([href*="mrcxy.com"]):not([class*="button"]):not(.no-hover-underline) {
+	background-size: 0 6px;
+}
+article .post-content a[href^="http"]:not([href*="mrcxy.com"]):not([class*="button"]):not(.no-hover-underline):hover,
+.shuoshuo-content a[href^="http"]:not([href*="mrcxy.com"]):not([class*="button"]):not(.no-hover-underline):hover {
+	background-size: 20px 6px;
+}
+#navbar_global .nav-link-inner--text {
+	background-image: none !important;
+	padding-bottom: 0 !important;
+}
+#navbar_global .nav-link-wave-text {
+	display: inline-block;
+	background-repeat: repeat-x;
+	background-position: 0 100%;
+	background-size: 0 6px;
+	padding-bottom: 5px;
+	transition: color 0.2s ease, background-size 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+#navbar_global .nav-item.mrcxy-current-nav > .nav-link .nav-link-wave-text,
+#navbar_global .navbar-nav > .current-menu-item > .nav-link .nav-link-wave-text,
+#navbar_global .navbar-nav > .current_page_item > .nav-link .nav-link-wave-text,
+#navbar_global .navbar-nav > .current-menu-ancestor > .nav-link .nav-link-wave-text,
+#navbar_global .navbar-nav > .current-menu-parent > .nav-link .nav-link-wave-text,
+#navbar_global .nav-item > .nav-link:hover .nav-link-wave-text {
+	background-image: url("data:image/svg+xml,%3Csvg width='20' height='6' viewBox='0 0 20 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q2.5 0.5 5 3 T10 3 T15 3 T20 3' fill='none' stroke='%235e72e4' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+	background-size: 20px 6px;
+}
+html.darkmode #navbar_global .nav-item.mrcxy-current-nav > .nav-link .nav-link-wave-text,
+html.darkmode #navbar_global .navbar-nav > .current-menu-item > .nav-link .nav-link-wave-text,
+html.darkmode #navbar_global .navbar-nav > .current_page_item > .nav-link .nav-link-wave-text,
+html.darkmode #navbar_global .navbar-nav > .current-menu-ancestor > .nav-link .nav-link-wave-text,
+html.darkmode #navbar_global .navbar-nav > .current-menu-parent > .nav-link .nav-link-wave-text,
+html.darkmode #navbar_global .nav-item > .nav-link:hover .nav-link-wave-text {
+	background-image: url("data:image/svg+xml,%3Csvg width='20' height='6' viewBox='0 0 20 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q2.5 0.5 5 3 T10 3 T15 3 T20 3' fill='none' stroke='%23ffcc00' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+@media (prefers-reduced-motion: reduce) {
+	#navbar_global .nav-link-wave-text {
+		transition: none;
+	}
+}
+@media print {
+	#navbar_global .nav-link-wave-text {
+		background-image: none !important;
+		padding-bottom: 0 !important;
+	}
+}

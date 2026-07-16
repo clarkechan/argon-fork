@@ -162,6 +162,9 @@
 			waterflow_columns: "<?php echo get_option('argon_article_list_waterflow', '1'); ?>",
 			comment_upvote_nonce: "<?php echo wp_create_nonce('argon_comment_upvote_nonce'); ?>",
 			shuoshuo_upvote_nonce: "<?php echo wp_create_nonce('argon_shuoshuo_upvote_nonce'); ?>",
+			edit_comment_nonce: "<?php echo wp_create_nonce('argon_edit_comment_nonce'); ?>",
+			pin_comment_nonce: "<?php echo wp_create_nonce('argon_pin_comment_nonce'); ?>",
+			comment_edit_history_nonce: "<?php echo wp_create_nonce('argon_comment_edit_history_nonce'); ?>",
 			code_highlight: {
 				enable: <?php echo get_option('argon_enable_code_highlight', 'false'); ?>,
 				hide_linenumber: <?php echo get_option('argon_code_highlight_hide_linenumber', 'false'); ?>,
@@ -338,20 +341,24 @@
 									$classes = empty($object -> classes) ? array() : (array) $object -> classes;
 					$classes[] = 'nav-item';
 					$classes = array_filter(array_map('sanitize_html_class', $classes));
+					$nav_title = preg_replace('/^(\s*<i[^>]*><\/i>\s*)(.*)$/s', '$1<span class="nav-link-wave-text">$2</span>', $object -> title);
+					if ($nav_title === $object -> title){
+						$nav_title = '<span class="nav-link-wave-text">' . $object -> title . '</span>';
+					}
 					if ($args -> walker -> has_children == 1){
 						$classes[] = 'dropdown';
 										$output .= "\n
 										<li class='" . esc_attr(implode(' ', array_unique($classes))) . "'>
 											<a href='" . $object -> url . "' class='nav-link' data-toggle='dropdown' no-pjax onclick='return false;' title='" . $object -> description . "'>
 										  		<i class='ni ni-book-bookmark d-lg-none'></i>
-												<span class='nav-link-inner--text'>" . $object -> title . "</span>
+												<span class='nav-link-inner--text'>" . $nav_title . "</span>
 										  </a>";
 									}else{
 										$output .= "\n
 										<li class='" . esc_attr(implode(' ', array_unique($classes))) . "'>
 											<a href='" . $object -> url . "' class='nav-link' target='" . $object -> target . "' title='" . $object -> description . "'>
 										  		<i class='ni ni-book-bookmark d-lg-none'></i>
-												<span class='nav-link-inner--text'>" . $object -> title . "</span>
+												<span class='nav-link-inner--text'>" . $nav_title . "</span>
 										  </a>";
 									}
 								}else if ($depth == 1){

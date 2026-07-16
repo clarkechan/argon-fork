@@ -870,7 +870,8 @@ if (argonConfig.waterflow_columns != "1") {
 				data: {
 					action: "pin_comment",
 					id: commentID,
-					pinned: pinned ? "false" : "true"
+					pinned: pinned ? "false" : "true",
+					nonce: argonConfig.pin_comment_nonce
 				},
 				success: function(result){
 					$("#comment_pin_comfirm_dialog").modal('hide');
@@ -1271,7 +1272,8 @@ if (argonConfig.waterflow_columns != "1") {
 			data: {
 				action: "user_edit_comment",
 				comment: commentContent,
-				id: editID
+				id: editID,
+				nonce: argonConfig.edit_comment_nonce
 			},
 			success: function(result){
 				$("#post_comment_content").removeAttr("disabled");
@@ -1488,7 +1490,8 @@ function showCommentEditHistory(id){
 		dataType : "json",
 		data: {
 			action: "get_comment_edit_history",
-			id: id
+			id: id,
+			nonce: argonConfig.comment_edit_history_nonce
 		},
 		success: function(result){
 			if ($("#comment_edit_history").data("request-id") != requestID){
@@ -1958,6 +1961,45 @@ $(document).pjax("a[href]:not([no-pjax]):not(.no-pjax):not([target='_blank']):no
 	waterflowInit();
 	lazyloadInit();
 });
+
+
+/* MRCXY active nav sync for PJAX pages */
+function mrcxySyncWavyActiveNav(){
+	var currentPath = window.location.pathname.replace(/\/$/, '') || '/';
+	var $items = $("#navbar_global .navbar-nav > .nav-item");
+	$items.removeClass("mrcxy-current-nav");
+	if (currentPath === '/'){
+		$items.first().addClass("mrcxy-current-nav");
+		return;
+	}
+	var matched = false;
+	$items.each(function(){
+		var $item = $(this);
+		$item.find("a[href]").each(function(){
+			var linkPath;
+			try{
+				linkPath = new URL(this.href, window.location.origin).pathname.replace(/\/$/, '') || '/';
+			}catch(e){
+				return;
+			}
+			if (linkPath !== '/' && linkPath === currentPath){
+				$item.addClass("mrcxy-current-nav");
+				matched = true;
+			}
+		});
+	});
+	if (matched){
+		return;
+	}
+	var categoryHref = $("article .post-meta-detail-catagory-link").first().attr("href") || "";
+	if (categoryHref.indexOf("/category/ai/") >= 0 || categoryHref.indexOf("/category/docker/") >= 0 || categoryHref.indexOf("%e4%b8%93%e9%a2%98") >= 0){
+		$("#navbar_global .nav-item").filter(function(){
+			return $(this).find(".dropdown-item[href*='/category/ai/'], .dropdown-item[href*='/category/docker/'], .nav-link[href*='%e4%b8%93%e9%a2%98']").length > 0;
+		}).first().addClass("mrcxy-current-nav");
+	}
+}
+$(mrcxySyncWavyActiveNav);
+$(document).on("pjax:success pjax:end", mrcxySyncWavyActiveNav);
 
 /*Reference 跳转*/
 $(document).on("click", ".reference-link , .reference-list-backlink" , function(e){
