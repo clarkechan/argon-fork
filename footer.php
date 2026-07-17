@@ -1,52 +1,46 @@
 					<footer id="footer" class="site-footer card shadow-sm border-0">
-						<?php
-							echo get_option('argon_footer_html');
-						?>
-<div>
-    Theme <a href="https://github.com/solstice23/argon-theme" target="_blank">
-        <strong>Argon</strong>
-    </a>
-    Powered by <a href="https://wordpress.com/" target="_blank" rel="noopener">
-        <strong>WordPress</strong>
-    </a>
-    <?php if (get_option('argon_hide_footer_author') != 'true') { echo " By ClarkeChan"; } ?>
-</div>
-
-<!-- 计时
-<!-- <！?php require('. /specialEffects/timeRAM.php'); ?> -->
-<!--耗时及占用内存开始-->
-<span id="momk"></span><span id="momk" style="color: #ff0000;"></span>
-<script type="text/javascript">
-function NewDate(str) {
-str = str.split('-');
-var date = new Date();
-date.setUTCFullYear(str[0], str[1] - 1, str[2]);
-date.setUTCHours(0, 0, 0, 0);
-return date;
-}
-function momxc() {
-<!--这里要改成自己博客的诞生时间-->
-var birthDay =NewDate("2022-05-20");
-var today=new Date();
-var timeold=today.getTime()-birthDay.getTime();
-var sectimeold=timeold/1000
-var secondsold=Math.floor(sectimeold);
-var msPerDay=24*60*60*1000; var e_daysold=timeold/msPerDay;
-var daysold=Math.floor(e_daysold);
-var e_hrsold=(daysold-e_daysold)*-24;
-var hrsold=Math.floor(e_hrsold);
-var e_minsold=(hrsold-e_hrsold)*-60;
-var minsold=Math.floor((hrsold-e_hrsold)*-60); var seconds=Math.floor((minsold-e_minsold)*-60).toString();
-document.getElementById("momk").innerHTML = "诞生于一个浪漫的日子陪你已经度过："+daysold+"天"+hrsold+"小时"+minsold+"分"+seconds+"秒<br>";
-setTimeout(momxc, 1000);
-}momxc();
-</script>
-<style>
-#momk{animation:change 10s infinite;font-weight:800; }
-@keyframes change{0%{color:#5cb85c;}25%{color:#556bd8;}50%{color:#e40707;}75%{color:#66e616;}100% {color:#67bd31;}}
-</style>
-<?php printf(' | 耗时 %.3f 秒 | 查询 %d 次 | 内存 %.2f MB |',timer_stop( 0, 3 ),get_num_queries(),memory_get_peak_usage() / 1024 / 1024);?><br>
-<!--耗时及占用内存结束-->
+	<?php /* Custom footer HTML is intentionally not echoed here: the site uses the structured MRCXY footer below to avoid duplicate copyright/author text. */ ?>
+	<div class="mrcxy-footer-inner">
+		<div class="mrcxy-footer-brand">
+			<div class="mrcxy-footer-title">Clarke Chan</div>
+			<div class="mrcxy-footer-subtitle">Copyright ©2026 版权所有</div>
+		</div>
+		<div class="mrcxy-footer-links" aria-label="footer links">
+			<a href="<?php echo esc_url(home_url('/feed/')); ?>" target="_blank" rel="alternate noopener">RSS</a>
+			<a href="<?php echo esc_url(home_url('/atom/')); ?>" target="_blank" rel="alternate noopener">Atom</a>
+			<a href="https://wordpress.com/" target="_blank" rel="noopener">Powered by WordPress</a>
+		</div>
+		<div class="mrcxy-footer-runtime" id="mrcxy-site-age" data-birth="2022-05-20">站点已运行计算中…</div>
+		<div class="mrcxy-footer-metrics">
+			<span>耗时 <?php echo esc_html(timer_stop(0, 3)); ?> 秒</span>
+			<span>查询 <?php echo esc_html(get_num_queries()); ?> 次</span>
+			<span>内存 <?php echo esc_html(number_format(memory_get_peak_usage() / 1024 / 1024, 2)); ?> MB</span>
+		</div>
+	</div>
+	<script>
+	(function(){
+		function newDate(str){
+			var parts = str.split('-');
+			var date = new Date();
+			date.setUTCFullYear(parts[0], parts[1] - 1, parts[2]);
+			date.setUTCHours(0, 0, 0, 0);
+			return date;
+		}
+		function updateSiteAge(){
+			var el = document.getElementById('mrcxy-site-age');
+			if (!el) return;
+			var birthDay = newDate(el.getAttribute('data-birth'));
+			var diff = Date.now() - birthDay.getTime();
+			var days = Math.floor(diff / 86400000);
+			var hours = Math.floor(diff / 3600000 % 24);
+			var mins = Math.floor(diff / 60000 % 60);
+			var seconds = Math.floor(diff / 1000 % 60);
+			el.textContent = '诞生于一个浪漫的日子，陪你已经度过 ' + days + ' 天 ' + hours + ' 小时 ' + mins + ' 分 ' + seconds + ' 秒';
+		}
+		updateSiteAge();
+		setInterval(updateSiteAge, 1000);
+	})();
+	</script>
 <!-- <style type="text/css">.my-face {
   -webkit-animation: my-face 5s infinite ease-in-out;
           animation: my-face 5s infinite ease-in-out;

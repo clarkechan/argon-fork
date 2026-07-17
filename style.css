@@ -5774,3 +5774,79 @@ pre.hljs-codeblock .hljs-control,
 		transition: none !important;
 	}
 }
+
+
+/* ============================================================
+   MRCXY Footer Polish
+   Cleaner footer and RSS/Atom presentation; removes theme-brand clutter.
+   ============================================================ */
+#footer.site-footer {
+	padding: 28px 22px;
+	text-align: center;
+}
+.mrcxy-footer-inner {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	line-height: 1.75;
+}
+.mrcxy-footer-title {
+	font-size: 1.05rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+}
+.mrcxy-footer-subtitle,
+.mrcxy-footer-runtime,
+.mrcxy-footer-metrics {
+	color: rgba(255, 255, 255, 0.68);
+	font-size: 0.92rem;
+}
+.mrcxy-footer-links {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+}
+.mrcxy-footer-links a,
+.mrcxy-footer-metrics span {
+	display: inline-flex;
+	align-items: center;
+	border: 1px solid rgba(255,255,255,0.10);
+	border-radius: 999px;
+	padding: 3px 10px;
+	background: rgba(255,255,255,0.04);
+}
+.mrcxy-footer-runtime {
+	color: #38bdf8;
+	font-weight: 600;
+}
+.mrcxy-footer-metrics {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 6px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.82rem;
+}
+html:not(.darkmode) .mrcxy-footer-subtitle,
+html:not(.darkmode) .mrcxy-footer-runtime,
+html:not(.darkmode) .mrcxy-footer-metrics {
+	color: rgba(30, 30, 30, 0.68);
+}
+html:not(.darkmode) .mrcxy-footer-runtime {
+	color: #0ea5e9;
+}
+html:not(.darkmode) .mrcxy-footer-links a,
+html:not(.darkmode) .mrcxy-footer-metrics span {
+	border-color: rgba(0,0,0,0.10);
+	background: rgba(0,0,0,0.035);
+}
+@media (max-width: 690px) {
+	#footer.site-footer {
+		padding: 22px 14px;
+	}
+	.mrcxy-footer-metrics {
+		font-size: 0.78rem;
+	}
+}

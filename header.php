@@ -113,6 +113,8 @@
 	<meta name="theme-version" content="<?php echo $GLOBALS['theme_version']; ?>">
 
 	<link rel="profile" href="http://gmpg.org/xfn/11">
+	<link id="mrcxy-rss-feed-autodiscovery" rel="alternate" type="application/rss+xml" title="<?php echo esc_attr(get_bloginfo('name')); ?> RSS Feed" href="<?php echo esc_url(get_feed_link('rss2')); ?>">
+	<link rel="alternate" type="application/atom+xml" title="<?php echo esc_attr(get_bloginfo('name')); ?> Atom Feed" href="<?php echo esc_url(get_feed_link('atom')); ?>">
 	<?php if ( is_singular() && pings_open( get_queried_object() ) ) : ?>
 	<link rel="pingback" href="<?php echo esc_url( get_bloginfo( 'pingback_url' ) ); ?>">
 	<?php endif; ?>
