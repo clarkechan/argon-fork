@@ -259,6 +259,11 @@
 	<?php }else if (get_option('argon_enable_smoothscroll_type') != 'disabled'){?>
 		<script src="<?php echo $GLOBALS['assets_path']; ?>/assets/vendor/smoothscroll/smoothscroll1.js"></script>
 	<?php }?>
+<style id="mrcxy-font-override-inline">
+/* Override: system font stack, prevents external font downloads */
+html, body, * { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif !important; }
+@font-face { font-family: "btfFont"; src: local("Segoe UI"), local("Noto Sans SC"); font-display: swap; }
+</style>
 </head>
 
 <?php echo get_option('argon_custom_html_head'); ?>
