@@ -130,18 +130,36 @@
 		// 主题实际使用 Google Fonts 的 Open Sans 和 Noto Serif SC (第 122 行)
 		// 此字体在整个主题中没有 @font-face 定义，从未被使用
 	?>
-
-	<link id="mrcxy-13-font-preload" rel="preload" href="https://static.mrcxy.com/wp-content/themes/argon/fonts/13.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+	<?php wp_head(); ?>
+	<link id="mrcxy-13-subset-font-preload" rel="preload" href="<?php echo esc_url(get_template_directory_uri() . '/fonts/13-subset.woff2'); ?>" as="font" type="font/woff2" crossorigin fetchpriority="high">
 	<style id="mrcxy-13-font-face">
-	/* MRCXY: preload and apply the existing 13.woff2 font from the same URL used by custom CSS. */
+	/* MRCXY: fast first paint with 13-subset.woff2, fall back to full 13.woff2 for rare glyphs. */
+	@font-face {
+		font-family: "btfFontSubset";
+		src: url("<?php echo esc_url(get_template_directory_uri() . '/fonts/13-subset.woff2'); ?>") format("woff2");
+		font-display: swap;
+	}
 	@font-face {
 		font-family: "btfFont";
 		src: url("https://static.mrcxy.com/wp-content/themes/argon/fonts/13.woff2") format("woff2");
 		font-display: swap;
 	}
-	html body { font-family: "btfFont", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif !important; }
+	html body,
+	html body .navbar-nav .nav-link,
+	html body .navbar-brand,
+	html body .post-title,
+	html body .post-content,
+	html body .post-excerpt,
+	html body .banner-title,
+	html body .banner-subtitle,
+	html body #footer,
+	html body .card,
+	html body .btn,
+	html body input,
+	html body textarea {
+		font-family: "btfFontSubset", "btfFont", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif !important;
+	}
 	</style>
-	<?php wp_head(); ?>
 	<?php $GLOBALS['wp_path'] = get_option('argon_wp_path') == '' ? '/' : get_option('argon_wp_path'); ?>
 	<script>
 		document.documentElement.classList.remove("no-js");
