@@ -6022,3 +6022,12 @@ pre.hljs-codeblock code,
 .hljs-selector-class {
 	color: #fabd2f !important;
 }
+/* MRCXY code line-number alignment */
+pre.hljs-codeblock .hljs-ln-numbers,
+pre.hljs-codeblock .hljs-ln-n,
+pre.hljs-codeblock .hljs-ln-code {
+	font-family: var(--mrcxy-code-font) !important;
+	font-size: inherit !important;
+	line-height: inherit !important;
+	vertical-align: baseline !important;
+}

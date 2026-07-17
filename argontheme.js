@@ -1992,7 +1992,13 @@ function mrcxySyncWavyActiveNav(){
 		return;
 	}
 	var categoryHref = $("article .post-meta-detail-catagory-link").first().attr("href") || "";
-	if (categoryHref.indexOf("/category/ai/") >= 0 || categoryHref.indexOf("/category/docker/") >= 0 || categoryHref.indexOf("%e4%b8%93%e9%a2%98") >= 0){
+	var referrerPath = "";
+	try {
+		referrerPath = document.referrer ? new URL(document.referrer).pathname : "";
+	} catch(e){}
+	var storedCategoryPath = sessionStorage.getItem("mrcxyCategoryEntryPath") || "";
+	var cameFromCategory = referrerPath.indexOf("/category/") >= 0 || storedCategoryPath.indexOf("/category/") >= 0;
+	if (cameFromCategory && (categoryHref.indexOf("/category/ai/") >= 0 || categoryHref.indexOf("/category/docker/") >= 0 || categoryHref.indexOf("%e4%b8%93%e9%a2%98") >= 0)){
 		$("#navbar_global .nav-item").filter(function(){
 			return $(this).find(".dropdown-item[href*='/category/ai/'], .dropdown-item[href*='/category/docker/'], .nav-link[href*='%e4%b8%93%e9%a2%98']").length > 0;
 		}).first().addClass("mrcxy-current-nav");
@@ -2000,6 +2006,14 @@ function mrcxySyncWavyActiveNav(){
 }
 $(mrcxySyncWavyActiveNav);
 $(document).on("pjax:success pjax:end", mrcxySyncWavyActiveNav);
+
+$(document).on("click", "a[href*='/category/'], article.post-preview a[href]", function(){
+	try {
+		if (window.location.pathname.indexOf("/category/") >= 0 || this.href.indexOf("/category/") >= 0){
+			sessionStorage.setItem("mrcxyCategoryEntryPath", window.location.pathname);
+		}
+	} catch(e){}
+});
 
 /*Reference 跳转*/
 $(document).on("click", ".reference-link , .reference-list-backlink" , function(e){
