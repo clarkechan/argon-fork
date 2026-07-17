@@ -6031,3 +6031,17 @@ pre.hljs-codeblock .hljs-ln-code {
 	line-height: inherit !important;
 	vertical-align: baseline !important;
 }
+/* MRCXY hide code line numbers - font alignment cannot be fixed */
+pre.hljs-codeblock.hljs-codeblock td.hljs-ln-numbers,
+pre.hljs-codeblock.hljs-codeblock td.hljs-ln-n,
+pre.hljs-codeblock.hljs-codeblock.hljs-transparent-linenumber td.hljs-ln-numbers,
+pre.hljs-codeblock.hljs-codeblock th.hljs-ln-numbers,
+pre.hljs-codeblock.hljs-codeblock .hljs-ln-n,
+.hljs-codeblock td.hljs-ln-numbers,
+.hljs-codeblock td.hljs-ln-n {
+	display: none !important;
+}
+pre.hljs-codeblock:not(.hljs-hide-linenumber) .hljs-ln-code,
+pre.hljs-codeblock.hljs-codeblock .hljs-ln-code {
+	padding-left: 0 !important;
+}
