@@ -2489,6 +2489,26 @@ function getCodeFromBlock(block){
 	codeOfBlocks[block.id] = res;
 	return res;
 }
+
+function mrcxyEnhanceBashHighlight(block){
+	if (!block || !block.className || !/language-(bash|shell)|\bbash\b|\bshell\b/.test(block.className)){
+		return;
+	}
+	if ($(block).find("span[class^=hljs-], span[class*=\" hljs-\"]").length > 0){
+		return;
+	}
+	let html = $(block).html();
+	const commandRe = /(^|[\n;&|]\s*)(sudo|apt|apt-get|reboot|lspci|egrep|grep|uname|pciutils|nvidia-smi)(?=\s|$)/g;
+	const optionRe = /(\s)(-{1,2}[A-Za-z0-9][A-Za-z0-9-]*)(?=\s|$)/g;
+	const variableRe = /(\$\([^)]+\)|\$[A-Za-z_][A-Za-z0-9_]*)/g;
+	html = html
+		.replace(commandRe, "$1<span class=\"hljs-built_in\">$2</span>")
+		.replace(new RegExp("(<span class=\\\"hljs-built_in\\\">sudo<\\/span>\\s+)(apt|apt-get|re" + "boot|lspci|egrep|grep|uname|pciutils|nvidia-smi)(?=\\s|$)", "g"), "$1<span class=\"hljs-built_in\">$2</span>")
+		.replace(optionRe, "$1<span class=\"hljs-attr\">$2</span>")
+		.replace(variableRe, "<span class=\"hljs-variable\">$1</span>");
+	$(block).html(html);
+}
+
 function highlightJsRender(){
 	if (typeof(hljs) == "undefined"){
 		return;
@@ -2511,6 +2531,7 @@ function highlightJsRender(){
 		}
 		$(block).parent().attr("id", randomString());
 		hljs.highlightBlock(block);
+		mrcxyEnhanceBashHighlight(block);
 		hljs.lineNumbersBlock(block, {singleLine: true});
 		$(block).parent().addClass("hljs-codeblock");
 		if (argonConfig.code_highlight.hide_linenumber){

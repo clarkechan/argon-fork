@@ -6004,6 +6004,7 @@ pre.hljs-codeblock code,
 .hljs-number,
 .hljs-regexp,
 .hljs-built_in,
+.hljs-attr,
 .hljs-bullet,
 .hljs-link {
 	color: #d3869b !important;
