@@ -5850,3 +5850,27 @@ html:not(.darkmode) .mrcxy-footer-metrics span {
 		font-size: 0.78rem;
 	}
 }
+
+
+/* MRCXY External Link Hover Polish
+   Default external links stay calm; yellow text + wavy underline appears only on hover/focus.
+   Scoped to post/shuoshuo external links only.
+*/
+article .post-content a[href^="http"]:not([href*="mrcxy.com"]):not([class*="button"]):not(.no-hover-underline),
+.shuoshuo-content a[href^="http"]:not([href*="mrcxy.com"]):not([class*="button"]):not(.no-hover-underline) {
+	color: inherit !important;
+	background-size: 0 6px !important;
+	text-decoration-line: none !important;
+	text-decoration-style: solid !important;
+	text-decoration-color: transparent !important;
+	text-underline-offset: 0.18em;
+}
+article .post-content a[href^="http"]:not([href*="mrcxy.com"]):not([class*="button"]):not(.no-hover-underline):hover,
+article .post-content a[href^="http"]:not([href*="mrcxy.com"]):not([class*="button"]):not(.no-hover-underline):focus-visible,
+.shuoshuo-content a[href^="http"]:not([href*="mrcxy.com"]):not([class*="button"]):not(.no-hover-underline):hover,
+.shuoshuo-content a[href^="http"]:not([href*="mrcxy.com"]):not([class*="button"]):not(.no-hover-underline):focus-visible {
+	color: #facc15 !important;
+	background-size: 20px 6px !important;
+	text-decoration-line: none !important;
+	text-decoration-color: transparent !important;
+}
