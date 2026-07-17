@@ -2565,13 +2565,39 @@ $(document).ready(function(){
 	highlightJsRender();
 	waterflowInit();
 });
+function exitCodeblockFullscreen(block){
+	let $block = $(block);
+	let placeholder = $block.data("mrcxyFullscreenPlaceholder");
+	$block.removeClass("hljs-codeblock-fullscreen");
+	if (placeholder && placeholder.parentNode){
+		placeholder.parentNode.insertBefore(block, placeholder);
+		placeholder.parentNode.removeChild(placeholder);
+	}
+	$block.removeData("mrcxyFullscreenPlaceholder");
+	$("html").removeClass("noscroll codeblock-fullscreen");
+}
 $(document).on("click" , ".hljs-control-fullscreen" , function(){
-	let block = $(this).parent().parent();
-	block.toggleClass("hljs-codeblock-fullscreen");
-	if (block.hasClass("hljs-codeblock-fullscreen")){
-		$("html").addClass("noscroll codeblock-fullscreen");
-	}else{
-		$("html").removeClass("noscroll codeblock-fullscreen");
+	let block = $(this).closest("pre.hljs-codeblock")[0];
+	if (!block){
+		return;
+	}
+	if ($(block).hasClass("hljs-codeblock-fullscreen")){
+		exitCodeblockFullscreen(block);
+		return;
+	}
+	let placeholder = document.createComment("mrcxy-codeblock-fullscreen-placeholder");
+	block.parentNode.insertBefore(placeholder, block);
+	$(block).data("mrcxyFullscreenPlaceholder", placeholder);
+	document.body.appendChild(block);
+	$(block).addClass("hljs-codeblock-fullscreen");
+	$("html").addClass("noscroll codeblock-fullscreen");
+});
+$(document).on("keydown" , function(e){
+	if (e.key === "Escape"){
+		let block = document.querySelector("pre.hljs-codeblock.hljs-codeblock-fullscreen");
+		if (block){
+			exitCodeblockFullscreen(block);
+		}
 	}
 });
 $(document).on("click" , ".hljs-control-toggle-break-line" , function(){
