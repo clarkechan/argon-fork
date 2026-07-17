@@ -5932,29 +5932,14 @@ article .post-content a[href^="http"]:not([href*="mrcxy.com"]):not([class*="butt
 	font-family: var(--mrcxy-code-font) !important;
 }
 
-/* MRCXY u.sb-inspired code palette and link wave */
+/* MRCXY u.sb syntax colors and external link wave only */
 :root {
 	--mrcxy-code-font: "Berkeley Mono", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-	--mrcxy-code-bg: #fbf1c7;
-	--mrcxy-code-fg: #504945;
-	--mrcxy-code-border: #e7e5e4;
-	--mrcxy-code-muted: #7c6f64;
-	--mrcxy-code-line-highlight: #b5761438;
-	--mrcxy-code-inline-bg: #f0efed;
-	--mrcxy-code-inline-border: #e7e5e4;
 	--mrcxy-link-wave: #777169;
 	--mrcxy-wave-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 6'%3E%3Cpath d='M0 3 Q5 0 10 3 T20 3' fill='none' stroke='%23a8a29e' stroke-width='2'/%3E%3C/svg%3E");
 }
 
-html.darkmode,
-html.darkmode :root {
-	--mrcxy-code-bg: #171412;
-	--mrcxy-code-fg: #d5c4a1;
-	--mrcxy-code-border: #2a2624;
-	--mrcxy-code-muted: #a8a29e;
-	--mrcxy-code-line-highlight: #ffdb3347;
-	--mrcxy-code-inline-bg: #3b2e19;
-	--mrcxy-code-inline-border: #55411f;
+html.darkmode {
 	--mrcxy-link-wave: #ffcc00;
 	--mrcxy-wave-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 6'%3E%3Cpath d='M0 3 Q5 0 10 3 T20 3' fill='none' stroke='%23ffcc00' stroke-width='2'/%3E%3C/svg%3E");
 }
@@ -5982,14 +5967,11 @@ article .post-content a[href^="http"]:not([href*="mrcxy.com"]):not([class*="butt
 	background-size: 20px 6px !important;
 }
 
-pre.hljs-codeblock,
-.post-content pre:not(.hljs-codeblock),
-.post-content .hljs,
-.post-content .hljs-codeblock {
-	background: var(--mrcxy-code-bg) !important;
-	border: 1px solid var(--mrcxy-code-border) !important;
-	border-radius: 12px !important;
-	color: var(--mrcxy-code-fg) !important;
+body.single-post #navbar_global .nav-item.mrcxy-current-nav > .nav-link:not(:hover):not(:focus-visible) .nav-link-wave-text,
+body.single-post #navbar_global .navbar-nav > .current-menu-ancestor > .nav-link:not(:hover):not(:focus-visible) .nav-link-wave-text,
+body.single-post #navbar_global .navbar-nav > .current-menu-parent > .nav-link:not(:hover):not(:focus-visible) .nav-link-wave-text {
+	color: inherit !important;
+	background-size: 0 6px !important;
 }
 
 code[hljs-codeblock-inner],
@@ -5999,25 +5981,9 @@ pre.hljs-codeblock code,
 .post-content .hljs table,
 .post-content .hljs td,
 .post-content .hljs-ln-line,
-.post-content .hljs-ln-code {
+.post-content .hljs-ln-code,
+.post-content code:not([hljs-codeblock-inner]) {
 	font-family: var(--mrcxy-code-font) !important;
-	color: var(--mrcxy-code-fg) !important;
-	background: var(--mrcxy-code-bg) !important;
-}
-
-.post-content .hljs-ln-numbers,
-.post-content .hljs-ln-n,
-pre.hljs-codeblock.hljs-transparent-linenumber .hljs-ln-numbers {
-	color: var(--mrcxy-code-muted) !important;
-	background: var(--mrcxy-code-bg) !important;
-}
-
-.post-content code:not([hljs-codeblock-inner]):not(.hljs *) {
-	font-family: var(--mrcxy-code-font) !important;
-	color: var(--mrcxy-code-fg) !important;
-	background-color: var(--mrcxy-code-inline-bg) !important;
-	border-color: var(--mrcxy-code-inline-border) !important;
-	border-radius: 6px !important;
 }
 
 .hljs-keyword,
@@ -6055,45 +6021,4 @@ pre.hljs-codeblock.hljs-transparent-linenumber .hljs-ln-numbers {
 .hljs-selector-id,
 .hljs-selector-class {
 	color: #fabd2f !important;
-}
-
-.hljs-ln tr:hover .hljs-ln-code,
-.hljs-ln tr:hover .hljs-ln-numbers {
-	background: var(--mrcxy-code-line-highlight) !important;
-}
-
-/* MRCXY single post nav: no parent topic active wave */
-body.single-post #navbar_global .nav-item.mrcxy-current-nav > .nav-link:not(:hover):not(:focus-visible) .nav-link-wave-text,
-body.single-post #navbar_global .navbar-nav > .current-menu-ancestor > .nav-link:not(:hover):not(:focus-visible) .nav-link-wave-text,
-body.single-post #navbar_global .navbar-nav > .current-menu-parent > .nav-link:not(:hover):not(:focus-visible) .nav-link-wave-text {
-	color: inherit !important;
-	background-size: 0 6px !important;
-}
-
-/* MRCXY single post nav hard stop parent topic wave */
-body.single-post #navbar_global .nav-item.mrcxy-current-nav > .nav-link .nav-link-wave-text,
-body.single-post #navbar_global .navbar-nav > .current-menu-ancestor > .nav-link .nav-link-wave-text,
-body.single-post #navbar_global .navbar-nav > .current-menu-parent > .nav-link .nav-link-wave-text {
-	background-size: 0 6px !important;
-}
-
-/* MRCXY code palette de-emphasis: blend with site */
-html.darkmode {
-	--mrcxy-code-bg: #101722;
-	--mrcxy-code-fg: #d8c9a7;
-	--mrcxy-code-border: rgba(120, 160, 255, 0.14);
-	--mrcxy-code-muted: #788394;
-	--mrcxy-code-line-highlight: rgba(255, 204, 0, 0.12);
-	--mrcxy-code-inline-bg: rgba(255, 204, 0, 0.10);
-	--mrcxy-code-inline-border: rgba(255, 204, 0, 0.22);
-}
-
-pre.hljs-codeblock,
-.post-content pre:not(.hljs-codeblock),
-.post-content .hljs-codeblock {
-	box-shadow: inset 0 1px 0 rgba(255,255,255,0.035), 0 8px 24px rgba(0,0,0,0.16) !important;
-}
-
-code[hljs-codeblock-inner] {
-	box-shadow: none !important;
 }
