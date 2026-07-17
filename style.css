@@ -5896,3 +5896,38 @@ article .post-content a[href^="http"]:not([href*="mrcxy.com"]):not([class*="butt
 .single-post .additional-content-after-post a {
 	word-break: break-word;
 }
+
+/* MRCXY code font: match u.sb mono stack */
+:root {
+	--mrcxy-code-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.post-content pre,
+.post-content code,
+.post-content kbd,
+.post-content samp,
+.post-content .hljs,
+.post-content .hljs-codeblock,
+.post-content .hljs-ln,
+.post-content .hljs-ln-line,
+.post-content .hljs-ln-code,
+.post-content .hljs-ln-numbers,
+.hljs-codeblock,
+.hljs-codeblock code,
+.hljs-codeblock table,
+.hljs-codeblock td {
+	font-family: var(--mrcxy-code-font) !important;
+	font-feature-settings: normal;
+	font-variation-settings: normal;
+}
+
+.post-content pre,
+.post-content .hljs,
+.post-content .hljs-codeblock {
+	font-size: 0.95em;
+	line-height: 1.45;
+}
+
+.post-content code:not(pre code):not(.hljs code) {
+	font-family: var(--mrcxy-code-font) !important;
+}

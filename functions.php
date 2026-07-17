@@ -345,9 +345,11 @@ function get_additional_content_after_post(){
 	if ($res == ""){
 		$res = get_option("argon_additional_content_after_post");
 	}
+	$permalink = get_permalink($postID);
+	$prettyPermalink = urldecode($permalink);
 	$res = str_replace("\n", "</br>", $res);
-	$res = str_replace("%url%", get_permalink($postID), $res);
-	$res = str_replace("%link%", '<a href="' . get_permalink($postID) . '" target="_blank">' . get_permalink($postID) . '</a>', $res);
+	$res = str_replace("%url%", '<a class="mrcxy-original-link" href="' . esc_url($permalink) . '" target="_blank" rel="noopener">' . esc_html(get_the_title()) . '</a>', $res);
+	$res = str_replace("%link%", '<a href="' . esc_url($permalink) . '" target="_blank" rel="noopener">' . esc_html($prettyPermalink) . '</a>', $res);
 	$res = str_replace("%title%", get_the_title(), $res);
 	$res = str_replace("%author%", get_the_author(), $res);
 	return $res;
