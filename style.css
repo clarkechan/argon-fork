@@ -5714,3 +5714,63 @@ html.darkmode #navbar_global .navbar-nav > .current-menu-parent > .nav-link .nav
 html.darkmode #navbar_global .nav-item > .nav-link:hover .nav-link-wave-text {
 	background-image: var(--mrcxy-wave-cyan-svg) !important;
 }
+
+
+/* ============================================================
+   MRCXY Codeblock Fullscreen Stability
+   Fix: entering/exiting codeblock fullscreen could repaint a large
+   scaled fixed layer, causing intermittent jank/black-screen flashes.
+   Keep behavior, remove expensive animation, and force stable scrolling.
+   ============================================================ */
+html.codeblock-fullscreen,
+html.codeblock-fullscreen body {
+	overflow: hidden !important;
+}
+pre.hljs-codeblock.hljs-codeblock-fullscreen {
+	position: fixed !important;
+	inset: 0 !important;
+	z-index: 2147483000 !important;
+	width: 100vw !important;
+	height: 100vh !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	animation: none !important;
+	transform: none !important;
+	opacity: 1 !important;
+	background: #1e1e1e !important;
+	contain: layout paint style;
+}
+pre.hljs-codeblock.hljs-codeblock-fullscreen > code[hljs-codeblock-inner] {
+	position: absolute !important;
+	inset: 0 !important;
+	width: 100vw !important;
+	height: 100vh !important;
+	max-width: none !important;
+	max-height: none !important;
+	margin: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	overflow: auto !important;
+	-webkit-overflow-scrolling: touch;
+}
+pre.hljs-codeblock.hljs-codeblock-fullscreen:before,
+pre.hljs-codeblock.hljs-codeblock-fullscreen .hljs-control {
+	z-index: 2147483001 !important;
+}
+pre.hljs-codeblock.hljs-codeblock-fullscreen .hljs-control {
+	opacity: 1 !important;
+}
+pre.hljs-codeblock .hljs-ln-numbers,
+pre.hljs-codeblock .hljs-ln-code,
+pre.hljs-codeblock .hljs-control,
+.hljs-control .hljs-control-btn,
+.hljs-control-btn:before {
+	transition-property: opacity, background-color, color !important;
+}
+@media (prefers-reduced-motion: reduce) {
+	pre.hljs-codeblock.hljs-codeblock-fullscreen,
+	pre.hljs-codeblock.hljs-codeblock-fullscreen * {
+		animation: none !important;
+		transition: none !important;
+	}
+}
