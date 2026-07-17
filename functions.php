@@ -12,13 +12,13 @@ add_action('after_setup_theme','theme_slug_setup');
 // 修改 CSP 以允许 vendor 库使用 eval (highlight.js, argon_js_merged.js 等需要)
 // 方法1: 通过响应头
 function argon_modify_csp_header() {
-	header("Content-Security-Policy: script-src 'self' 'unsafe-inline' 'unsafe-eval' https: http:; style-src 'self' 'unsafe-inline' https: http:; img-src 'self' data: https: http:;");
+	header("Content-Security-Policy: script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; connect-src 'self' https:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; upgrade-insecure-requests;");
 }
 add_action('send_headers', 'argon_modify_csp_header', 1);
 
 // 方法2: 通过 meta 标签（作为后备）
 function argon_add_csp_meta() {
-	echo '<meta http-equiv="Content-Security-Policy" content="script-src \'self\' \'unsafe-inline\' \'unsafe-eval\' https: http:; style-src \'self\' \'unsafe-inline\' https: http:; img-src \'self\' data: https: http:;">' . "\n";
+	echo '<meta http-equiv="Content-Security-Policy" content="script-src \'self\' \'unsafe-inline\' \'unsafe-eval\' https:; style-src \'self\' \'unsafe-inline\' https:; img-src \'self\' data: https:; font-src \'self\' data: https:; connect-src \'self\' https:; object-src \'none\'; base-uri \'self\'; frame-ancestors \'self\'; upgrade-insecure-requests;">' . "\n";
 }
 add_action('wp_head', 'argon_add_csp_meta', 1);
 
@@ -3388,3 +3388,19 @@ function baidu_record() {
         echo '<a style="color:red;" rel="external nofollow" title="点击提交，谢谢您！" target="_blank" href="http://zhanzhang.baidu.com/sitesubmit/index?sitename='.get_permalink().'">百度未收录</a>';
    }
 }
+
+/**
+ * MRCXY baseline security headers for dynamic WordPress responses.
+ * Static assets are still handled by the upstream web server/cache layer.
+ */
+function mrcxy_add_security_headers() {
+    if (headers_sent()) {
+        return;
+    }
+    header_remove('X-Powered-By');
+    header('X-Content-Type-Options: nosniff');
+    header('Referrer-Policy: strict-origin-when-cross-origin');
+    header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
+    header('X-Frame-Options: SAMEORIGIN');
+}
+add_action('send_headers', 'mrcxy_add_security_headers', 20);
