@@ -5850,3 +5850,28 @@ html:not(.darkmode) .mrcxy-footer-metrics span {
 		font-size: 0.78rem;
 	}
 }
+
+
+/* MRCXY System Font Stack — blocks external font loading */
+/* BEATS !important from bloghelper/deng.css btfFont custom font (3.6MB woff2) */
+body, p, h1, h2, h3, h4, h5, h6, .post-title, .card, #rightbar, #leftbar, #footer,
+.navbar, .nav-link, .btn, .badge, .page-link, .post-meta, #navbar_global *,
+html body, html body p, html body div, html body span, html body a,
+html body h1, html body h2, html body h3, html body h4, html body h5, html body h6,
+html body li, html body td, html body th, html body blockquote, html body code,
+html body pre, html body article, html body section, html body nav {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "HarmonyOS Sans SC", "Source Han Sans SC", "Noto Sans CJK SC", system-ui, sans-serif !important;
+}
+
+body, p, h1, h2, h3, h4, h5, h6, .post-title, .card, #rightbar, #leftbar, #footer,
+.navbar, .nav-link, .btn, .badge, .page-link, .post-meta, #navbar_global * {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "HarmonyOS Sans SC", "Source Han Sans SC", "Noto Sans CJK SC", system-ui, sans-serif !important;
+}
+
+/* MRCXY Neutralize btfFont — prevent 3.6MB woff2 download */
+@font-face { font-family: "btfFont"; src: local("Segoe UI"), local("Noto Sans SC"), local("Microsoft YaHei"); font-display: swap; }
+
+/* MRCXY Body Font Force — beats bloghelper inline !important */
+html body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "HarmonyOS Sans SC", "Source Han Sans SC", "Noto Sans CJK SC", system-ui, sans-serif !important;
+}
