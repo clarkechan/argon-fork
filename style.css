@@ -5672,104 +5672,34 @@ html.darkmode #navbar_global .nav-item > .nav-link:hover .nav-link-wave-text {
 
 
 /* ============================================================
-   MRCXY Industrial AI Color System v1
-   Scope: color, surface, rhythm and low-noise technical atmosphere.
-   Revert: git revert <commit>. CSS-only; no PHP/JS/DB changes.
-   Inspired by u.sb's disciplined design system, adapted for Clarke's
-   AI / industrial engineering blog identity.
+   MRCXY Minimal Keep: cyan waves and 16px cards
+   User feedback: revert the broad industrial color system, keep only
+   the wave accent color and reduced card radius. CSS-only.
    ============================================================ */
 :root {
-	--mrcxy-bg: #f6f7f8;
-	--mrcxy-surface: #ffffff;
-	--mrcxy-surface-soft: #eef1f4;
-	--mrcxy-panel: #f3f5f7;
-	--mrcxy-ink: #111827;
-	--mrcxy-content: #374151;
-	--mrcxy-muted: #6b7280;
-	--mrcxy-border: rgba(15, 23, 42, 0.11);
-	--mrcxy-accent: #0ea5e9;
-	--mrcxy-accent-2: #38bdf8;
-	--mrcxy-accent-warn: #f59e0b;
-	--mrcxy-accent-rgb: 14, 165, 233;
-	--mrcxy-radius-card: 16px;
-	--mrcxy-radius-panel: 12px;
-	--mrcxy-shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.08);
-	--mrcxy-shadow-hover: 0 18px 44px rgba(14, 165, 233, 0.14);
-	--mrcxy-wave-svg: url("data:image/svg+xml,%3Csvg width='20' height='6' viewBox='0 0 20 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q2.5 0.5 5 3 T10 3 T15 3 T20 3' fill='none' stroke='%230ea5e9' stroke-width='1.35' stroke-linecap='round'/%3E%3C/svg%3E");
+	--mrcxy-wave-cyan-svg: url("data:image/svg+xml,%3Csvg width='20' height='6' viewBox='0 0 20 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q2.5 0.5 5 3 T10 3 T15 3 T20 3' fill='none' stroke='%230ea5e9' stroke-width='1.35' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 html.darkmode {
-	--mrcxy-bg: #080c10;
-	--mrcxy-surface: #111827;
-	--mrcxy-surface-soft: #0f172a;
-	--mrcxy-panel: #101923;
-	--mrcxy-ink: #f3f4f6;
-	--mrcxy-content: #d1d5db;
-	--mrcxy-muted: #9ca3af;
-	--mrcxy-border: rgba(148, 163, 184, 0.16);
-	--mrcxy-accent: #38bdf8;
-	--mrcxy-accent-2: #67e8f9;
-	--mrcxy-accent-warn: #facc15;
-	--mrcxy-accent-rgb: 56, 189, 248;
-	--mrcxy-shadow-soft: 0 10px 32px rgba(0, 0, 0, 0.34);
-	--mrcxy-shadow-hover: 0 18px 52px rgba(56, 189, 248, 0.14);
-	--mrcxy-wave-svg: url("data:image/svg+xml,%3Csvg width='20' height='6' viewBox='0 0 20 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q2.5 0.5 5 3 T10 3 T15 3 T20 3' fill='none' stroke='%2338bdf8' stroke-width='1.35' stroke-linecap='round'/%3E%3C/svg%3E");
+	--mrcxy-wave-cyan-svg: url("data:image/svg+xml,%3Csvg width='20' height='6' viewBox='0 0 20 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 3 Q2.5 0.5 5 3 T10 3 T15 3 T20 3' fill='none' stroke='%2338bdf8' stroke-width='1.35' stroke-linecap='round'/%3E%3C/svg%3E");
 }
-html,
-body {
-	color: var(--mrcxy-content);
-	background-color: var(--mrcxy-bg) !important;
+.card,
+.post.card,
+article.card,
+#rightbar > .card {
+	border-radius: 16px !important;
 }
-body.home,
-body.blog,
-body.archive,
-body.search,
-body.category,
-body.tag,
-body.single-post,
-body.page {
-	background-image:
-		radial-gradient(900px 420px at 18% -10%, rgba(var(--mrcxy-accent-rgb), 0.16), transparent 62%),
-		radial-gradient(760px 360px at 88% 8%, rgba(15, 23, 42, 0.10), transparent 66%),
-		linear-gradient(rgba(var(--mrcxy-accent-rgb), 0.032) 1px, transparent 1px),
-		linear-gradient(90deg, rgba(var(--mrcxy-accent-rgb), 0.032) 1px, transparent 1px) !important;
-	background-size: auto, auto, 32px 32px, 32px 32px !important;
-	background-attachment: fixed, fixed, fixed, fixed !important;
+@media screen and (max-width: 690px) {
+	.card,
+	.post.card,
+	article.card,
+	#rightbar > .card {
+		border-radius: 14px !important;
+	}
 }
-html.darkmode body.home,
-html.darkmode body.blog,
-html.darkmode body.archive,
-html.darkmode body.search,
-html.darkmode body.category,
-html.darkmode body.tag,
-html.darkmode body.single-post,
-html.darkmode body.page {
-	background-image:
-		radial-gradient(1000px 460px at 16% -12%, rgba(var(--mrcxy-accent-rgb), 0.18), transparent 64%),
-		radial-gradient(800px 360px at 92% 8%, rgba(245, 158, 11, 0.055), transparent 65%),
-		linear-gradient(rgba(var(--mrcxy-accent-rgb), 0.038) 1px, transparent 1px),
-		linear-gradient(90deg, rgba(var(--mrcxy-accent-rgb), 0.038) 1px, transparent 1px) !important;
-}
-#navbar_global,
-html.darkmode #navbar_global,
-.navbar-main,
-html.darkmode .navbar-main {
-	background: color-mix(in srgb, var(--mrcxy-surface) 88%, transparent) !important;
-	border-bottom: 1px solid var(--mrcxy-border);
-	box-shadow: 0 8px 28px rgba(2, 6, 23, 0.10);
-	backdrop-filter: blur(18px) saturate(145%);
-}
-#navbar_global .navbar-brand,
-#navbar_global .nav-link,
-html.darkmode #navbar_global .navbar-brand,
-html.darkmode #navbar_global .nav-link {
-	color: var(--mrcxy-ink) !important;
-}
-#navbar_global .nav-link:hover,
-#navbar_global .nav-item.mrcxy-current-nav > .nav-link,
-html.darkmode #navbar_global .nav-link:hover,
-html.darkmode #navbar_global .nav-item.mrcxy-current-nav > .nav-link {
-	color: var(--mrcxy-accent) !important;
-}
+article .post-content a:not([class*="button"]):not(.no-hover-underline),
+.shuoshuo-content a:not([class*="button"]):not(.no-hover-underline),
+html.darkmode article .post-content a:not([class*="button"]):not(.no-hover-underline),
+html.darkmode .shuoshuo-content a:not([class*="button"]):not(.no-hover-underline),
 #navbar_global .nav-item.mrcxy-current-nav > .nav-link .nav-link-wave-text,
 #navbar_global .navbar-nav > .current-menu-item > .nav-link .nav-link-wave-text,
 #navbar_global .navbar-nav > .current_page_item > .nav-link .nav-link-wave-text,
@@ -5782,274 +5712,5 @@ html.darkmode #navbar_global .navbar-nav > .current_page_item > .nav-link .nav-l
 html.darkmode #navbar_global .navbar-nav > .current-menu-ancestor > .nav-link .nav-link-wave-text,
 html.darkmode #navbar_global .navbar-nav > .current-menu-parent > .nav-link .nav-link-wave-text,
 html.darkmode #navbar_global .nav-item > .nav-link:hover .nav-link-wave-text {
-	background-image: var(--mrcxy-wave-svg) !important;
-	background-size: 20px 6px;
-}
-.card,
-.post.card,
-article.card,
-#rightbar > .card,
-html.darkmode .card,
-html.darkmode .post.card,
-html.darkmode article.card,
-html.darkmode #rightbar > .card {
-	background: color-mix(in srgb, var(--mrcxy-surface) 94%, transparent) !important;
-	border: 1px solid var(--mrcxy-border) !important;
-	border-radius: var(--mrcxy-radius-card) !important;
-	box-shadow: var(--mrcxy-shadow-soft) !important;
-	color: var(--mrcxy-content);
-}
-.home .post.card:hover,
-.blog .post.card:hover,
-.archive .post.card:hover,
-.search .post.card:hover,
-.category .post.card:hover,
-.tag .post.card:hover,
-#rightbar > .card:hover {
-	border-color: rgba(var(--mrcxy-accent-rgb), 0.34) !important;
-	box-shadow: var(--mrcxy-shadow-hover) !important;
-}
-.post-title,
-.post-title a,
-.card-title,
-#rightbar > .card > h6,
-html.darkmode .post-title,
-html.darkmode .post-title a,
-html.darkmode .card-title,
-html.darkmode #rightbar > .card > h6 {
-	color: var(--mrcxy-ink) !important;
-}
-.post-title a:hover,
-article .post-content a:hover,
-.shuoshuo-content a:hover,
-#footer a:hover,
-html.darkmode .post-title a:hover,
-html.darkmode article .post-content a:hover,
-html.darkmode .shuoshuo-content a:hover,
-html.darkmode #footer a:hover {
-	color: var(--mrcxy-accent) !important;
-}
-.post-meta,
-.post-meta a,
-.post-meta-detail,
-.post-meta-detail a,
-.card .text-muted,
-#rightbar,
-#rightbar a,
-html.darkmode .post-meta,
-html.darkmode .post-meta a,
-html.darkmode .post-meta-detail,
-html.darkmode .post-meta-detail a,
-html.darkmode .card .text-muted,
-html.darkmode #rightbar,
-html.darkmode #rightbar a {
-	color: var(--mrcxy-muted) !important;
-}
-.badge,
-.tag.badge,
-.post-meta-detail-catagory-link,
-.post-meta-detail-tag-link,
-.btn-primary,
-.page-link,
-html.darkmode .badge,
-html.darkmode .tag.badge,
-html.darkmode .post-meta-detail-catagory-link,
-html.darkmode .post-meta-detail-tag-link,
-html.darkmode .btn-primary,
-html.darkmode .page-link {
-	border-color: rgba(var(--mrcxy-accent-rgb), 0.22) !important;
-	background: rgba(var(--mrcxy-accent-rgb), 0.10) !important;
-	color: var(--mrcxy-accent) !important;
-}
-.btn-primary:hover,
-.page-link:hover,
-html.darkmode .btn-primary:hover,
-html.darkmode .page-link:hover {
-	background: rgba(var(--mrcxy-accent-rgb), 0.18) !important;
-	border-color: rgba(var(--mrcxy-accent-rgb), 0.42) !important;
-}
-pre,
-code,
-kbd,
-.post-content pre,
-.post-content code,
-html.darkmode pre,
-html.darkmode code,
-html.darkmode kbd,
-html.darkmode .post-content pre,
-html.darkmode .post-content code {
-	border-color: var(--mrcxy-border) !important;
-	border-radius: var(--mrcxy-radius-panel) !important;
-}
-.post-content code:not(pre code),
-html.darkmode .post-content code:not(pre code) {
-	background: rgba(var(--mrcxy-accent-rgb), 0.10) !important;
-	color: var(--mrcxy-accent) !important;
-	border-radius: 6px !important;
-}
-article .post-content a:not([class*="button"]):not(.no-hover-underline),
-.shuoshuo-content a:not([class*="button"]):not(.no-hover-underline),
-html.darkmode article .post-content a:not([class*="button"]):not(.no-hover-underline),
-html.darkmode .shuoshuo-content a:not([class*="button"]):not(.no-hover-underline) {
-	background-image: var(--mrcxy-wave-svg) !important;
-}
-#rightbar > .card > h6:before,
-.progress-bar,
-#nprogress .bar,
-#fabtn_reading_progress_bar,
-html.darkmode #rightbar > .card > h6:before,
-html.darkmode .progress-bar,
-html.darkmode #nprogress .bar,
-html.darkmode #fabtn_reading_progress_bar {
-	background: linear-gradient(90deg, var(--mrcxy-accent), var(--mrcxy-accent-2)) !important;
-}
-#footer,
-html.darkmode #footer {
-	background: color-mix(in srgb, var(--mrcxy-surface) 92%, transparent) !important;
-	border-top: 1px solid var(--mrcxy-border);
-	color: var(--mrcxy-muted) !important;
-}
-#footer .runtime,
-#footer [style*="color"],
-html.darkmode #footer .runtime,
-html.darkmode #footer [style*="color"] {
-	color: var(--mrcxy-accent) !important;
-}
-::selection {
-	background: rgba(var(--mrcxy-accent-rgb), 0.28);
-	color: var(--mrcxy-ink);
-}
-@media screen and (max-width: 690px) {
-	body.home,
-	body.blog,
-	body.archive,
-	body.search,
-	body.category,
-	body.tag,
-	body.single-post,
-	body.page {
-		background-size: auto, auto, 26px 26px, 26px 26px !important;
-	}
-	.card,
-	.post.card,
-	article.card,
-	#rightbar > .card {
-		border-radius: 14px !important;
-	}
-}
-@media print {
-	body,
-	.card,
-	.post.card,
-	article.card,
-	#rightbar > .card {
-		background: #fff !important;
-		box-shadow: none !important;
-	}
-}
-
-
-/* MRCXY Industrial AI Color System v1.1 QA polish
-   Tightens sidebar/footer/special cards into the same blue-black system. */
-html.darkmode .post-content,
-html.darkmode .post-content p,
-html.darkmode article .post-content,
-html.darkmode .shuoshuo-content,
-html.darkmode .post-excerpt,
-html.darkmode .post-preview {
-	color: #d6deea !important;
-}
-#leftbar,
-#rightbar,
-#leftbar .card,
-#rightbar .card,
-#rightbar > .card,
-html.darkmode #leftbar,
-html.darkmode #rightbar,
-html.darkmode #leftbar .card,
-html.darkmode #rightbar .card,
-html.darkmode #rightbar > .card {
-	background: color-mix(in srgb, var(--mrcxy-surface) 90%, transparent) !important;
-	border-color: var(--mrcxy-border) !important;
-	box-shadow: var(--mrcxy-shadow-soft) !important;
-}
-#leftbar .card-title,
-#rightbar .card-title,
-#leftbar h1,
-#leftbar h2,
-#leftbar h3,
-#leftbar h4,
-#leftbar h5,
-#leftbar h6,
-#rightbar h1,
-#rightbar h2,
-#rightbar h3,
-#rightbar h4,
-#rightbar h5,
-#rightbar h6,
-html.darkmode #leftbar .card-title,
-html.darkmode #rightbar .card-title,
-html.darkmode #leftbar h1,
-html.darkmode #leftbar h2,
-html.darkmode #leftbar h3,
-html.darkmode #leftbar h4,
-html.darkmode #leftbar h5,
-html.darkmode #leftbar h6,
-html.darkmode #rightbar h1,
-html.darkmode #rightbar h2,
-html.darkmode #rightbar h3,
-html.darkmode #rightbar h4,
-html.darkmode #rightbar h5,
-html.darkmode #rightbar h6 {
-	color: var(--mrcxy-ink) !important;
-}
-.shuoshuo-preview-container,
-html.darkmode .shuoshuo-preview-container,
-.post-preview-container,
-html.darkmode .post-preview-container {
-	background: color-mix(in srgb, var(--mrcxy-surface-soft) 88%, transparent) !important;
-	border: 1px solid var(--mrcxy-border) !important;
-	border-radius: var(--mrcxy-radius-card) !important;
-	box-shadow: var(--mrcxy-shadow-soft) !important;
-	color: var(--mrcxy-content) !important;
-}
-.shuoshuo-preview-container:hover,
-html.darkmode .shuoshuo-preview-container:hover,
-.post-preview-container:hover,
-html.darkmode .post-preview-container:hover {
-	border-color: rgba(var(--mrcxy-accent-rgb), 0.32) !important;
-	box-shadow: var(--mrcxy-shadow-hover) !important;
-}
-#footer,
-html.darkmode #footer,
-footer,
-html.darkmode footer {
-	background: color-mix(in srgb, var(--mrcxy-surface) 94%, transparent) !important;
-	border: 1px solid var(--mrcxy-border) !important;
-	border-radius: var(--mrcxy-radius-card) var(--mrcxy-radius-card) 0 0 !important;
-	box-shadow: 0 -8px 28px rgba(2, 6, 23, 0.16) !important;
-}
-#footer *,
-html.darkmode #footer *,
-footer *,
-html.darkmode footer * {
-	border-color: var(--mrcxy-border) !important;
-}
-#footer [style*="#00"],
-#footer [style*="green"],
-html.darkmode #footer [style*="#00"],
-html.darkmode #footer [style*="green"] {
-	color: var(--mrcxy-accent) !important;
-}
-.search-form,
-.searchform,
-input[type="search"],
-input.search,
-html.darkmode .search-form,
-html.darkmode .searchform,
-html.darkmode input[type="search"],
-html.darkmode input.search {
-	background: color-mix(in srgb, var(--mrcxy-panel) 92%, transparent) !important;
-	border-color: var(--mrcxy-border) !important;
-	color: var(--mrcxy-content) !important;
+	background-image: var(--mrcxy-wave-cyan-svg) !important;
 }
