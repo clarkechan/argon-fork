@@ -11,11 +11,6 @@
 			<a href="https://wordpress.com/" target="_blank" rel="noopener">Powered by WordPress</a>
 		</div>
 		<div class="mrcxy-footer-runtime" id="mrcxy-site-age" data-birth="2022-05-20">站点已运行计算中…</div>
-		<div class="mrcxy-footer-metrics">
-			<span>耗时 <?php echo esc_html(timer_stop(0, 3)); ?> 秒</span>
-			<span>查询 <?php echo esc_html(get_num_queries()); ?> 次</span>
-			<span>内存 <?php echo esc_html(number_format(memory_get_peak_usage() / 1024 / 1024, 2)); ?> MB</span>
-		</div>
 	</div>
 	<script>
 	(function(){
