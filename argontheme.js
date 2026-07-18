@@ -1963,6 +1963,34 @@ $(document).pjax("a[href]:not([no-pjax]):not(.no-pjax):not([target='_blank']):no
 });
 
 
+/* MRCXY body class sync for PJAX pages */
+function mrcxySyncPjaxBodyClass(responseHtml){
+	if (typeof responseHtml !== "string"){
+		return;
+	}
+	var matched = responseHtml.match(/<body[^>]*class=["']([^"']*)["']/i);
+	if (!matched || !matched[1]){
+		return;
+	}
+	var runtimeClasses = [];
+	var keepPrefixes = ["with-headroom", "headroom---", "leftbar-can-headroom"];
+	$(document.body.className.split(/\s+/)).each(function(_, cls){
+		if (!cls){
+			return;
+		}
+		for (var i = 0; i < keepPrefixes.length; i++){
+			if (cls.indexOf(keepPrefixes[i]) === 0){
+				runtimeClasses.push(cls);
+				return;
+			}
+		}
+	});
+	document.body.className = $.trim(matched[1] + " " + runtimeClasses.join(" "));
+}
+$(document).on("pjax:success", function(e, responseHtml){
+	mrcxySyncPjaxBodyClass(responseHtml);
+});
+
 /* MRCXY active nav sync for PJAX pages */
 function mrcxySyncWavyActiveNav(){
 	var currentPath = window.location.pathname.replace(/\/$/, '') || '/';
