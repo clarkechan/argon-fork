@@ -6612,3 +6612,65 @@ body.page-template-shuoshuo #main article.shuoshuo-main {
 html:not(.darkmode) body.page-template-shuoshuo #main article.shuoshuo-main {
 	background-color: var(--mrcxy-stable-surface) !important;
 }
+
+/* MRCXY timeline text-only correction: remove card bars, keep text-length waves. */
+.archive-timeline .archive-timeline-title {
+	background: transparent !important;
+	-webkit-backdrop-filter: none !important;
+	backdrop-filter: none !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	border-radius: 0 !important;
+	min-height: 0 !important;
+	height: auto !important;
+	padding: 3px 0 12px 14px !important;
+	margin-bottom: 8px;
+}
+.archive-timeline .archive-timeline-title:empty {
+	min-height: 20px !important;
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+	margin-bottom: 8px;
+}
+.archive-timeline .archive-timeline-title:empty:before {
+	top: 50% !important;
+}
+.archive-timeline-title > a {
+	display: inline !important;
+	width: auto !important;
+	max-width: none !important;
+	color: var(--mrcxy-stable-text) !important;
+	font-weight: 650;
+	line-height: 1.65;
+	padding-bottom: 3px;
+	background-image: var(--mrcxy-wave-cyan-svg) !important;
+	background-repeat: repeat-x !important;
+	background-position: 0 100% !important;
+	background-size: 0 6px !important;
+	text-decoration: none !important;
+	transition: color 0.18s ease, background-size 0.2s ease !important;
+}
+.archive-timeline-title > a:hover,
+.archive-timeline-title > a:focus-visible {
+	color: var(--mrcxy-stable-accent) !important;
+	background-size: 20px 6px !important;
+}
+.archive-timeline-title > a:before {
+	display: none !important;
+}
+
+/* MRCXY timeline priority fix: beat .bg-white and block link width. */
+body.page-template-timeline .archive-timeline .archive-timeline-title {
+	background: transparent !important;
+	background-color: transparent !important;
+}
+body.page-template-timeline .archive-timeline .archive-timeline-title > a {
+	display: inline-block !important;
+	width: fit-content !important;
+	max-width: 100% !important;
+	background-size: 0 6px !important;
+}
+body.page-template-timeline .archive-timeline .archive-timeline-title > a:hover,
+body.page-template-timeline .archive-timeline .archive-timeline-title > a:focus-visible {
+	background-size: 20px 6px !important;
+}
