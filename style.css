@@ -6960,3 +6960,22 @@ html.darkmode #leftbar_tab_tools .widget_calendar td a[aria-current="date"] {
 	background: rgba(56, 189, 248, 0.3) !important;
 	box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.08) !important;
 }
+
+/* MRCXY calendar hover correction: archive links should not look selected. */
+html.darkmode #leftbar_tab_tools .widget_calendar td a:hover,
+html.darkmode #leftbar_tab_tools .widget_calendar td a:focus-visible {
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	color: rgba(125, 211, 252, 0.98) !important;
+	text-decoration: underline !important;
+	text-decoration-color: rgba(125, 211, 252, 0.55) !important;
+	text-underline-offset: 3px !important;
+}
+html.darkmode #leftbar_tab_tools .widget_calendar td a[aria-current="date"]:hover,
+html.darkmode #leftbar_tab_tools .widget_calendar td a[aria-current="date"]:focus-visible {
+	border-radius: 50% !important;
+	background: rgba(56, 189, 248, 0.36) !important;
+	text-decoration: none !important;
+}
