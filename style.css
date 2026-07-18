@@ -6674,3 +6674,15 @@ body.page-template-timeline .archive-timeline .archive-timeline-title > a:hover,
 body.page-template-timeline .archive-timeline .archive-timeline-title > a:focus-visible {
 	background-size: 20px 6px !important;
 }
+
+/* MRCXY timeline label/line correction: remove extra page line and prevent year/month overlap. */
+body.page-template-timeline .archive-timeline:before {
+	content: none !important;
+	display: none !important;
+}
+body.page-template-timeline .archive-timeline-year + .archive-timeline-title:empty {
+	min-height: 42px !important;
+}
+body.page-template-timeline .archive-timeline-month.first-month-of-year + .archive-timeline-title {
+	margin-top: 0 !important;
+}
