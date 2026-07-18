@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <?php
-	$htmlclasses = "";
+	$htmlclasses = "darkmode ";
 	if (get_option('argon_page_layout') == "single"){
 		$htmlclasses .= "single-column ";
 	}

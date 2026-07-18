@@ -6735,18 +6735,3 @@ html:not(.darkmode) #main article.shuoshuo-main {
 	width: fit-content !important;
 	max-width: 100% !important;
 }
-
-/* MRCXY page-template background parity: match timeline/shuoshuo to homepage dark layer. */
-html.darkmode body.page-template-timeline #content::before,
-html.darkmode body.page-template-shuoshuo #content::before,
-html.darkmode #content:has(.archive-timeline)::before,
-html.darkmode #content:has(article.shuoshuo-main)::before {
-	background-image: none !important;
-	background: transparent !important;
-}
-
-/* MRCXY global dark background parity: keep direct loads visually identical. */
-html.darkmode #content::before {
-	background-image: none !important;
-	background: transparent !important;
-}
