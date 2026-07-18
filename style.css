@@ -6735,3 +6735,39 @@ html:not(.darkmode) #main article.shuoshuo-main {
 	width: fit-content !important;
 	max-width: 100% !important;
 }
+
+/* MRCXY stable glass leftbar and PJAX transition correction. */
+html.darkmode .widget_search.card,
+html.darkmode #leftbar .widget_search.card {
+	background-color: rgba(44, 44, 44, 0.88) !important;
+	-webkit-backdrop-filter: blur(14px) saturate(132%);
+	backdrop-filter: blur(14px) saturate(132%);
+	border: 1px solid rgba(148, 163, 184, 0.16) !important;
+	border-radius: 16px !important;
+	box-shadow: 0 16px 42px rgba(0, 0, 0, 0.22) !important;
+	overflow: hidden !important;
+}
+html.darkmode #leftbar .widget_search.card .card-body,
+html.darkmode #leftbar .widget_search.card form,
+html.darkmode #leftbar .widget_search.card .form-group {
+	background: transparent !important;
+}
+html.darkmode #leftbar_search_container,
+html.darkmode #leftbar .widget_search.card .btn {
+	background: rgba(255, 255, 255, 0.055) !important;
+	border: 1px solid rgba(148, 163, 184, 0.14) !important;
+	border-radius: 999px !important;
+	box-shadow: none !important;
+	color: rgba(238, 238, 238, 0.9) !important;
+}
+html.darkmode #leftbar_search_input {
+	background: rgba(15, 15, 15, 0.72) !important;
+	border: 1px solid rgba(148, 163, 184, 0.12) !important;
+	border-radius: 999px !important;
+	color: rgba(238, 238, 238, 0.92) !important;
+}
+.post-list-pjax-loading .post-preview,
+.post-list-pjax-loading .shuoshuo-preview-container {
+	opacity: 1 !important;
+	pointer-events: auto !important;
+}
