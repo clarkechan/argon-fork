@@ -225,7 +225,7 @@
 		}
 		// MRCXY: keep a single site-wide brightness. Clear stale Argon dark-mode state.
 		sessionStorage.removeItem("Argon_Enable_Dark_Mode");
-		setDarkmode(false);
+		setDarkmode(true);
 		function toggleDarkmodeByPrefersColorScheme(media){
 			if (sessionStorage.getItem('Argon_Enable_Dark_Mode') == "false" || sessionStorage.getItem('Argon_Enable_Dark_Mode') == "true"){
 				return;
