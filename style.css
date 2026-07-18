@@ -6686,3 +6686,52 @@ body.page-template-timeline .archive-timeline-year + .archive-timeline-title:emp
 body.page-template-timeline .archive-timeline-month.first-month-of-year + .archive-timeline-title {
 	margin-top: 0 !important;
 }
+
+/* MRCXY PJAX-safe timeline/shuoshuo correction: Argon PJAX keeps stale body classes. */
+.archive-timeline:before {
+	content: none !important;
+	display: none !important;
+}
+.archive-timeline-year + .archive-timeline-title:empty {
+	min-height: 42px !important;
+}
+.archive-timeline-month.first-month-of-year + .archive-timeline-title {
+	margin-top: 0 !important;
+}
+.archive-timeline .archive-timeline-title {
+	background: transparent !important;
+	background-color: transparent !important;
+}
+.archive-timeline .archive-timeline-title > a {
+	display: inline-block !important;
+	width: fit-content !important;
+	max-width: 100% !important;
+	background-size: 0 6px !important;
+}
+.archive-timeline .archive-timeline-title > a:hover,
+.archive-timeline .archive-timeline-title > a:focus-visible {
+	background-size: 20px 6px !important;
+}
+#main article.shuoshuo-main {
+	background-color: var(--mrcxy-stable-surface-dark) !important;
+	-webkit-backdrop-filter: blur(14px) saturate(132%);
+	backdrop-filter: blur(14px) saturate(132%);
+	border: 1px solid var(--mrcxy-stable-border) !important;
+	border-radius: 16px !important;
+	box-shadow: var(--mrcxy-stable-shadow) !important;
+	transform: none !important;
+}
+html:not(.darkmode) #main article.shuoshuo-main {
+	background-color: var(--mrcxy-stable-surface) !important;
+}
+
+/* MRCXY PJAX-safe timeline background priority: body class may stay stale. */
+#main .archive-timeline .archive-timeline-title {
+	background: transparent !important;
+	background-color: transparent !important;
+}
+#main .archive-timeline .archive-timeline-title > a {
+	display: inline-block !important;
+	width: fit-content !important;
+	max-width: 100% !important;
+}

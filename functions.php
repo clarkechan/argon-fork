@@ -2164,7 +2164,8 @@ function check_footer_copyright(){
 		add_action('admin_notices', 'alert_footer_copyright_changed');
 	}
 }
-check_footer_copyright();
+// MRCXY: custom footer intentionally omits Argon credits; suppress upstream admin notice.
+// check_footer_copyright();
 //颜色计算
 function rgb2hsl($R,$G,$B){
 	$r = $R / 255;
