@@ -6771,3 +6771,134 @@ html.darkmode #leftbar_search_input {
 	opacity: 1 !important;
 	pointer-events: auto !important;
 }
+
+/* MRCXY sidebar tools tab: flatten nested widgets and improve narrow-panel rhythm. */
+html.darkmode #leftbar_part2_inner {
+	padding: 12px !important;
+	overflow-x: hidden !important;
+}
+html.darkmode #leftbar_part2_inner > .nav-tabs,
+html.darkmode #leftbar_part2_inner > ul.nav-tabs {
+	display: flex !important;
+	gap: 4px !important;
+	margin: 0 0 12px !important;
+	padding: 0 2px 6px !important;
+	border-bottom: 1px solid rgba(148, 163, 184, 0.12) !important;
+}
+html.darkmode #leftbar_part2_inner > .nav-tabs > .nav-item,
+html.darkmode #leftbar_part2_inner > ul.nav-tabs > .nav-item {
+	flex: 1 1 0 !important;
+	min-width: 0 !important;
+	text-align: center !important;
+}
+html.darkmode #leftbar_part2_inner > .nav-tabs .nav-link {
+	position: relative !important;
+	width: 100% !important;
+	padding: 4px 2px 8px !important;
+	border: 0 !important;
+	background: transparent !important;
+	color: rgba(186, 194, 207, 0.72) !important;
+	font-size: 13px !important;
+	line-height: 1.2 !important;
+}
+html.darkmode #leftbar_part2_inner > .nav-tabs .nav-link.active {
+	color: rgba(125, 211, 252, 0.96) !important;
+}
+html.darkmode #leftbar_part2_inner > .nav-tabs .nav-link.active::after {
+	content: "" !important;
+	position: absolute !important;
+	left: 24% !important;
+	right: 24% !important;
+	bottom: 0 !important;
+	height: 2px !important;
+	border-radius: 999px !important;
+	background: rgba(56, 189, 248, 0.9) !important;
+}
+html.darkmode #leftbar_tab_tools,
+html.darkmode #leftbar_tab_overview {
+	min-width: 0 !important;
+}
+html.darkmode #leftbar_tab_tools .widget,
+html.darkmode #leftbar_tab_tools .widget.card,
+html.darkmode #leftbar_tab_tools .widget_calendar,
+html.darkmode #leftbar_tab_tools .widget_recent_entries,
+html.darkmode #leftbar_tab_tools .widget_archive {
+	background: transparent !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	width: 100% !important;
+}
+html.darkmode #leftbar_tab_tools .widget_calendar {
+	display: block !important;
+	padding: 8px 4px 12px !important;
+	border-bottom: 1px solid rgba(148, 163, 184, 0.12) !important;
+}
+html.darkmode #leftbar_tab_tools .widget_calendar table {
+	width: 100% !important;
+	table-layout: fixed !important;
+	border-collapse: separate !important;
+	border-spacing: 2px !important;
+	font-size: 11px !important;
+}
+html.darkmode #leftbar_tab_tools .widget_calendar caption {
+	margin: 0 0 8px !important;
+	color: rgba(226, 232, 240, 0.84) !important;
+	font-size: 12px !important;
+	text-align: left !important;
+}
+html.darkmode #leftbar_tab_tools .widget_calendar th {
+	padding: 3px 0 !important;
+	color: rgba(148, 163, 184, 0.68) !important;
+	font-weight: 500 !important;
+}
+html.darkmode #leftbar_tab_tools .widget_calendar td {
+	padding: 0 !important;
+	text-align: center !important;
+}
+html.darkmode #leftbar_tab_tools .widget_calendar td a,
+html.darkmode #leftbar_tab_tools .widget_calendar td abbr {
+	display: block !important;
+	padding: 4px 0 !important;
+	border-radius: 7px !important;
+	color: rgba(191, 219, 254, 0.82) !important;
+	text-decoration: none !important;
+}
+html.darkmode #leftbar_tab_tools .widget_calendar td a:hover {
+	background: rgba(56, 189, 248, 0.14) !important;
+	color: rgba(224, 242, 254, 0.98) !important;
+}
+html.darkmode #leftbar_tab_tools .widget_recent_entries,
+html.darkmode #leftbar_tab_tools .widget_archive {
+	display: block !important;
+	padding: 12px 4px 0 !important;
+}
+html.darkmode #leftbar_tab_tools .widget_recent_entries ul,
+html.darkmode #leftbar_tab_tools .widget_archive ul {
+	margin: 0 !important;
+	padding: 0 !important;
+	list-style: none !important;
+}
+html.darkmode #leftbar_tab_tools .widget_recent_entries li,
+html.darkmode #leftbar_tab_tools .widget_archive li {
+	margin: 0 !important;
+	padding: 7px 0 !important;
+	border-bottom: 1px solid rgba(148, 163, 184, 0.09) !important;
+	line-height: 1.45 !important;
+}
+html.darkmode #leftbar_tab_tools .widget_recent_entries li:last-child,
+html.darkmode #leftbar_tab_tools .widget_archive li:last-child {
+	border-bottom: 0 !important;
+}
+html.darkmode #leftbar_tab_tools .widget_recent_entries a,
+html.darkmode #leftbar_tab_tools .widget_archive a {
+	color: rgba(191, 219, 254, 0.82) !important;
+	font-size: 12px !important;
+	text-decoration: none !important;
+}
+html.darkmode #leftbar_tab_tools .widget_recent_entries a:hover,
+html.darkmode #leftbar_tab_tools .widget_archive a:hover {
+	color: rgba(125, 211, 252, 0.98) !important;
+}
