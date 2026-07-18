@@ -6979,3 +6979,28 @@ html.darkmode #leftbar_tab_tools .widget_calendar td a[aria-current="date"]:focu
 	background: rgba(56, 189, 248, 0.36) !important;
 	text-decoration: none !important;
 }
+
+/* MRCXY current calendar date: use flex centering to remove glyph/circle offset. */
+html.darkmode #leftbar_tab_tools .widget_calendar td a[aria-current="date"] {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	box-sizing: border-box !important;
+	width: 24px !important;
+	height: 24px !important;
+	margin: 0 auto !important;
+	padding: 0 !important;
+	border: 1px solid rgba(125, 211, 252, 0.8) !important;
+	border-radius: 50% !important;
+	background: rgba(56, 189, 248, 0.3) !important;
+	box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.08) !important;
+	line-height: 1 !important;
+	vertical-align: middle !important;
+	text-align: center !important;
+}
+html.darkmode #leftbar_tab_tools .widget_calendar td a[aria-current="date"]:hover,
+html.darkmode #leftbar_tab_tools .widget_calendar td a[aria-current="date"]:focus-visible {
+	border-radius: 50% !important;
+	background: rgba(56, 189, 248, 0.36) !important;
+	text-decoration: none !important;
+}
