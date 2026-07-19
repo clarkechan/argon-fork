@@ -223,9 +223,13 @@
 				sessionStorage.setItem("Argon_Enable_Dark_Mode", "true");
 			}
 		}
-		// MRCXY: keep a single site-wide brightness. Clear stale Argon dark-mode state.
-		sessionStorage.removeItem("Argon_Enable_Dark_Mode");
-		setDarkmode(true);
+		// MRCXY: default to the stable dark design, but honor an explicit light-mode toggle.
+		if (sessionStorage.getItem("Argon_Enable_Dark_Mode") === "false") {
+			setDarkmode(false);
+		} else {
+			sessionStorage.setItem("Argon_Enable_Dark_Mode", "true");
+			setDarkmode(true);
+		}
 		function toggleDarkmodeByPrefersColorScheme(media){
 			if (sessionStorage.getItem('Argon_Enable_Dark_Mode') == "false" || sessionStorage.getItem('Argon_Enable_Dark_Mode') == "true"){
 				return;

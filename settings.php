@@ -39,6 +39,24 @@ function themeoptions_page(){
 		</p>
 		<h1 style="color: #5e72e4;"><?php _e("Argon 主题设置", 'argon'); ?></h1>
 		<p><?php _e("按下", 'argon'); ?> <kbd style="font-family: sans-serif;">Ctrl + F</kbd> <?php _e("或在右侧目录中来查找设置", 'argon'); ?></p>
+		<div class="mrcxy-theme-state-card">
+			<div class="mrcxy-theme-state-title">MRCXY 当前设计系统</div>
+			<p>当前前台已经不是原版 Argon 视觉。夜间模式由主题层固定为默认状态，深色玻璃卡片、PJAX 状态同步、代码块、时间轴、脑电波与侧栏组件都由 <code>style.css</code> / <code>argontheme.js</code> 中的 MRCXY 覆盖层接管。</p>
+			<ul>
+				<li><strong>夜间模式：</strong>当前生产主视觉，已稳定；不要仅凭下面的 Argon 原版“夜间模式切换方案”判断实际前台状态。</li>
+				<li><strong>日间模式：</strong>作为同一设计系统的浅色配色存在，用于后续切换适配；不是恢复原版 Argon 白底外观。</li>
+				<li><strong>仍建议在这里维护：</strong>背景图、PJAX、代码高亮、Lazyload、评论、数学公式、页脚与脚本。</li>
+				<li><strong>谨慎修改：</strong>主题色、沉浸式主题色、卡片圆角、卡片阴影、字体、夜间默认策略。这些旧选项会被 MRCXY 覆盖层部分接管。</li>
+			</ul>
+		</div>
+		<style>
+			.mrcxy-theme-state-card{max-width:980px;margin:18px 0 24px;padding:18px 20px;border:1px solid #c3d8ff;border-left:5px solid #0ea5e9;border-radius:10px;background:linear-gradient(135deg,#f8fbff,#eef7ff);box-shadow:0 10px 24px rgba(15,23,42,.06);color:#172033;}
+			.mrcxy-theme-state-title{font-size:18px;font-weight:700;margin-bottom:8px;color:#075985;}
+			.mrcxy-theme-state-card p{margin:0 0 10px;line-height:1.7;}
+			.mrcxy-theme-state-card ul{margin:0 0 0 18px;}
+			.mrcxy-theme-state-card li{margin:6px 0;line-height:1.65;}
+			.mrcxy-theme-state-card code{background:rgba(14,165,233,.1);padding:2px 5px;border-radius:5px;color:#075985;}
+		</style>
 		<form method="POST" action="" id="main_form">
 			<input type="hidden" name="update_themeoptions" value="true" />
 			<?php wp_nonce_field("argon_update_themeoptions", "argon_update_themeoptions_nonce");?>

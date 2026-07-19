@@ -7004,3 +7004,275 @@ html.darkmode #leftbar_tab_tools .widget_calendar td a[aria-current="date"]:focu
 	background: rgba(56, 189, 248, 0.36) !important;
 	text-decoration: none !important;
 }
+
+/* ============================================================
+   MRCXY Daylight Mode
+   Completes the light palette as a sibling of the fixed dark
+   engineering-notes theme. Pure CSS. To revert: delete this block.
+   ============================================================ */
+html:not(.darkmode) {
+	--mrcxy-day-bg: #eef3f8;
+	--mrcxy-day-surface: rgba(255, 255, 255, 0.86);
+	--mrcxy-day-surface-strong: rgba(255, 255, 255, 0.94);
+	--mrcxy-day-border: rgba(15, 23, 42, 0.1);
+	--mrcxy-day-text: rgba(15, 23, 42, 0.9);
+	--mrcxy-day-muted: rgba(71, 85, 105, 0.72);
+	--mrcxy-day-accent: #0284c7;
+	--mrcxy-day-accent-soft: rgba(14, 165, 233, 0.12);
+	--mrcxy-day-shadow: 0 18px 44px rgba(15, 23, 42, 0.1), 0 6px 18px rgba(15, 23, 42, 0.06);
+	--mrcxy-stable-surface: var(--mrcxy-day-surface);
+	--mrcxy-stable-text: var(--mrcxy-day-text);
+	--mrcxy-stable-muted: var(--mrcxy-day-muted);
+	--mrcxy-stable-shadow: var(--mrcxy-day-shadow);
+	--mrcxy-stable-accent: var(--mrcxy-day-accent);
+	background: var(--mrcxy-day-bg);
+}
+
+html:not(.darkmode) body {
+	background-color: var(--mrcxy-day-bg) !important;
+	color: var(--mrcxy-day-text) !important;
+}
+
+html:not(.darkmode) body:before {
+	content: "" !important;
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: -1;
+	background:
+		radial-gradient(circle at 16% 8%, rgba(14, 165, 233, 0.16), transparent 32%),
+		radial-gradient(circle at 82% 0%, rgba(251, 146, 60, 0.1), transparent 28%),
+		linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(226, 232, 240, 0.52));
+}
+
+html:not(.darkmode) #content:before {
+	filter: saturate(0.72) brightness(1.08);
+	opacity: 0.24 !important;
+}
+
+html:not(.darkmode) #content:after {
+	opacity: 0 !important;
+}
+
+html:not(.darkmode) #navbar-main.navbar {
+	background: rgba(255, 255, 255, 0.82) !important;
+	-webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+	backdrop-filter: blur(18px) saturate(150%) !important;
+	border-bottom: 1px solid var(--mrcxy-day-border) !important;
+	box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08) !important;
+}
+
+html:not(.darkmode) #navbar_global .nav-link,
+html:not(.darkmode) #navbar-main .navbar-brand,
+html:not(.darkmode) #navbar-main .navbar-toggler,
+html:not(.darkmode) #navbar_search_btn_mobile {
+	color: rgba(15, 23, 42, 0.76) !important;
+}
+
+html:not(.darkmode) #navbar_global .nav-link:hover,
+html:not(.darkmode) #navbar_global .nav-item.mrcxy-current-nav > .nav-link,
+html:not(.darkmode) #navbar_global .current-menu-item > .nav-link,
+html:not(.darkmode) #navbar_global .current_page_item > .nav-link {
+	color: var(--mrcxy-day-accent) !important;
+}
+
+html:not(.darkmode) #main article.post.card,
+html:not(.darkmode) #main .shuoshuo-preview-container,
+html:not(.darkmode) #main article.shuoshuo-main,
+html:not(.darkmode) .archive-timeline .archive-timeline-title,
+html:not(.darkmode) #rightbar > .card,
+html:not(.darkmode) #leftbar_part1,
+html:not(.darkmode) #leftbar_part2 > .card,
+html:not(.darkmode) .widget_search.card,
+html:not(.darkmode) #footer.site-footer {
+	background-color: var(--mrcxy-day-surface) !important;
+	-webkit-backdrop-filter: blur(14px) saturate(140%);
+	backdrop-filter: blur(14px) saturate(140%);
+	border: 1px solid var(--mrcxy-day-border) !important;
+	border-radius: 16px !important;
+	box-shadow: var(--mrcxy-day-shadow) !important;
+	color: var(--mrcxy-day-text) !important;
+}
+
+html:not(.darkmode) #main article.post.card:hover,
+html:not(.darkmode) #main .shuoshuo-preview-container:hover,
+html:not(.darkmode) .archive-timeline .archive-timeline-title:hover {
+	border-color: rgba(14, 165, 233, 0.32) !important;
+	box-shadow: 0 18px 48px rgba(15, 23, 42, 0.13) !important;
+}
+
+html:not(.darkmode) .post-title,
+html:not(.darkmode) .post-title a,
+html:not(.darkmode) article .post-content,
+html:not(.darkmode) article .post-content p,
+html:not(.darkmode) .shuoshuo-content,
+html:not(.darkmode) .archive-timeline-title > a {
+	color: var(--mrcxy-day-text) !important;
+}
+
+html:not(.darkmode) .post-meta,
+html:not(.darkmode) .post-meta-detail,
+html:not(.darkmode) .post-excerpt,
+html:not(.darkmode) .shuoshuo-preview-meta,
+html:not(.darkmode) .site-state-item-name,
+html:not(.darkmode) .mrcxy-footer-subtitle,
+html:not(.darkmode) .mrcxy-footer-runtime,
+html:not(.darkmode) .mrcxy-footer-metrics {
+	color: var(--mrcxy-day-muted) !important;
+}
+
+html:not(.darkmode) a,
+html:not(.darkmode) article .post-content a:not([class*="button"]):not(.no-hover-underline),
+html:not(.darkmode) .shuoshuo-content a:not([class*="button"]):not(.no-hover-underline),
+html:not(.darkmode) .archive-timeline-title > a:hover,
+html:not(.darkmode) .shuoshuo-preview-link {
+	color: var(--mrcxy-day-accent) !important;
+}
+
+html:not(.darkmode) .post-tags .tag.badge,
+html:not(.darkmode) .page-item .page-link,
+html:not(.darkmode) .mrcxy-footer-links a,
+html:not(.darkmode) .mrcxy-footer-metrics span,
+html:not(.darkmode) .hljs-control .hljs-control-btn {
+	background-color: rgba(255, 255, 255, 0.72) !important;
+	border: 1px solid var(--mrcxy-day-border) !important;
+	color: rgba(15, 23, 42, 0.72) !important;
+	box-shadow: none !important;
+}
+
+html:not(.darkmode) .post-tags .tag.badge:hover,
+html:not(.darkmode) .page-item .page-link:hover,
+html:not(.darkmode) .mrcxy-footer-links a:hover,
+html:not(.darkmode) .hljs-control .hljs-control-btn:hover {
+	background-color: var(--mrcxy-day-accent-soft) !important;
+	border-color: rgba(14, 165, 233, 0.28) !important;
+	color: var(--mrcxy-day-accent) !important;
+}
+
+html:not(.darkmode) #leftbar_search_container,
+html:not(.darkmode) #leftbar .widget_search.card .btn,
+html:not(.darkmode) #leftbar_search_input {
+	background: rgba(255, 255, 255, 0.72) !important;
+	border: 1px solid var(--mrcxy-day-border) !important;
+	border-radius: 999px !important;
+	box-shadow: none !important;
+	color: var(--mrcxy-day-text) !important;
+}
+
+html:not(.darkmode) #leftbar_part2_inner > .nav-tabs,
+html:not(.darkmode) #leftbar_part2_inner > ul.nav-tabs {
+	border-bottom: 1px solid var(--mrcxy-day-border) !important;
+}
+
+html:not(.darkmode) #leftbar_part2_inner > .nav-tabs .nav-link {
+	color: rgba(71, 85, 105, 0.72) !important;
+}
+
+html:not(.darkmode) #leftbar_part2_inner > .nav-tabs .nav-link.active {
+	color: var(--mrcxy-day-accent) !important;
+}
+
+html:not(.darkmode) #leftbar_part2_inner > .nav-tabs .nav-link.active::after {
+	background: var(--mrcxy-day-accent) !important;
+}
+
+html:not(.darkmode) #leftbar_tab_tools .widget,
+html:not(.darkmode) #leftbar_tab_tools .widget.card,
+html:not(.darkmode) #leftbar_tab_tools .widget_calendar,
+html:not(.darkmode) #leftbar_tab_tools .widget_recent_entries,
+html:not(.darkmode) #leftbar_tab_tools .widget_archive {
+	background: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+}
+
+html:not(.darkmode) #leftbar_tab_tools .widget_calendar caption,
+html:not(.darkmode) #leftbar_tab_tools .widget_calendar th,
+html:not(.darkmode) #leftbar_tab_tools .widget_recent_entries li,
+html:not(.darkmode) #leftbar_tab_tools .widget_archive li {
+	color: var(--mrcxy-day-muted) !important;
+	border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+html:not(.darkmode) #leftbar_tab_tools .widget_calendar td a,
+html:not(.darkmode) #leftbar_tab_tools .widget_recent_entries a,
+html:not(.darkmode) #leftbar_tab_tools .widget_archive a {
+	color: rgba(2, 132, 199, 0.88) !important;
+	background: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+}
+
+html:not(.darkmode) #leftbar_tab_tools .widget_calendar td a:hover,
+html:not(.darkmode) #leftbar_tab_tools .widget_calendar td a:focus-visible {
+	color: var(--mrcxy-day-accent) !important;
+	text-decoration: underline !important;
+	text-decoration-color: rgba(2, 132, 199, 0.45) !important;
+	text-underline-offset: 3px !important;
+}
+
+html:not(.darkmode) #leftbar_tab_tools .widget_calendar td a[aria-current="date"] {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	box-sizing: border-box !important;
+	width: 24px !important;
+	height: 24px !important;
+	margin: 0 auto !important;
+	padding: 0 !important;
+	border: 1px solid rgba(2, 132, 199, 0.56) !important;
+	border-radius: 50% !important;
+	background: rgba(14, 165, 233, 0.16) !important;
+	box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.08) !important;
+	line-height: 1 !important;
+	text-decoration: none !important;
+}
+
+html:not(.darkmode) article .post-content pre,
+html:not(.darkmode) article .post-content pre code,
+html:not(.darkmode) .hljs-codeblock {
+	background-color: rgba(248, 250, 252, 0.92) !important;
+	border-color: rgba(15, 23, 42, 0.1) !important;
+	color: rgba(15, 23, 42, 0.88) !important;
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+	html:not(.darkmode) #navbar-main.navbar,
+	html:not(.darkmode) #main article.post.card,
+	html:not(.darkmode) #main .shuoshuo-preview-container,
+	html:not(.darkmode) #main article.shuoshuo-main,
+	html:not(.darkmode) .archive-timeline .archive-timeline-title,
+	html:not(.darkmode) #rightbar > .card,
+	html:not(.darkmode) #leftbar_part1,
+	html:not(.darkmode) #leftbar_part2 > .card,
+	html:not(.darkmode) .widget_search.card,
+	html:not(.darkmode) #footer.site-footer {
+		-webkit-backdrop-filter: none !important;
+		backdrop-filter: none !important;
+		background-color: var(--mrcxy-day-surface-strong) !important;
+	}
+}
+
+/* MRCXY daylight priority correction: beat legacy toolbar dark material. */
+html:not(.darkmode) body #navbar-main.navbar,
+html:not(.darkmode) body #navbar-main.navbar.navbar-transparent,
+html:not(.darkmode) body #navbar-main.navbar.navbar-light,
+html:not(.darkmode) body #navbar-main.navbar.bg-primary {
+	background: rgba(255, 255, 255, 0.84) !important;
+	-webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+	backdrop-filter: blur(18px) saturate(150%) !important;
+	border-bottom: 1px solid rgba(15, 23, 42, 0.1) !important;
+	box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08) !important;
+}
+html:not(.darkmode) body #navbar_global .nav-link,
+html:not(.darkmode) body #navbar-main .navbar-brand,
+html:not(.darkmode) body #navbar-main .navbar-toggler,
+html:not(.darkmode) body #navbar_search_btn_mobile {
+	color: rgba(15, 23, 42, 0.76) !important;
+}
+html:not(.darkmode) body #navbar_global .nav-link:hover,
+html:not(.darkmode) body #navbar_global .nav-item.mrcxy-current-nav > .nav-link,
+html:not(.darkmode) body #navbar_global .current-menu-item > .nav-link,
+html:not(.darkmode) body #navbar_global .current_page_item > .nav-link {
+	color: #0284c7 !important;
+}
