@@ -1,96 +1,72 @@
-<!DOCTYPE html>
-<html>
-<head>
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet">
-	<link href="<?php bloginfo('template_url'); ?>/assets/vendor/nucleo/css/nucleo.css" rel="stylesheet">
-	<link href="<?php bloginfo('template_url'); ?>/assets/vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet">
-	<link type="text/css" href="<?php bloginfo('template_url'); ?>/assets/css/argon.min.css" rel="stylesheet">
-	<script src="<?php bloginfo('template_url'); ?>/assets/vendor/jquery/jquery.min.js"></script>
-	<script src="<?php bloginfo('template_url'); ?>/assets/vendor/bootstrap/bootstrap.min.js"></script>
-	<script src="<?php bloginfo('template_url'); ?>/assets/js/argon.min.js"></script>
-	<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
-	<title><?php _e("404 - Page Not Found", "argon"); ?></title>
-</head>
-<body>
-	<div class="position-relative">
-		<section class="section section-lg section-shaped" style="height: 100vh; background-color: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);">
-			
-			<!-- Lottie 动画，调整大小为 400px -->
-			<lottie-player 
-				src="https://assets10.lottiefiles.com/packages/lf20_unlZRC.json" 
-				background="transparent"  
-				speed="1"  
-				style="width: 350px; height: 350px;" 
-				loop 
-				autoplay>
-			</lottie-player>
+<?php
+/**
+ * 404 template for clarke-theme.
+ *
+ * Keeps the standard site chrome so missing URLs still feel like part of the blog.
+ *
+ * @package clarke-theme
+ */
 
-			<!-- 错误提示文字 -->
-			<div class="text-center mt-4">
-				<h3 style="font-weight: 700; color: #333; font-size: 24px;">无法找到该页面</h3>
-				<p style="color: #666; font-size: 16px;">请尝试使用以下选项</p>
+status_header( 404 );
+nocache_headers();
+get_header();
+wp_enqueue_script( 'mrcxy-404-lottie-player', 'https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js', array(), null, true );
+
+$recent_posts = get_posts(
+	array(
+		'numberposts' => 4,
+		'post_status' => 'publish',
+		'post_type'   => 'post',
+	)
+);
+?>
+
+<div class="page-information-card-container"></div>
+
+<?php get_sidebar(); ?>
+
+<div id="primary" class="content-area mrcxy-error-area">
+	<main id="main" class="site-main mrcxy-error-main" role="main">
+		<article class="mrcxy-error-card post card shadow-sm border-0" aria-labelledby="mrcxy-error-title">
+			<div class="mrcxy-error-layout">
+				<div class="mrcxy-error-content">
+					<div class="mrcxy-error-eyebrow">404 / Not found</div>
+					<h1 id="mrcxy-error-title" class="mrcxy-error-title">这页走丢了</h1>
+					<p class="mrcxy-error-copy">可能是链接改了、文章被移动了，或者地址里混进了一个多余的字符。可以直接搜索，也可以从下面几个入口重新进来。</p>
+
+					<form class="mrcxy-error-search" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+						<label class="sr-only" for="mrcxy-404-search">搜索站内文章</label>
+						<div class="mrcxy-error-search-row">
+							<span class="mrcxy-error-search-icon" aria-hidden="true"><i class="fa fa-search"></i></span>
+							<input id="mrcxy-404-search" name="s" type="search" placeholder="搜索文章、关键词或专题" autocomplete="off">
+							<button type="submit">搜索</button>
+						</div>
+					</form>
+
+					<nav class="mrcxy-error-actions" aria-label="404 页面导航">
+						<a class="mrcxy-error-action mrcxy-error-action-primary" href="<?php echo esc_url( home_url( '/' ) ); ?>"><i class="fa fa-home" aria-hidden="true"></i><span>回到首页</span></a>
+						<a class="mrcxy-error-action" href="<?php echo esc_url( home_url( '/time/' ) ); ?>"><i class="fa fa-clock-o" aria-hidden="true"></i><span>时间轴</span></a>
+						<a class="mrcxy-error-action" href="<?php echo esc_url( home_url( '/idea/' ) ); ?>"><i class="fa fa-commenting-o" aria-hidden="true"></i><span>脑电波</span></a>
+						<a class="mrcxy-error-action" href="<?php echo esc_url( home_url( '/category/ai/' ) ); ?>"><i class="fa fa-folder-open-o" aria-hidden="true"></i><span>AI 专题</span></a>
+					</nav>
+				</div>
+
+				<div class="mrcxy-error-visual" aria-hidden="true">
+					<lottie-player src="https://assets10.lottiefiles.com/packages/lf20_unlZRC.json" background="transparent" speed="1" loop autoplay></lottie-player>
+					<div class="mrcxy-error-watermark">404</div>
+				</div>
 			</div>
 
-			<!-- 按钮 -->
-			<div class="btn-wrapper mt-4">
-				<a href="javascript:window.history.back(-1);" ondragstart="return false;" class="btn btn-info btn-icon mb-3 mb-sm-0" style="padding: 10px 20px; font-size: 16px; border-radius: 8px;">
-					<span class="btn-inner--icon"><i class="fa fa-chevron-left"></i></span>
-					<span class="btn-inner--text"><?php _e("返回上一页", "argon"); ?></span>
-				</a>
-				<a href="<?php bloginfo('url'); ?>" class="btn btn-white btn-icon mb-3 mb-sm-0" style="padding: 10px 20px; font-size: 16px; border-radius: 8px; color: #333; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
-					<span class="btn-inner--icon"><i class="fa fa-home"></i></span>
-					<span class="btn-inner--text"><?php _e("回到首页", "argon"); ?></span>
-				</a>
-			</div>
+			<?php if ( $recent_posts ) : ?>
+				<section class="mrcxy-error-recent" aria-labelledby="mrcxy-error-recent-title">
+					<h2 id="mrcxy-error-recent-title">最近文章</h2>
+					<ul>
+						<?php foreach ( $recent_posts as $recent_post ) : ?>
+							<li><a href="<?php echo esc_url( get_permalink( $recent_post ) ); ?>"><?php echo esc_html( get_the_title( $recent_post ) ); ?></a></li>
+						<?php endforeach; ?>
+					</ul>
+				</section>
+			<?php endif; ?>
+		</article>
 
-		</section>
-	</div>
-</body>
-</html>
-
-<style>
-	body {
-		overflow: hidden;
-		background-color: #ffffff;
-	}
-	.section-shaped {
-		background-color: #ffffff;
-		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* 添加整体阴影 */
-		padding: 20px;
-		border-radius: 12px; /* 轻微圆角效果 */
-	}
-	.text-center h3 {
-		font-weight: 700;
-		color: #333;
-		margin: 0;
-		font-size: 24px;
-	}
-	.text-center p {
-		color: #666;
-		margin: 0;
-		font-size: 16px;
-	}
-	.btn-wrapper {
-		display: flex;
-		gap: 15px;
-	}
-	.btn {
-		box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* 按钮阴影 */
-		transition: transform 0.2s, box-shadow 0.2s;
-	}
-	.btn:hover {
-		transform: translateY(-3px); /* 悬停上移效果 */
-		box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
-	}
-	.btn-info {
-		background-color: #17a2b8;
-		border-color: #17a2b8;
-		color: #fff;
-	}
-	.btn-white {
-		background-color: #fff;
-		border-color: #ddd;
-		color: #333;
-	}
-</style>
+<?php get_footer();

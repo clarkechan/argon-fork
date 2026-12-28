@@ -4,7 +4,7 @@
 	}
 ?>
 
-<div id="comments" class="comments-area card shadow-sm<?php if (get_option('argon_comment_avatar_vcenter') == 'true'){echo " comment-avatar-vertical-center";} ?>">
+<div id="comments" class="comments-area card shadow-sm<?php if (mrcxy_get_theme_option('comment_avatar_vcenter') == 'true'){echo " comment-avatar-vertical-center";} ?>">
 	<div class="card-body">
 		<?php if ( have_comments() ){?>
 			<h2 class="comments-title">
@@ -13,7 +13,7 @@
 			</h2>
 			<ol class="comment-list">
 				<?php
-					get_option("argon_comment_pagination_type", "feed") == "feed" ? 
+					mrcxy_get_theme_option('comment_pagination_type', "feed") == "feed" ?
 					wp_list_comments(
 						array(
 							'type'      => 'comment',
@@ -30,7 +30,7 @@
 				?>
 			</ol>
 			<?php
-				if (get_option("argon_comment_pagination_type") == "page"){
+				if (mrcxy_get_theme_option('comment_pagination_type') == "page"){
 					if (get_comment_pages_count() > 1){
 						echo get_argon_formatted_comment_paginate_links_for_all_platforms();
 					}
@@ -62,14 +62,14 @@
 <?php } else { ?>
 
 <?php $name_and_email_required = get_option('require_name_email');?>
-<?php $enable_qq_avatar = get_option('argon_comment_enable_qq_avatar'); ?>
+<?php $enable_qq_avatar = mrcxy_get_theme_option('comment_enable_qq_avatar'); ?>
 <?php
 	$current_commenter = wp_get_current_commenter();
 	if ($enable_qq_avatar == 'true'){
 		$current_commenter['comment_author_email'] = str_replace("@avatarqq.com", "", $current_commenter['comment_author_email']);
 	}
 ?>
-<div id="post_comment" class="card shadow-sm <?php if (is_user_logged_in()) {echo("logged");}?><?php if (!$name_and_email_required) {echo(" no-need-name-email");}?><?php if (get_option('argon_comment_need_captcha') == 'false') {echo(" no-need-captcha");}?><?php if ($enable_qq_avatar == 'true') {echo(" enable-qq-avatar");}?>">
+<div id="post_comment" class="card shadow-sm <?php if (is_user_logged_in()) {echo("logged");}?><?php if (!$name_and_email_required) {echo(" no-need-name-email");}?><?php if (mrcxy_get_theme_option('comment_need_captcha') == 'false') {echo(" no-need-captcha");}?><?php if ($enable_qq_avatar == 'true') {echo(" enable-qq-avatar");}?>">
 	<div class="card-body">
 		<h2 class="post-comment-title">
 			<i class="fa fa-commenting"></i>
@@ -94,8 +94,8 @@
 				$col1_class = "col-md-4";
 				$col2_class = "col-md-5";
 				$col3_class = "col-md-3";
-				if ((get_option('argon_hide_name_email_site_input') == 'true') && ($name_and_email_required != true)){
-					if (get_option('argon_comment_need_captcha') == 'false'){
+				if ((mrcxy_get_theme_option('hide_name_email_site_input') == 'true') && ($name_and_email_required != true)){
+					if (mrcxy_get_theme_option('comment_need_captcha') == 'false'){
 						$col1_class = "d-none";
 						$col2_class = "d-none";
 						$col3_class = "d-none";
@@ -105,7 +105,7 @@
 						$col3_class = "col-md-12";
 					}
 				}else{
-					if (get_option('argon_comment_need_captcha') == 'false'){
+					if (mrcxy_get_theme_option('comment_need_captcha') == 'false'){
 						$col1_class = "col-md-6";
 						$col2_class = "col-md-6";
 						$col3_class = "d-none";
@@ -149,7 +149,7 @@
 									content: attr(captcha);
 								}
 							</style>
-							<?php if (get_option('argon_get_captcha_by_ajax', 'false') == 'true') {?>
+							<?php if (mrcxy_get_theme_option('get_captcha_by_ajax', 'false') == 'true') {?>
 								<script>
 									$(".post-comment-captcha-container").attr("captcha", "Loading...");
 									$.ajax({
@@ -184,7 +184,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="row hide-on-comment-editing <?php if (get_option('argon_hide_name_email_site_input') == 'true') {echo 'd-none';}?>" style="margin-top: 10px; <?php if (is_user_logged_in()) {echo('display: none');}?>">
+			<div class="row hide-on-comment-editing <?php if (mrcxy_get_theme_option('hide_name_email_site_input') == 'true') {echo 'd-none';}?>" style="margin-top: 10px; <?php if (is_user_logged_in()) {echo('display: none');}?>">
 				<div class="col-md-12">
 					<button id="post_comment_toggle_extra_input" type="button" class="btn btn-icon btn-outline-primary btn-sm" tooltip-show-extra-field="<?php _e('展开附加字段', 'argon'); ?>" tooltip-hide-extra-field="<?php _e('折叠附加字段', 'argon'); ?>">
 						<span class="btn-inner--icon"><i class="fa fa-angle-down"></i></span>
@@ -192,21 +192,21 @@
 				</div></div>
 			<div class="row" style="margin-top: 5px; margin-bottom: 10px;">
 				<div class="col-md-12">
-					<?php if (get_option("argon_comment_allow_markdown") != "false") {?>
+					<?php if (mrcxy_get_theme_option('comment_allow_markdown') != "false") {?>
 						<div class="custom-control custom-checkbox comment-post-checkbox comment-post-use-markdown">
 							<input class="custom-control-input" id="comment_post_use_markdown" type="checkbox" checked="true">
 							<label class="custom-control-label" for="comment_post_use_markdown">Markdown</label>
 						</div>
 					<?php } ?>
-					<?php if (get_option("argon_comment_allow_privatemode") == "true") {?>
+					<?php if (mrcxy_get_theme_option('comment_allow_privatemode') == "true") {?>
 						<div class="custom-control custom-checkbox comment-post-checkbox comment-post-privatemode" tooltip="<?php _e('评论仅发送者和博主可见', 'argon'); ?>">
 							<input class="custom-control-input" id="comment_post_privatemode" type="checkbox">
 							<label class="custom-control-label" for="comment_post_privatemode"><?php _e('悄悄话', 'argon');?></label>
 						</div>
 					<?php } ?>
-					<?php if (get_option("argon_comment_allow_mailnotice") == "true") {?>
+					<?php if (mrcxy_get_theme_option('comment_allow_mailnotice') == "true") {?>
 						<div class="custom-control custom-checkbox comment-post-checkbox comment-post-mailnotice" tooltip="<?php _e('有回复时邮件通知我', 'argon'); ?>">
-							<input class="custom-control-input" id="comment_post_mailnotice" type="checkbox"<?php if (get_option("argon_comment_mailnotice_checkbox_checked") == 'true'){echo ' checked';}?>>
+							<input class="custom-control-input" id="comment_post_mailnotice" type="checkbox"<?php if (mrcxy_get_theme_option('comment_mailnotice_checkbox_checked') == 'true'){echo ' checked';}?>>
 							<label class="custom-control-label" for="comment_post_mailnotice"><?php _e('邮件提醒', 'argon');?></label>
 						</div>
 					<?php } ?>
@@ -220,7 +220,7 @@
 						<span class="btn-inner--icon"><i class="fa fa-close"></i></span>
 						<span class="btn-inner--text"><?php _e('取消', 'argon');?></span>
 					</button>
-					<?php if (get_option("argon_comment_emotion_keyboard", "true") != "false"){ ?>
+					<?php if (mrcxy_get_theme_option('comment_emotion_keyboard', "true") != "false"){ ?>
 						<button id="comment_emotion_btn" class="btn btn-icon btn-primary pull-right" type="button" title="<?php _e('表情', 'argon');?>">
 							<i class="fa fa-smile-o" aria-hidden="true"></i>
 						</button>

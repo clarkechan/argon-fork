@@ -299,7 +299,7 @@
 			</div>
 		</div>
 		<script src="<?php echo $GLOBALS['assets_path']; ?>/argontheme.js?v<?php echo $GLOBALS['theme_version'] . '.' . filemtime(get_template_directory() . '/argontheme.js'); ?>"></script>
-		<?php if (get_option('argon_math_render') == 'mathjax3') { /*Mathjax V3*/?>
+		<?php if (mrcxy_get_theme_option('math_render') == 'mathjax3') { /*Mathjax V3*/?>
 			<script>
 				window.MathJax = {
 					tex: {
@@ -318,9 +318,9 @@
 					}
 				};
 			</script>
-			<script src="<?php echo get_option('argon_mathjax_cdn_url') == '' ? '//cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js' : get_option('argon_mathjax_cdn_url'); ?>" id="MathJax-script" async></script>
+			<script src="<?php echo mrcxy_get_theme_option('mathjax_cdn_url') == '' ? '//cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js' : mrcxy_get_theme_option('mathjax_cdn_url'); ?>" id="MathJax-script" async></script>
 		<?php }?>
-		<?php if (get_option('argon_math_render') == 'mathjax2') { /*Mathjax V2*/?>
+		<?php if (mrcxy_get_theme_option('math_render') == 'mathjax2') { /*Mathjax V2*/?>
 			<script type="text/x-mathjax-config" id="mathjax_v2_script">
 				MathJax.Hub.Config({
 					messageStyle: "none",
@@ -339,12 +339,12 @@
 					}
 				});
 			</script>
-			<script src="<?php echo get_option('argon_mathjax_v2_cdn_url') == '' ? '//cdn.jsdelivr.net/npm/mathjax@2.7.5/MathJax.js?config=TeX-AMS_HTML' : get_option('argon_mathjax_v2_cdn_url'); ?>"></script>
+			<script src="<?php echo mrcxy_get_theme_option('mathjax_v2_cdn_url') == '' ? '//cdn.jsdelivr.net/npm/mathjax@2.7.5/MathJax.js?config=TeX-AMS_HTML' : mrcxy_get_theme_option('mathjax_v2_cdn_url'); ?>"></script>
 		<?php }?>
-		<?php if (get_option('argon_math_render') == 'katex') { /*Katex*/?>
-			<link rel="stylesheet" href="<?php echo get_option('argon_katex_cdn_url') == '' ? '//cdn.jsdelivr.net/npm/katex@0.11.1/dist/' : get_option('argon_katex_cdn_url'); ?>katex.min.css">
-			<script src="<?php echo get_option('argon_katex_cdn_url') == '' ? '//cdn.jsdelivr.net/npm/katex@0.11.1/dist/' : get_option('argon_katex_cdn_url'); ?>katex.min.js"></script>
-			<script src="<?php echo get_option('argon_katex_cdn_url') == '' ? '//cdn.jsdelivr.net/npm/katex@0.11.1/dist/' : get_option('argon_katex_cdn_url'); ?>contrib/auto-render.min.js"></script>
+		<?php if (mrcxy_get_theme_option('math_render') == 'katex') { /*Katex*/?>
+			<link rel="stylesheet" href="<?php echo mrcxy_get_theme_option('katex_cdn_url') == '' ? '//cdn.jsdelivr.net/npm/katex@0.11.1/dist/' : mrcxy_get_theme_option('katex_cdn_url'); ?>katex.min.css">
+			<script src="<?php echo mrcxy_get_theme_option('katex_cdn_url') == '' ? '//cdn.jsdelivr.net/npm/katex@0.11.1/dist/' : mrcxy_get_theme_option('katex_cdn_url'); ?>katex.min.js"></script>
+			<script src="<?php echo mrcxy_get_theme_option('katex_cdn_url') == '' ? '//cdn.jsdelivr.net/npm/katex@0.11.1/dist/' : mrcxy_get_theme_option('katex_cdn_url'); ?>contrib/auto-render.min.js"></script>
 			<script>
 				document.addEventListener("DOMContentLoaded", function() {
 					renderMathInElement(document.body,{
@@ -358,8 +358,8 @@
 			</script>
 		<?php }?>
 
-		<?php if (get_option('argon_enable_code_highlight') == 'true') { /*Highlight.js*/?>
-			<link rel="stylesheet" href="<?php echo $GLOBALS['assets_path']; ?>/assets/vendor/highlight/styles/<?php echo get_option('argon_code_theme') == '' ? 'vs2015' : get_option('argon_code_theme'); ?>.css">
+		<?php if (mrcxy_get_theme_option('enable_code_highlight') == 'true') { /*Highlight.js*/?>
+			<link rel="stylesheet" href="<?php echo $GLOBALS['assets_path']; ?>/assets/vendor/highlight/styles/<?php echo mrcxy_get_theme_option('code_theme') == '' ? 'vs2015' : mrcxy_get_theme_option('code_theme'); ?>.css">
 		<?php }?>
 
 	</div>
@@ -535,6 +535,6 @@ jQuery(document).ready(function($) {
 
 </body>
 
-<?php echo get_option('argon_custom_html_foot'); ?>
+<?php echo mrcxy_get_theme_option('custom_html_foot'); ?>
 <script defer src="https://umami.mrcxy.com/script.js" data-website-id="b50e06fb-3295-4c0e-b127-5d47f3e4e26a"></script>
 </html>

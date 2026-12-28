@@ -9,6 +9,46 @@ function theme_slug_setup() {
 }
 add_action('after_setup_theme','theme_slug_setup');
 
+
+/**
+ * Clarke Theme option adapter.
+ *
+ * New theme-owned settings should use the mrcxy_* namespace. During migration,
+ * existing Argon settings remain the fallback so switching themes can preserve
+ * the current production appearance until the dedicated settings UI is ready.
+ */
+function mrcxy_theme_option_key($key) {
+	$key = (string) $key;
+	if (strpos($key, 'mrcxy_') === 0 || strpos($key, 'argon_') === 0) {
+		return $key;
+	}
+	return 'mrcxy_' . ltrim($key, '_');
+}
+
+function mrcxy_get_theme_option($key, $default = false, $argon_fallback_key = null) {
+	$mrcxy_key = mrcxy_theme_option_key($key);
+	$mrcxy_value = get_option($mrcxy_key, null);
+	if ($mrcxy_value !== null && $mrcxy_value !== '') {
+		return $mrcxy_value;
+	}
+	if ($argon_fallback_key === null) {
+		$base_key = preg_replace('/^(mrcxy_|argon_)/', '', (string) $key);
+		$argon_fallback_key = 'argon_' . ltrim($base_key, '_');
+	}
+	return get_option($argon_fallback_key, $default);
+}
+
+function mrcxy_update_theme_option($key, $value, $autoload = null) {
+	$mrcxy_key = mrcxy_theme_option_key($key);
+	if (strpos($mrcxy_key, 'argon_') === 0) {
+		$mrcxy_key = 'mrcxy_' . substr($mrcxy_key, 6);
+	}
+	if ($autoload === null) {
+		return update_option($mrcxy_key, $value);
+	}
+	return update_option($mrcxy_key, $value, $autoload);
+}
+
 // 修改 CSP 以允许 vendor 库使用 eval (highlight.js, argon_js_merged.js 等需要)
 // 方法1: 通过响应头
 function argon_modify_csp_header() {
@@ -24,33 +64,7 @@ add_action('wp_head', 'argon_add_csp_meta', 1);
 
 $argon_version = !(wp_get_theme() -> Template) ? wp_get_theme() -> Version : wp_get_theme(wp_get_theme() -> Template) -> Version;
 $GLOBALS['theme_version'] = $argon_version;
-$argon_assets_path = get_option("argon_assets_path");
-switch ($argon_assets_path) {
-    case "jsdelivr":
-	    $GLOBALS['assets_path'] = "https://cdn.jsdelivr.net/gh/solstice23/argon-theme@" . $argon_version;
-        break;
-    case "fastgit":
-	    $GLOBALS['assets_path'] = "https://raw.fastgit.org/solstice23/argon-theme/v" . $argon_version;
-        break;
-    case "sourcegcdn":
-	    $GLOBALS['assets_path'] = "https://gh.sourcegcdn.com/solstice23/argon-theme/v" . $argon_version;
-        break;
-	case "jsdelivr_gcore":
-	    $GLOBALS['assets_path'] = "https://gcore.jsdelivr.net/gh/solstice23/argon-theme@" . $argon_version;
-        break;
-	case "jsdelivr_fastly":
-	    $GLOBALS['assets_path'] = "https://fastly.jsdelivr.net/gh/solstice23/argon-theme@" . $argon_version;
-        break;
-	case "jsdelivr_cf":
-	    $GLOBALS['assets_path'] = "https://testingcf.jsdelivr.net/gh/solstice23/argon-theme@" . $argon_version;
-        break;
-	case "custom":
-		$GLOBALS['assets_path'] = preg_replace('/\/$/', '', get_option("argon_custom_assets_path"));
-		$GLOBALS['assets_path'] = preg_replace('/%theme_version%/', $argon_version, $GLOBALS['assets_path']);
-		break;
-    default:
-	    $GLOBALS['assets_path'] = get_bloginfo('template_url');
-}
+$GLOBALS['assets_path'] = get_bloginfo('template_url');
 
 //翻译 Hook
 function argon_locate_filter($locate){
@@ -87,113 +101,57 @@ function theme_locale_hook($locate, $domain){
 add_filter('theme_locale', 'theme_locale_hook', 10, 2);
 
 //更新主题版本后的兼容
-$argon_last_version = get_option("argon_last_version");
+$argon_last_version = mrcxy_get_theme_option('last_version');
 if ($argon_last_version == ""){
 	$argon_last_version = "0.0";
 }
 if (version_compare($argon_last_version, $GLOBALS['theme_version'], '<' )){
 	if (version_compare($argon_last_version, '0.940', '<')){
-		if (get_option('argon_mathjax_v2_enable') == 'true' && get_option('argon_mathjax_enable') != 'true'){
-			update_option("argon_math_render", 'mathjax2');
+		if (mrcxy_get_theme_option('mathjax_v2_enable') == 'true' && mrcxy_get_theme_option('mathjax_enable') != 'true'){
+			mrcxy_update_theme_option('math_render', 'mathjax2');
 		}
-		if (get_option('argon_mathjax_enable') == 'true'){
-			update_option("argon_math_render", 'mathjax3');
+		if (mrcxy_get_theme_option('mathjax_enable') == 'true'){
+			mrcxy_update_theme_option('math_render', 'mathjax3');
 		}
 	}
 	if (version_compare($argon_last_version, '0.970', '<')){
-		if (get_option('argon_show_author') == 'true'){
-			update_option("argon_article_meta", 'time|views|comments|categories|author');
+		if (mrcxy_get_theme_option('show_author') == 'true'){
+			mrcxy_update_theme_option('article_meta', 'time|views|comments|categories|author');
 		}
 	}
 	if (version_compare($argon_last_version, '1.1.0', '<')){
-		if (get_option('argon_enable_zoomify') != 'false'){
-			update_option("argon_enable_fancybox", 'true');
-			update_option("argon_enable_zoomify", 'false');
+		if (mrcxy_get_theme_option('enable_zoomify') != 'false'){
+			mrcxy_update_theme_option('enable_fancybox', 'true');
+			mrcxy_update_theme_option('enable_zoomify', 'false');
 		}
 	}
 	if (version_compare($argon_last_version, '1.3.4', '<')){
-		switch (get_option('argon_search_post_filter', 'post,page')){
+		switch (mrcxy_get_theme_option('search_post_filter', 'post,page')){
 			case 'post,page':
-				update_option("argon_enable_search_filters", 'true');
-				update_option("argon_search_filters_type", '*post,*page,shuoshuo');
+				mrcxy_update_theme_option('enable_search_filters', 'true');
+				mrcxy_update_theme_option('search_filters_type', '*post,*page,shuoshuo');
 				break;
 			case 'post,page,shuoshuo':
-				update_option("argon_enable_search_filters", 'true');
-				update_option("argon_search_filters_type", '*post,*page,*shuoshuo');
+				mrcxy_update_theme_option('enable_search_filters', 'true');
+				mrcxy_update_theme_option('search_filters_type', '*post,*page,*shuoshuo');
 				break;
 			case 'post,page,hide_shuoshuo':
-				update_option("argon_enable_search_filters", 'true');
-				update_option("argon_search_filters_type", '*post,*page');
+				mrcxy_update_theme_option('enable_search_filters', 'true');
+				mrcxy_update_theme_option('search_filters_type', '*post,*page');
 				break;
 			case 'off':
 			default:
-				update_option("argon_enable_search_filters", 'false');
+				mrcxy_update_theme_option('enable_search_filters', 'false');
 				break;
 		}		
 	}
-	update_option("argon_last_version", $GLOBALS['theme_version']);
+	mrcxy_update_theme_option('last_version', $GLOBALS['theme_version']);
 }
 
 
-//检测更新
-require_once(get_template_directory() . '/theme-update-checker/plugin-update-checker.php');
-$argon_update_source = get_option('argon_update_source');
-switch ($argon_update_source) {
-	case "stop":
-		break;
-    case "fastgit":
-	    $argonThemeUpdateChecker = Puc_v4_Factory::buildUpdateChecker(
-			'https://api.solstice23.top/argon/info.json?source=fastgit',
-			get_template_directory() . '/functions.php',
-			'argon'
-		);
-        break;
-    case "cfworker":
-	    $argonThemeUpdateChecker = Puc_v4_Factory::buildUpdateChecker(
-			'https://api.solstice23.top/argon/info.json?source=cfworker',
-			get_template_directory() . '/functions.php',
-			'argon'
-		);
-        break;
-	case "solstice23top":
-		$argonThemeUpdateChecker = Puc_v4_Factory::buildUpdateChecker(
-			'https://api.solstice23.top/argon/info.json?source=0',
-			get_template_directory() . '/functions.php',
-			'argon'
-		);
-		break;
-	case "github":
-    default:
-		$argonThemeUpdateChecker = Puc_v4_Factory::buildUpdateChecker(
-			'https://raw.githubusercontent.com/solstice23/argon-theme/master/info.json',
-			get_template_directory() . '/functions.php',
-			'argon'
-		);
-}
-
-//初次使用时发送安装量统计信息 (数据仅用于统计安装量)
-function post_analytics_info(){
-	$domain = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'unknown';
-	$url = 'http://api.solstice23.top/argon_analytics/index.php?domain=' . urlencode($domain) . '&version=' . urlencode($GLOBALS['theme_version']);
-
-	$response = wp_remote_get($url, array(
-		'timeout' => 5,
-		'user-agent' => 'ArgonTheme'
-	));
-
-	update_option('argon_has_inited', 'true');
-
-	if (is_wp_error($response)) {
-		return false;
-	}
-
-	return wp_remote_retrieve_body($response);
-}
-if (get_option('argon_has_inited') != 'true'){
-	post_analytics_info();
-}
+// Clarke Theme is maintained independently; do not contact upstream Argon update endpoints.
 //时区修正
-if (get_option('argon_enable_timezone_fix') == 'true'){
+if (mrcxy_get_theme_option('enable_timezone_fix') == 'true'){
 	date_default_timezone_set('UTC');
 }
 //注册小工具
@@ -213,7 +171,7 @@ function argon_widgets_init() {
 		array(
 			'name'          => __('右侧栏小工具', 'argon'),
 			'id'            => 'rightbar-tools',
-			'description'   => __( '右侧栏小工具 (在 "Argon 主题选项" 中选择 "三栏布局" 才会显示)', 'argon'),
+			'description'   => __( '右侧栏小工具 (在 Clarke Theme 中选择 "三栏布局" 才会显示)', 'argon'),
 			'before_widget' => '<div id="%1$s" class="widget %2$s card shadow-sm bg-white border-0">',
 			'after_widget'  => '</div>',
 			'before_title'  => '<h6 class="font-weight-bold text-black">',
@@ -245,7 +203,7 @@ function argon_add_admin_color(){
 }
 add_action('admin_init', 'argon_add_admin_color');
 function argon_admin_themecolor_css(){
-	$themecolor = get_option("argon_theme_color", "#5e72e4");
+	$themecolor = mrcxy_get_theme_option('theme_color', "#5e72e4");
 	$RGB = hexstr2rgb($themecolor);
 	$HSL = rgb2hsl($RGB['R'], $RGB['G'], $RGB['B']);
 	echo "
@@ -261,7 +219,7 @@ function argon_admin_themecolor_css(){
 			}
 		</style>
 	";
-	if (get_option("argon_enable_immersion_color", "false") == "true"){
+	if (mrcxy_get_theme_option('enable_immersion_color', "false") == "true"){
 		echo "<script> document.documentElement.classList.add('immersion-color'); </script>";
 	}
 }
@@ -317,7 +275,7 @@ function argon_has_post_thumbnail($postID = 0){
 	if ($argon_first_image_as_thumbnail == ""){
 		$argon_first_image_as_thumbnail = "default";
 	}
-	if ($argon_first_image_as_thumbnail == "true" || ($argon_first_image_as_thumbnail == "default" && get_option("argon_first_image_as_thumbnail_by_default", "false") == "true")){
+	if ($argon_first_image_as_thumbnail == "true" || ($argon_first_image_as_thumbnail == "default" && mrcxy_get_theme_option('first_image_as_thumbnail_by_default', "false") == "true")){
 		if (argon_get_first_image_of_article() != false){
 			return true;
 		}
@@ -343,7 +301,7 @@ function get_additional_content_after_post(){
 		return "";
 	}
 	if ($res == ""){
-		$res = get_option("argon_additional_content_after_post");
+		$res = mrcxy_get_theme_option('additional_content_after_post');
 	}
 	$permalink = get_permalink($postID);
 	$prettyPermalink = urldecode($permalink);
@@ -463,7 +421,7 @@ function get_seo_description(){
 			return __("这是一个加密页面，需要密码来查看", 'argon');
 		}
 	}else{
-		return get_option('argon_seo_description');
+		return mrcxy_get_theme_option('seo_description');
 	}
 }
 //页面 Keywords
@@ -497,7 +455,7 @@ function get_seo_keywords(){
 	if (is_tax()){
 		return single_term_title('', false);
 	}
-	return get_option('argon_seo_keywords');
+	return mrcxy_get_theme_option('seo_keywords');
 }
 //页面分享预览图
 function get_og_image(){
@@ -614,9 +572,9 @@ function get_article_words_total($str){
 	return $res['cn'] + $res['en'] + $res['code'];
 }
 function get_reading_time($len){
-	$speedcn = get_option('argon_reading_speed', 300);
-	$speeden = get_option('argon_reading_speed_en', 160);
-	$speedcode = get_option('argon_reading_speed_code', 20);
+	$speedcn = mrcxy_get_theme_option('reading_speed', 300);
+	$speeden = mrcxy_get_theme_option('reading_speed_en', 160);
+	$speedcode = mrcxy_get_theme_option('reading_speed_code', 20);
 	$reading_time = $len['cn'] / $speedcn + $len['en'] / $speeden + $len['code'] / $speedcode;
 	if ($reading_time < 0.3){
 		return __("几秒读完", 'argon');
@@ -763,7 +721,7 @@ function get_post_title_by_id($id){
 }
 //解析 UA 和相应图标
 require_once(get_template_directory() . '/useragent-parser.php');
-$argon_comment_ua = get_option("argon_comment_ua");
+$argon_comment_ua = mrcxy_get_theme_option('comment_ua');
 $argon_comment_show_ua = Array();
 if (strpos($argon_comment_ua, 'platform') !== false){
 	$argon_comment_show_ua['platform'] = true;
@@ -892,7 +850,7 @@ function get_comment_parent_info($comment){
 }
 //是否可以查看评论编辑记录
 function can_visit_comment_edit_history($id){
-	$who_can_visit_comment_edit_history = get_option("argon_who_can_visit_comment_edit_history");
+	$who_can_visit_comment_edit_history = mrcxy_get_theme_option('who_can_visit_comment_edit_history');
 	if ($who_can_visit_comment_edit_history == ""){
 		$who_can_visit_comment_edit_history = "admin";
 	}
@@ -1003,7 +961,7 @@ function argon_get_comment_text($comment_ID = 0, $args = array()) {
 		$comment_text
 	);
 	//表情
-	if (get_option("argon_comment_emotion_keyboard", "true") != "false"){
+	if (mrcxy_get_theme_option('comment_emotion_keyboard', "true") != "false"){
 		global $emotionListDefault;
 		$emotionList = apply_filters("argon_emotion_list", $emotionListDefault);
 		foreach ($emotionList as $groupIndex => $group){ 
@@ -1056,7 +1014,7 @@ function is_comment_upvoted($id){
 	return false;
 }
 function upvote_comment(){
-	if (get_option("argon_enable_comment_upvote", "false") != "true"){
+	if (mrcxy_get_theme_option('enable_comment_upvote', "false") != "true"){
 		return;
 	}
 	header('Content-Type:application/json; charset=utf-8');
@@ -1110,10 +1068,10 @@ function upvote_comment(){
 add_action('wp_ajax_upvote_comment' , 'upvote_comment');
 add_action('wp_ajax_nopriv_upvote_comment' , 'upvote_comment');
 //评论样式格式化
-$GLOBALS['argon_comment_options']['enable_upvote'] = (get_option("argon_enable_comment_upvote", "false") == "true");
-$GLOBALS['argon_comment_options']['enable_pinning'] = (get_option("argon_enable_comment_pinning", "false") == "true");
+$GLOBALS['argon_comment_options']['enable_upvote'] = (mrcxy_get_theme_option('enable_comment_upvote', "false") == "true");
+$GLOBALS['argon_comment_options']['enable_pinning'] = (mrcxy_get_theme_option('enable_comment_pinning', "false") == "true");
 $GLOBALS['argon_comment_options']['current_user_can_moderate_comments'] = current_user_can('moderate_comments');
-$GLOBALS['argon_comment_options']['show_comment_parent_info'] = (get_option("argon_show_comment_parent_info", "true") == "true");
+$GLOBALS['argon_comment_options']['show_comment_parent_info'] = (mrcxy_get_theme_option('show_comment_parent_info', "true") == "true");
 function argon_comment_format($comment, $args, $depth){
 	global $comment_enable_upvote, $comment_enable_pinning;
 	$GLOBALS['comment'] = $comment;
@@ -1181,7 +1139,7 @@ function argon_comment_format($comment, $args, $depth){
 						<button class="comment-pin btn btn-sm btn-outline-primary" data-id="<?php comment_ID(); ?>" type="button" style="margin-right: 2px;"><?php _ex('置顶', 'to pin', 'argon')?></button>
 				<?php }
 					} ?>
-				<?php if ((check_comment_token(get_comment_ID()) || check_login_user_same($comment -> user_id)) && (get_option("argon_comment_allow_editing") != "false")) { ?>
+				<?php if ((check_comment_token(get_comment_ID()) || check_login_user_same($comment -> user_id)) && (mrcxy_get_theme_option('comment_allow_editing') != "false")) { ?>
 					<button class="comment-edit btn btn-sm btn-outline-primary" data-id="<?php comment_ID(); ?>" type="button" style="margin-right: 2px;"><?php _e('编辑', 'argon')?></button>
 				<?php } ?>
 				<button class="comment-reply btn btn-sm btn-outline-primary" data-id="<?php comment_ID(); ?>" type="button"><?php _e('回复', 'argon')?></button>
@@ -1322,7 +1280,7 @@ function get_comment_captcha_answer(){
 	return $captcha -> getAnswer();
 }
 function check_comment_captcha($comment){
-	if (get_option('argon_comment_need_captcha') == 'false'){
+	if (mrcxy_get_theme_option('comment_need_captcha') == 'false'){
 		return $comment;
 	}
 	$answer = $_POST['comment_captcha'];
@@ -1338,7 +1296,7 @@ function check_comment_captcha($comment){
 add_filter('preprocess_comment' , 'check_comment_captcha');
 
 function ajax_get_captcha(){
-	if (get_option('argon_get_captcha_by_ajax', 'false') != 'true') {
+	if (mrcxy_get_theme_option('get_captcha_by_ajax', 'false') != 'true') {
 		return;
 	}
 	header('Content-Type:application/json; charset=utf-8');
@@ -1370,7 +1328,7 @@ function ajax_post_comment(){
 			)));
 		}
 	}
-	if (get_option('argon_comment_enable_qq_avatar') == 'true'){
+	if (mrcxy_get_theme_option('comment_enable_qq_avatar') == 'true'){
 		if (isset($_POST['email']) && check_qqnumber($_POST['email'])){
 			$_POST['qq'] = $_POST['email'];
 			$_POST['email'] .= "@qq.com";
@@ -1393,7 +1351,7 @@ function ajax_post_comment(){
 	$user = wp_get_current_user();
 	do_action('set_comment_cookies', $comment, $user);
 	if (isset($_POST['qq'])){
-		if (!empty($_POST['qq']) && get_option('argon_comment_enable_qq_avatar') == 'true'){
+		if (!empty($_POST['qq']) && mrcxy_get_theme_option('comment_enable_qq_avatar') == 'true'){
 			$_comment = $comment;
 			$_comment -> comment_author_email = sanitize_text_field($_POST['qq']) . "@avatarqq.com";
 			do_action('set_comment_cookies', $_comment, $user);
@@ -1468,7 +1426,7 @@ function post_comment_preprocessing($comment){
 	//保存评论未经 Markdown 解析的源码
 	$_POST['comment_content_source'] = $comment['comment_content'];
 	//Markdown
-	if ($_POST['use_markdown'] == 'true' && get_option("argon_comment_allow_markdown") != "false"){
+	if ($_POST['use_markdown'] == 'true' && mrcxy_get_theme_option('comment_allow_markdown') != "false"){
 		$comment['comment_content'] = comment_markdown_parse($comment['comment_content']);
 	}
 	return $comment;
@@ -1476,7 +1434,7 @@ function post_comment_preprocessing($comment){
 add_filter('preprocess_comment' , 'post_comment_preprocessing');
 //发送评论通知邮件
 function comment_mail_notify($comment){
-	if (get_option("argon_comment_allow_mailnotice") != "true"){
+	if (mrcxy_get_theme_option('comment_allow_mailnotice') != "true"){
 		return;
 	}
 	if ($comment == null){
@@ -1576,13 +1534,13 @@ function post_comment_updatemetas($id){
 	));
 	update_comment_meta($id, "comment_edit_history", addslashes(json_encode($editHistory, JSON_UNESCAPED_UNICODE)));
 	//是否启用 Markdown
-	if ($_POST['use_markdown'] == 'true' && get_option("argon_comment_allow_markdown") != "false"){
+	if ($_POST['use_markdown'] == 'true' && mrcxy_get_theme_option('comment_allow_markdown') != "false"){
 		update_comment_meta($id, "use_markdown", "true");
 	}else{
 		update_comment_meta($id, "use_markdown", "false");
 	}
 	//是否启用悄悄话模式
-	if ($_POST['private_mode'] == 'true' && get_option("argon_comment_allow_privatemode") == "true"){
+	if ($_POST['private_mode'] == 'true' && mrcxy_get_theme_option('comment_allow_privatemode') == "true"){
 		update_comment_meta($id, "private_mode", $_COOKIE["argon_user_token"]);
 	}else{
 		update_comment_meta($id, "private_mode", "false");
@@ -1596,7 +1554,7 @@ function post_comment_updatemetas($id){
 		update_comment_meta($id, "private_mode", "false");
 	}
 	//是否启用邮件通知
-	if ($_POST['enable_mailnotice'] == 'true' && get_option("argon_comment_allow_mailnotice") == "true"){
+	if ($_POST['enable_mailnotice'] == 'true' && mrcxy_get_theme_option('comment_allow_mailnotice') == "true"){
 		update_comment_meta($id, "enable_mailnotice", "true");
 		update_comment_meta($id, "mailnotice_unsubscribe_key", $mailnoticeUnsubscribeKey);
 	}else{
@@ -1607,7 +1565,7 @@ function post_comment_updatemetas($id){
 		comment_mail_notify($comment);
 	}
 	//保存 QQ 号
-	if (get_option('argon_comment_enable_qq_avatar') == 'true'){
+	if (mrcxy_get_theme_option('comment_enable_qq_avatar') == 'true'){
 		if (!empty($_POST['qq'])){
 			update_comment_meta($id, "qq_number", $_POST['qq']);
 		}
@@ -1619,7 +1577,7 @@ add_rewrite_rule('^unsubscribe-comment-mailnotice/?(.*)$', '/wp-content/themes/a
 //编辑评论
 function user_edit_comment(){
 	header('Content-Type:application/json; charset=utf-8');
-	if (get_option("argon_comment_allow_editing") == "false"){
+	if (mrcxy_get_theme_option('comment_allow_editing') == "false"){
 		exit(json_encode(array(
 			'status' => 'failed',
 			'msg' => __('博主关闭了编辑评论功能', 'argon')
@@ -1697,7 +1655,7 @@ add_action('wp_ajax_nopriv_user_edit_comment', 'user_edit_comment');
 //置顶评论
 function pin_comment(){
 	header('Content-Type:application/json; charset=utf-8');
-	if (get_option("argon_enable_comment_pinning") == "false"){
+	if (mrcxy_get_theme_option('enable_comment_pinning') == "false"){
 		exit(json_encode(array(
 			'status' => 'failed',
 			'msg' => __('博主关闭了评论置顶功能', 'argon')
@@ -1916,14 +1874,14 @@ function argon_get_comments(){
 	$comment_query = new WP_Comment_Query;
 	$comments = $comment_query -> query($args);
 	
-	if (get_option("argon_enable_comment_pinning", "false") == "true"){
+	if (mrcxy_get_theme_option('enable_comment_pinning', "false") == "true"){
 		usort($comments, "argon_comment_cmp");
 	}else{
 		$comments = array_reverse($comments);
 	}
 	
 	//向评论数组中填充 placeholder comments 以填满第一页
-	if (get_option("argon_comment_pagination_type", "feed") == "page"){
+	if (mrcxy_get_theme_option('comment_pagination_type', "feed") == "page"){
 		return $comments;
 	}
 	if (!isset($_GET['fill_first_page']) && strpos(parse_url($_SERVER['REQUEST_URI'])['path'], 'comment-page-') !== false){
@@ -1974,33 +1932,33 @@ if (!function_exists('check_qqnumber')){
 }
 //获取顶部 Banner 背景图（用户指定或必应日图）
 function get_banner_background_url(){
-	$url = get_option("argon_banner_background_url");
+	$url = mrcxy_get_theme_option('banner_background_url');
 	if ($url == "--bing--"){
-		$lastUpdated = get_option("argon_bing_banner_background_last_updated_time");
+		$lastUpdated = mrcxy_get_theme_option('bing_banner_background_last_updated_time');
 		if ($lastUpdated == ""){
 			$lastUpdated = 0;
 		}
 		$now = time();
 		if ($now - $lastUpdated < 3600){
-			return get_option("argon_bing_banner_background_last_updated_url");
+			return mrcxy_get_theme_option('bing_banner_background_last_updated_url');
 		}else{
 			$response = wp_remote_get('https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=1', array(
 				'timeout' => 10
 			));
 			if (is_wp_error($response)) {
 				// 如果请求失败，返回缓存的 URL（如果有）
-				$cached_url = get_option("argon_bing_banner_background_last_updated_url");
+				$cached_url = mrcxy_get_theme_option('bing_banner_background_last_updated_url');
 				return $cached_url ? $cached_url : $url;
 			}
 			$data = json_decode(wp_remote_retrieve_body($response), true);
 			if (empty($data) || !isset($data['images'][0]['url'])) {
 				// 如果数据无效，返回缓存的 URL（如果有）
-				$cached_url = get_option("argon_bing_banner_background_last_updated_url");
+				$cached_url = mrcxy_get_theme_option('bing_banner_background_last_updated_url');
 				return $cached_url ? $cached_url : $url;
 			}
 			$url = "//bing.com" . $data['images'][0]['url'];
-			update_option("argon_bing_banner_background_last_updated_time" , $now);
-			update_option("argon_bing_banner_background_last_updated_url" , $url);
+			mrcxy_update_theme_option('bing_banner_background_last_updated_time', $now);
+			mrcxy_update_theme_option('bing_banner_background_last_updated_url', $url);
 			return $url;
 		}
 	}else{
@@ -2009,7 +1967,7 @@ function get_banner_background_url(){
 }
 //Lazyload 对 <img> 标签预处理以加载 Lazyload
 function argon_lazyload($content){
-	$lazyload_loading_style = get_option('argon_lazyload_loading_style');
+	$lazyload_loading_style = mrcxy_get_theme_option('lazyload_loading_style');
 	if ($lazyload_loading_style == ''){
 		$lazyload_loading_style = 'none';
 	}
@@ -2024,7 +1982,7 @@ function argon_lazyload($content){
 }
 function argon_fancybox($content){
 	if(!is_feed() && !is_robots() && !is_home()){
-		if (get_option('argon_enable_lazyload') != 'false'){
+		if (mrcxy_get_theme_option('enable_lazyload') != 'false'){
 			$content = preg_replace('/<img(.*?)data-original=[\'"](.*?)[\'"](.*?)((\/>)|>|(<\/img>))/i',"<div class='fancybox-wrapper lazyload-container-unload' data-fancybox='post-images' href='$2'>$0</div>" , $content);
 		}else{
 			$content = preg_replace('/<img(.*?)src=[\'"](.*?)[\'"](.*?)((\/>)|>|(<\/img>))/i',"<div class='fancybox-wrapper' data-fancybox='post-images' href='$2'>$0</div>" , $content);
@@ -2033,10 +1991,10 @@ function argon_fancybox($content){
 	return $content;
 }
 function the_content_filter($content){
-	if (get_option('argon_enable_lazyload') != 'false'){
+	if (mrcxy_get_theme_option('enable_lazyload') != 'false'){
 		$content = argon_lazyload($content);
 	}
-	if (get_option('argon_enable_fancybox') != 'false' && get_option('argon_enable_zoomify') == 'false'){
+	if (mrcxy_get_theme_option('enable_fancybox') != 'false' && mrcxy_get_theme_option('enable_zoomify') == 'false'){
 		$content = argon_fancybox($content);
 	}
 	global $post;
@@ -2050,7 +2008,7 @@ function the_content_filter($content){
 add_filter('the_content' , 'the_content_filter',20);
 // 使用 CDN 加速 gravatar
 function gravatar_cdn($url){
-    $cdn = get_option('argon_gravatar_cdn', 'gravatar.pho.ink/avatar/');
+    $cdn = mrcxy_get_theme_option('gravatar_cdn', 'gravatar.pho.ink/avatar/');
     $cdn = str_replace("http://", "", $cdn);
     $cdn = str_replace("https://", "", $cdn);
     if (substr($cdn, -1) != '/'){
@@ -2060,7 +2018,7 @@ function gravatar_cdn($url){
     return $url;
 }
 
-if (get_option('argon_gravatar_cdn' , '') != ''){
+if (mrcxy_get_theme_option('gravatar_cdn', '') != ''){
     add_filter('get_avatar_url', 'gravatar_cdn');
 }
 
@@ -2075,7 +2033,7 @@ function text_gravatar($url){
     return $url;
 }
 
-if (get_option('argon_text_gravatar', 'false') == 'true' && !is_admin()){
+if (mrcxy_get_theme_option('text_gravatar', 'false') == 'true' && !is_admin()){
     add_filter('get_avatar_url', 'text_gravatar');
 }
 //说说点赞
@@ -2145,27 +2103,6 @@ function upvote_shuoshuo(){
 }
 add_action('wp_ajax_upvote_shuoshuo' , 'upvote_shuoshuo');
 add_action('wp_ajax_nopriv_upvote_shuoshuo' , 'upvote_shuoshuo');
-//检测页面底部版权是否被修改
-function alert_footer_copyright_changed(){ ?>
-	<div class='notice notice-warning is-dismissible'>
-		<p><?php _e("警告：你可能修改了 Argon 主题页脚的版权声明，Argon 主题要求你至少保留主题的 Github 链接或主题的发布文章链接。", 'argon');?></p>
-	</div>
-<?php }
-function check_footer_copyright(){
-	$footer_path = get_theme_root() . "/" . wp_get_theme()->template . "/footer.php";
-	if (!file_exists($footer_path)) {
-		return;
-	}
-	$footer = file_get_contents($footer_path);
-	if ($footer === false) {
-		return;
-	}
-	if ((strpos($footer, "github.com/solstice23/argon-theme") === false) && (strpos($footer, "solstice23.top") === false)){
-		add_action('admin_notices', 'alert_footer_copyright_changed');
-	}
-}
-// MRCXY: custom footer intentionally omits Argon credits; suppress upstream admin notice.
-// check_footer_copyright();
 //颜色计算
 function rgb2hsl($R,$G,$B){
 	$r = $R / 255;
@@ -2490,41 +2427,41 @@ function argon_home_add_post_type_shuoshuo($query){
 	}
 	return $query;
 }
-if (get_option("argon_home_show_shuoshuo") == "true"){
+if (mrcxy_get_theme_option('home_show_shuoshuo') == "true"){
 	add_action('pre_get_posts', 'argon_home_add_post_type_shuoshuo');
 }
 //首页隐藏特定分类文章
 function argon_home_hide_categories($query){
 	if (is_home() && $query -> is_main_query()){
-		$excludeCategories = explode(",", get_option("argon_hide_categories"));
+		$excludeCategories = explode(",", mrcxy_get_theme_option('hide_categories'));
 		$excludeCategories = array_map(function($cat) { return -$cat; }, $excludeCategories);
 		$query -> set('category__not_in', $excludeCategories);
 		$query -> set('tag__not_in', $excludeCategories);
 	}
 	return $query;
 }
-if (get_option("argon_hide_categories") != ""){
+if (mrcxy_get_theme_option('hide_categories') != ""){
 	add_action('pre_get_posts', 'argon_home_hide_categories');
 }
 //文章过时信息显示
 function argon_get_post_outdated_info(){
 	global $post;
 	$post_show_outdated_info_status = strval(get_post_meta($post -> ID, 'argon_show_post_outdated_info', true));
-	if (get_option("argon_outdated_info_tip_type") == "toast"){
+	if (mrcxy_get_theme_option('outdated_info_tip_type') == "toast"){
 		$before = "<div id='post_outdate_toast' style='display:none;' data-text='";
 		$after = "'></div>";
 	}else{
 		$before = "<div class='post-outdated-info'><i class='fa fa-info-circle' aria-hidden='true'></i>";
 		$after = "</div>";
 	}
-	$content = get_option('argon_outdated_info_tip_content') == '' ? '本文最后更新于 %date_delta% 天前，其中的信息可能已经有所发展或是发生改变。' : get_option('argon_outdated_info_tip_content');
-	$delta = get_option('argon_outdated_info_days') == '' ? (-1) : get_option('argon_outdated_info_days');
+	$content = mrcxy_get_theme_option('outdated_info_tip_content') == '' ? '本文最后更新于 %date_delta% 天前，其中的信息可能已经有所发展或是发生改变。' : mrcxy_get_theme_option('outdated_info_tip_content');
+	$delta = mrcxy_get_theme_option('outdated_info_days') == '' ? (-1) : mrcxy_get_theme_option('outdated_info_days');
 	if ($delta == -1){
 		$delta = 2147483647;
 	}
 	$post_date_delta = floor((current_time('timestamp') - get_the_time("U")) / (60 * 60 * 24));
 	$modify_date_delta = floor((current_time('timestamp') - get_the_modified_time("U")) / (60 * 60 * 24));
-	if (get_option("argon_outdated_info_time_type") == "createdtime"){
+	if (mrcxy_get_theme_option('outdated_info_time_type') == "createdtime"){
 		$date_delta = $post_date_delta;
 	}else{
 		$date_delta = $modify_date_delta;
@@ -3186,7 +3123,7 @@ function get_reference_list(){
 		return "";
 	}
 	$res = "<div class='reference-list-container'>";
-	$res .= "<h3>" . (get_option('argon_reference_list_title') == "" ? __('参考', 'argon') : get_option('argon_reference_list_title')) . "</h3>";
+	$res .= "<h3>" . (mrcxy_get_theme_option('reference_list_title') == "" ? __('参考', 'argon') : mrcxy_get_theme_option('reference_list_title')) . "</h3>";
 	$res .= "<ol class='reference-list'>";
 		foreach ($post_references as $index => $ref) {
 			$res .= "<li id='ref_" . ($index + 1)  . "'><div>";
@@ -3249,7 +3186,7 @@ function argon_tinymce_add_plugin($plugins){
 //主题选项页面
 function themeoptions_admin_menu(){
 	/*后台管理面板侧栏添加选项*/
-	add_menu_page(__("Argon 主题设置", 'argon'), __("Argon 主题选项", 'argon'), 'edit_theme_options', basename(__FILE__), 'themeoptions_page');
+	add_menu_page(__("Clarke Theme", 'argon'), __("Clarke Theme", 'argon'), 'edit_theme_options', basename(__FILE__), 'themeoptions_page');
 }
 include_once(get_template_directory() . '/settings.php');
 	
@@ -3307,7 +3244,7 @@ function init_shuoshuo(){
 }
 
 function argon_get_search_post_type_array(){
-	$search_filters_type = get_option("argon_search_filters_type", "*post,*page,shuoshuo");
+	$search_filters_type = mrcxy_get_theme_option('search_filters_type', "*post,*page,shuoshuo");
 	$search_filters_type = explode(',', $search_filters_type);
 	if (!isset($_GET['post_type'])) {
 		$default = array_filter($search_filters_type, function ($str) {	return $str[0] == '*'; });
@@ -3331,7 +3268,7 @@ function search_filter($query) {
 	if (!$query -> is_search || is_admin()) {
 		return $query;
 	}
-	if (get_option('argon_enable_search_filters', 'true') == 'false'){
+	if (mrcxy_get_theme_option('enable_search_filters', 'true') == 'false'){
 		return $query;
 	}
 	$query -> set('post_type', argon_get_search_post_type_array());
@@ -3346,7 +3283,7 @@ add_filter('pre_option_link_manager_enabled', '__return_true');
 function argon_login_page_style() {
 	wp_enqueue_style("argon_login_css", $GLOBALS['assets_path'] . "/login.css", null, $GLOBALS['theme_version']);
 }
-if (get_option('argon_enable_login_css') == 'true'){
+if (mrcxy_get_theme_option('enable_login_css') == 'true'){
 	add_action('login_head', 'argon_login_page_style');
 }
 // 替换Gravatar头像镜像

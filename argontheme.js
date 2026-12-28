@@ -2752,3 +2752,75 @@ setInterval(function(){
 	console.log('%cVersion%c' + $("meta[name='theme-version']").attr("content"), 'color:#fff; background: #5e72e4;font-size: 12px;border-radius:5px 0 0 5px;padding:3px 10px 3px 10px;','color:#fff; background: #92a1f4;font-size: 12px;border-radius:0 5px 5px 0;padding:3px 10px 3px 10px;');
 	console.log('%chttps://github.com/solstice23/argon-theme', 'font-size: 12px;border-radius:5px;padding:3px 10px 3px 10px;border:1px solid #5e72e4;');
 }();
+
+
+/* MRCXY command search modal */
+(function(){
+	function mrcxyOpenSearchModal(){
+		var overlay = document.getElementById("mrcxy_search_overlay");
+		var input = document.getElementById("mrcxy_search_input");
+		if (!overlay || !input){ return; }
+		overlay.classList.add("open");
+		overlay.setAttribute("aria-hidden", "false");
+		document.documentElement.classList.add("mrcxy-search-open");
+		input.value = "";
+		window.setTimeout(function(){ input.focus(); }, 30);
+	}
+	function mrcxyCloseSearchModal(){
+		var overlay = document.getElementById("mrcxy_search_overlay");
+		var input = document.getElementById("mrcxy_search_input");
+		if (!overlay){ return; }
+		overlay.classList.remove("open");
+		overlay.setAttribute("aria-hidden", "true");
+		document.documentElement.classList.remove("mrcxy-search-open");
+		if (input && document.activeElement === input){ input.blur(); }
+	}
+	function mrcxySubmitSearch(){
+		var input = document.getElementById("mrcxy_search_input");
+		if (!input){ return; }
+		var word = input.value.trim();
+		if (!word){ return; }
+		mrcxyCloseSearchModal();
+		searchPosts(word);
+	}
+	$(document).on("click", "#navbar_search_input_container, #navbar_search_container", function(e){
+		e.preventDefault();
+		e.stopPropagation();
+		mrcxyOpenSearchModal();
+		return false;
+	});
+	$(document).on("click", "[data-mrcxy-search-close]", function(e){
+		e.preventDefault();
+		mrcxyCloseSearchModal();
+	});
+	$(document).on("keydown", "#mrcxy_search_input", function(e){
+		if (e.key === "Enter"){
+			e.preventDefault();
+			mrcxySubmitSearch();
+		}
+		if (e.key === "Escape"){
+			e.preventDefault();
+			mrcxyCloseSearchModal();
+		}
+	});
+	document.addEventListener("keydown", function(e){
+		var target = e.target;
+		var tag = target && target.tagName ? target.tagName.toLowerCase() : "";
+		var typing = tag === "input" || tag === "textarea" || tag === "select" || (target && target.isContentEditable);
+		if (e.key === "Escape"){
+			mrcxyCloseSearchModal();
+			return;
+		}
+		if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
+			e.preventDefault();
+			mrcxyOpenSearchModal();
+			return;
+		}
+		if (!typing && e.key === "/"){
+			e.preventDefault();
+			mrcxyOpenSearchModal();
+		}
+	});
+	window.mrcxyOpenSearchModal = mrcxyOpenSearchModal;
+	window.mrcxyCloseSearchModal = mrcxyCloseSearchModal;
+})();

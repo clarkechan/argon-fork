@@ -25,7 +25,7 @@
 		<?php
 			while ( have_posts() ) :
 				the_post();
-				get_template_part( 'template-parts/content-preview', get_option('argon_article_list_layout', '1'));
+				get_template_part( 'template-parts/content-preview', mrcxy_get_theme_option('article_list_layout', '1'));
 			endwhile;
 		?>
 		<?php

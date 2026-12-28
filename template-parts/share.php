@@ -1,6 +1,6 @@
 <div id="share_container">
 	<div id="share" data-initialized="true">
-			<?php if (get_option('argon_show_sharebtn') != 'abroad') { ?>
+			<?php if (mrcxy_get_theme_option('show_sharebtn') != 'abroad') { ?>
 			<a class="no-pjax icon-wechat" tooltip="<?php _e('分享到微信', 'argon'); ?>">
 				<button class="btn btn-icon btn-success">
 					<span class="btn-inner--icon"><i class="fa fa-weixin"></i></span>
@@ -26,7 +26,7 @@
 					<span class="btn-inner--icon"><i class="fa fa-weibo"></i></span>
 				</button>
 			</a>
-		<?php } if (get_option('argon_show_sharebtn') != 'domestic') { ?>
+		<?php } if (mrcxy_get_theme_option('show_sharebtn') != 'domestic') { ?>
 		<a target="_blank" class="no-pjax icon-facebook" tooltip="<?php _e('分享到 Facebook', 'argon'); ?>">
 			<button class="btn btn-icon btn-primary" style="background: #283593;border: none;">
 				<span class="btn-inner--icon"><i class="fa fa-facebook"></i></span>

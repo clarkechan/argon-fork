@@ -1,9 +1,9 @@
 /*
-Theme Name: argon
-Author: solstice23
-Author URI: https://solstice23.top/
-Description: 轻盈、简洁、美观的 Wordpress 主题
-Version: 1.3.5
+Theme Name: clarke-theme
+Author: Clarke Chan
+Author URI: https://www.mrcxy.com/
+Description: Independent MRCXY blog theme. Night channel forked from the current production Argon-based design.
+Version: 0.1.0-night
 License: GNU General Public License v3.0
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Tags: 简约, 两栏, 侧栏在左边, 浮动侧栏, 文章目录, 自适应, 夜间模式, 可自定义
@@ -114,6 +114,20 @@ html.darkmode body {
 	--color-darkmode-toolbar: 33, 33, 33;
 	--color-darkmode-banner: #212121;
 	--color-selection: #607799;
+}
+
+html.clarke-theme body {
+	--mrcxy-scheme-name: night;
+	--mrcxy-surface-primary: var(--color-foreground);
+	--mrcxy-surface-secondary: var(--color-widgets);
+	--mrcxy-text-primary: var(--color-text-deeper);
+	--mrcxy-border-primary: var(--color-border);
+	--mrcxy-accent-primary: var(--themecolor);
+	--mrcxy-code-surface: rgba(15, 23, 42, 0.72);
+}
+
+html.clarke-theme:not(.darkmode) body {
+	--mrcxy-scheme-name: day;
 }
 html.darkmode.amoled-dark body,
 html.darkmode.amoled-dark.immersion-color body {
@@ -341,10 +355,23 @@ article .post-content blockquote {
 	border-left: 4px solid var(--color-border-on-foreground-deeper);
 }
 article .post-content mark {
-	padding: 2px;
-	margin: 0 5px;
-	background: #fffdd1;
-	border-bottom: 1px solid #ffedce;
+	padding: 0.08em 0.22em;
+	margin: 0 0.04em;
+	color: inherit;
+	background: rgba(255, 188, 166, 0.34);
+	border: 0;
+	border-radius: 3px;
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+}
+
+html.clarke-theme.mrcxy-scheme-day article .post-content mark {
+	background: rgba(255, 188, 166, 0.34);
+}
+
+html.clarke-theme.darkmode article .post-content mark,
+html.clarke-theme.mrcxy-scheme-night article .post-content mark {
+	background: rgba(180, 92, 70, 0.36);
 }
 article .post-content u,
 article .post-content ins {
@@ -7005,274 +7032,1777 @@ html.darkmode #leftbar_tab_tools .widget_calendar td a[aria-current="date"]:focu
 	text-decoration: none !important;
 }
 
-/* ============================================================
-   MRCXY Daylight Mode
-   Completes the light palette as a sibling of the fixed dark
-   engineering-notes theme. Pure CSS. To revert: delete this block.
-   ============================================================ */
-html:not(.darkmode) {
-	--mrcxy-day-bg: #eef3f8;
-	--mrcxy-day-surface: rgba(255, 255, 255, 0.86);
-	--mrcxy-day-surface-strong: rgba(255, 255, 255, 0.94);
-	--mrcxy-day-border: rgba(15, 23, 42, 0.1);
-	--mrcxy-day-text: rgba(15, 23, 42, 0.9);
-	--mrcxy-day-muted: rgba(71, 85, 105, 0.72);
-	--mrcxy-day-accent: #0284c7;
-	--mrcxy-day-accent-soft: rgba(14, 165, 233, 0.12);
-	--mrcxy-day-shadow: 0 18px 44px rgba(15, 23, 42, 0.1), 0 6px 18px rgba(15, 23, 42, 0.06);
-	--mrcxy-stable-surface: var(--mrcxy-day-surface);
-	--mrcxy-stable-text: var(--mrcxy-day-text);
-	--mrcxy-stable-muted: var(--mrcxy-day-muted);
-	--mrcxy-stable-shadow: var(--mrcxy-day-shadow);
-	--mrcxy-stable-accent: var(--mrcxy-day-accent);
-	background: var(--mrcxy-day-bg);
+
+
+/* MRCXY leftbar search open overlay: make the input the only visible surface. */
+.leftbar-search-button.open {
+	position: relative;
+}
+.leftbar-search-button.open #leftbar_search_container {
+	position: relative;
+	font-size: 0 !important;
+	line-height: 0 !important;
+	color: transparent !important;
+	text-shadow: none !important;
+	background: transparent !important;
+	border-color: transparent !important;
+	box-shadow: none !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+}
+.leftbar-search-button.open #leftbar_search_container .menu-item-icon {
+	opacity: 0 !important;
+	visibility: hidden !important;
+}
+.leftbar-search-button.open #leftbar_search_input {
+	position: absolute !important;
+	inset: -1px !important;
+	z-index: 3;
+	width: calc(100% + 2px) !important;
+	height: calc(100% + 2px) !important;
+	padding: 0 16px !important;
+	font-size: 1rem !important;
+	line-height: 45px !important;
+	text-align: left !important;
+	background: rgba(15, 15, 15, 0.92) !important;
+	border: 1px solid rgba(148, 163, 184, 0.16) !important;
+	border-radius: 999px !important;
+	box-shadow: none !important;
+}
+.leftbar-search-button.open #leftbar_search_input::placeholder {
+	color: rgba(238, 238, 238, 0.62) !important;
+}
+html:not(.darkmode) .leftbar-search-button.open #leftbar_search_input {
+	background: rgba(255, 255, 255, 0.96) !important;
+	border-color: rgba(148, 163, 184, 0.22) !important;
+}
+html:not(.darkmode) .leftbar-search-button.open #leftbar_search_input::placeholder {
+	color: rgba(51, 65, 85, 0.58) !important;
 }
 
-html:not(.darkmode) body {
-	background-color: var(--mrcxy-day-bg) !important;
-	color: var(--mrcxy-day-text) !important;
+
+/* MRCXY command search modal: keyboard-first search surface. */
+html.mrcxy-search-open {
+	overflow: auto;
+}
+.mrcxy-search-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 2147483000;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 180ms ease;
+}
+.mrcxy-search-overlay.open {
+	pointer-events: auto;
+	opacity: 1;
+}
+.mrcxy-search-backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(8, 10, 14, 0.62);
+	-webkit-backdrop-filter: blur(18px) saturate(132%);
+	backdrop-filter: blur(18px) saturate(132%);
+}
+.mrcxy-search-panel {
+	position: relative;
+	width: min(640px, calc(100vw - 32px));
+	margin: max(92px, 12vh) auto 0;
+	padding: 22px 22px 46px;
+	border-radius: 22px;
+	background: rgba(28, 30, 34, 0.92);
+	border: 1px solid rgba(148, 163, 184, 0.18);
+	box-shadow: 0 32px 90px rgba(0, 0, 0, 0.46), 0 8px 24px rgba(0, 0, 0, 0.28);
+	-webkit-backdrop-filter: blur(22px) saturate(145%);
+	backdrop-filter: blur(22px) saturate(145%);
+	transform: translateY(-10px) scale(0.985);
+	transition: transform 220ms cubic-bezier(.2,.8,.2,1);
+}
+.mrcxy-search-overlay.open .mrcxy-search-panel {
+	transform: translateY(0) scale(1);
+}
+.mrcxy-search-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 18px;
+}
+.mrcxy-search-title {
+	font-size: 1.1rem;
+	font-weight: 700;
+	line-height: 1.2;
+	color: rgba(248, 250, 252, 0.96);
+}
+.mrcxy-search-subtitle {
+	margin-top: 5px;
+	font-size: 0.9rem;
+	line-height: 1.45;
+	color: rgba(226, 232, 240, 0.62);
+}
+.mrcxy-search-close {
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	border: 1px solid rgba(148, 163, 184, 0.16);
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.06);
+	color: rgba(248, 250, 252, 0.76);
+	font-size: 24px;
+	line-height: 30px;
+	cursor: pointer;
+	transition: background-color 160ms ease, color 160ms ease, transform 120ms ease;
+}
+.mrcxy-search-close:hover,
+.mrcxy-search-close:focus-visible {
+	background: rgba(255, 255, 255, 0.11);
+	color: rgba(248, 250, 252, 0.96);
+	outline: none;
+}
+.mrcxy-search-close:active {
+	transform: scale(0.96);
+}
+.mrcxy-search-box {
+	display: grid;
+	grid-template-columns: 20px minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 12px;
+	min-height: 58px;
+	padding: 0 16px;
+	border-radius: 16px;
+	background: rgba(12, 15, 20, 0.74);
+	border: 1px solid rgba(125, 211, 252, 0.2);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.mrcxy-search-box .fa {
+	color: rgba(125, 211, 252, 0.86);
+	font-size: 1rem;
+}
+#mrcxy_search_input {
+	width: 100%;
+	border: 0;
+	outline: 0;
+	background: transparent;
+	color: rgba(248, 250, 252, 0.96);
+	font-size: 1.08rem;
+	line-height: 1.5;
+	box-shadow: none;
+	padding: 0;
+}
+#mrcxy_search_input::placeholder {
+	color: rgba(226, 232, 240, 0.46);
+}
+.mrcxy-search-hints {
+	position: absolute;
+	right: 22px;
+	bottom: 14px;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 6px;
+	margin: 0;
+	color: rgba(226, 232, 240, 0.5);
+	font-size: 0.72rem;
+	line-height: 1.2;
+	pointer-events: none;
+}
+.mrcxy-search-hints span {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+}
+.mrcxy-search-panel kbd,
+.mrcxy-search-box kbd {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 21px;
+	height: 21px;
+	padding: 0 6px;
+	border-radius: 6px;
+	border: 1px solid rgba(148, 163, 184, 0.18);
+	background: rgba(255, 255, 255, 0.06);
+	color: rgba(226, 232, 240, 0.62);
+	font-size: 0.68rem;
+	font-family: inherit;
+	box-shadow: none;
+}
+html:not(.darkmode) .mrcxy-search-backdrop {
+	background: rgba(241, 245, 249, 0.68);
+}
+html:not(.darkmode) .mrcxy-search-panel {
+	background: rgba(255, 255, 255, 0.92);
+	border-color: rgba(148, 163, 184, 0.24);
+	box-shadow: 0 32px 90px rgba(15, 23, 42, 0.16), 0 8px 24px rgba(15, 23, 42, 0.09);
+}
+html:not(.darkmode) .mrcxy-search-title {
+	color: rgba(15, 23, 42, 0.94);
+}
+html:not(.darkmode) .mrcxy-search-subtitle {
+	color: rgba(51, 65, 85, 0.62);
+}
+html:not(.darkmode) .mrcxy-search-hints {
+	color: rgba(51, 65, 85, 0.56);
+}
+html:not(.darkmode) .mrcxy-search-close {
+	background: rgba(15, 23, 42, 0.05);
+	color: rgba(15, 23, 42, 0.62);
+}
+html:not(.darkmode) .mrcxy-search-box {
+	background: rgba(248, 250, 252, 0.9);
+	border-color: rgba(56, 189, 248, 0.28);
+}
+html:not(.darkmode) #mrcxy_search_input {
+	color: rgba(15, 23, 42, 0.94);
+}
+html:not(.darkmode) #mrcxy_search_input::placeholder {
+	color: rgba(51, 65, 85, 0.46);
+}
+html:not(.darkmode) .mrcxy-search-panel kbd,
+html:not(.darkmode) .mrcxy-search-box kbd {
+	background: rgba(15, 23, 42, 0.05);
+	border-color: rgba(148, 163, 184, 0.28);
+	color: rgba(51, 65, 85, 0.72);
+}
+@media (max-width: 690px) {
+	.mrcxy-search-panel {
+		width: calc(100vw - 24px);
+		margin-top: 74px;
+		padding: 18px 18px 42px;
+		border-radius: 18px;
+	}
+	.mrcxy-search-box {
+		min-height: 54px;
+		grid-template-columns: 18px minmax(0, 1fr);
+	}
+	.mrcxy-search-hints {
+		right: 18px;
+		bottom: 12px;
+		max-width: calc(100% - 36px);
+		font-size: 0.68rem;
+	}
+	.mrcxy-search-panel kbd,
+	.mrcxy-search-box kbd {
+		min-width: 19px;
+		height: 19px;
+		padding: 0 5px;
+		font-size: 0.64rem;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.mrcxy-search-overlay,
+	.mrcxy-search-panel,
+	.mrcxy-search-close {
+		transition: none !important;
+	}
+	.mrcxy-search-panel {
+		transform: none !important;
+	}
 }
 
-html:not(.darkmode) body:before {
-	content: "" !important;
+
+/* MRCXY: align navbar dropdown material with article cards. */
+html.darkmode #navbar_global .dropdown-menu {
+	background: rgba(44, 44, 44, 0.92) !important;
+	color: rgb(238, 238, 238) !important;
+	border: 1px solid rgba(148, 163, 184, 0.16) !important;
+	box-shadow: 0 16px 42px rgba(0, 0, 0, 0.22) !important;
+	backdrop-filter: blur(14px) saturate(1.32);
+	-webkit-backdrop-filter: blur(14px) saturate(1.32);
+}
+html.darkmode #navbar_global .dropdown-menu .dropdown-item {
+	color: rgb(238, 238, 238) !important;
+}
+html.darkmode #navbar_global .dropdown-menu .dropdown-item:hover,
+html.darkmode #navbar_global .dropdown-menu .dropdown-item:focus {
+	background: rgba(255, 255, 255, 0.06) !important;
+	color: rgb(238, 238, 238) !important;
+}
+
+
+/* MRCXY: align comments with the article-card material. */
+html.darkmode #comments,
+html.darkmode #post_comment,
+html.darkmode #post_comment .emotion-keyboard,
+html.darkmode .shuoshuo-comments {
+	background: rgba(44, 44, 44, 0.92) !important;
+	border: 1px solid rgba(148, 163, 184, 0.16) !important;
+	box-shadow: 0 16px 42px rgba(0, 0, 0, 0.22) !important;
+	backdrop-filter: blur(14px) saturate(1.32);
+	-webkit-backdrop-filter: blur(14px) saturate(1.32);
+}
+html.darkmode #comments,
+html.darkmode #post_comment,
+html.darkmode .comment-item,
+html.darkmode .comment-item-inner,
+html.darkmode .comment-item-text,
+html.darkmode #post_comment .form-control,
+html.darkmode #post_comment textarea,
+html.darkmode #post_comment input {
+	color: rgb(238, 238, 238);
+}
+html.darkmode #post_comment .form-control,
+html.darkmode #post_comment textarea,
+html.darkmode #post_comment input {
+	background: rgba(30, 30, 30, 0.72) !important;
+	border-color: rgba(148, 163, 184, 0.16) !important;
+}
+
+
+/* MRCXY: align post navigation and recommendations with article cards. */
+html.darkmode.clarke-theme .post-navigation,
+html.darkmode.clarke-theme .related-posts {
+	background: rgba(44, 44, 44, 0.92) !important;
+	border: 1px solid rgba(148, 163, 184, 0.16) !important;
+	box-shadow: 0 16px 42px rgba(0, 0, 0, 0.22) !important;
+	backdrop-filter: blur(14px) saturate(1.32);
+	-webkit-backdrop-filter: blur(14px) saturate(1.32);
+}
+html.darkmode.clarke-theme .post-navigation-item,
+html.darkmode.clarke-theme .post-navigation-item a,
+html.darkmode.clarke-theme .related-posts,
+html.darkmode.clarke-theme .related-posts a {
+	color: rgb(238, 238, 238);
+}
+html.darkmode a.related-post-card {
+	background: rgba(30, 30, 30, 0.72) !important;
+	border: 1px solid rgba(148, 163, 184, 0.16) !important;
+	border-radius: 6px !important;
+	opacity: 1;
+	box-shadow: none;
+}
+html.darkmode a.related-post-card:hover {
+	background: rgba(30, 30, 30, 0.86) !important;
+	border-color: rgba(148, 163, 184, 0.28) !important;
+	filter: none;
+}
+html.darkmode .related-post-title.clamp,
+html.darkmode .has-thumbnail .related-post-title.clamp,
+html.darkmode i.related-post-arrow.fa.fa-chevron-right {
+	color: rgb(238, 238, 238) !important;
+}
+
+
+/* MRCXY day scheme foundation: pure white canvas, matching night structure. */
+html.clarke-theme.mrcxy-scheme-day body {
+	--mrcxy-scheme-name: day;
+	--mrcxy-day-canvas: #ffffff;
+	--mrcxy-day-surface: rgba(255, 255, 255, 0.92);
+	--mrcxy-day-surface-inner: rgba(248, 250, 252, 0.92);
+	--mrcxy-day-text: rgba(15, 23, 42, 0.92);
+	--mrcxy-day-text-muted: rgba(51, 65, 85, 0.66);
+	--mrcxy-day-border: rgba(148, 163, 184, 0.24);
+	--mrcxy-day-shadow: 0 16px 42px rgba(15, 23, 42, 0.08);
+	--color-background: #ffffff;
+	--color-foreground: #ffffff;
+	--color-widgets: #f8fafc;
+	--color-widgets-disabled: #eef2f7;
+	--color-border: rgba(148, 163, 184, 0.28);
+	--color-border-on-foreground: rgba(226, 232, 240, 0.86);
+	--color-border-on-foreground-deeper: rgba(203, 213, 225, 0.9);
+	--color-text-deeper: rgba(15, 23, 42, 0.92);
+	--color-selection: rgba(56, 189, 248, 0.24);
+	background: #ffffff !important;
+	color: rgba(15, 23, 42, 0.92);
+}
+html.clarke-theme.mrcxy-scheme-day body:before,
+html.clarke-theme.mrcxy-scheme-day #content:before,
+html.clarke-theme.mrcxy-scheme-day #content:after {
+	background: #ffffff !important;
+	background-image: none !important;
+	opacity: 1 !important;
+}
+html.clarke-theme.mrcxy-scheme-day #content,
+html.clarke-theme.mrcxy-scheme-day #primary,
+html.clarke-theme.mrcxy-scheme-day #main {
+	background: transparent !important;
+}
+
+
+/* MRCXY day scheme components. */
+html.clarke-theme.mrcxy-scheme-day .card,
+html.clarke-theme.mrcxy-scheme-day .bg-white,
+html.clarke-theme.mrcxy-scheme-day article.post,
+html.clarke-theme.mrcxy-scheme-day #leftbar_part1,
+html.clarke-theme.mrcxy-scheme-day #leftbar_part2 .card,
+html.clarke-theme.mrcxy-scheme-day #rightbar > .card,
+html.clarke-theme.mrcxy-scheme-day #comments,
+html.clarke-theme.mrcxy-scheme-day #post_comment,
+html.clarke-theme.mrcxy-scheme-day #post_comment .emotion-keyboard,
+html.clarke-theme.mrcxy-scheme-day .post-navigation,
+html.clarke-theme.mrcxy-scheme-day .related-posts {
+	background: rgba(255, 255, 255, 0.92) !important;
+	border: 1px solid rgba(148, 163, 184, 0.24) !important;
+	box-shadow: 0 16px 42px rgba(15, 23, 42, 0.08) !important;
+	backdrop-filter: blur(14px) saturate(1.22);
+	-webkit-backdrop-filter: blur(14px) saturate(1.22);
+	color: rgba(15, 23, 42, 0.92) !important;
+}
+html.clarke-theme.mrcxy-scheme-day .post-title,
+html.clarke-theme.mrcxy-scheme-day .post-title a,
+html.clarke-theme.mrcxy-scheme-day .post-content,
+html.clarke-theme.mrcxy-scheme-day .post-content p,
+html.clarke-theme.mrcxy-scheme-day .post-content li,
+html.clarke-theme.mrcxy-scheme-day .comment-item-text,
+html.clarke-theme.mrcxy-scheme-day .post-navigation-item,
+html.clarke-theme.mrcxy-scheme-day .post-navigation-item a,
+html.clarke-theme.mrcxy-scheme-day .related-posts,
+html.clarke-theme.mrcxy-scheme-day .related-posts a {
+	color: rgba(15, 23, 42, 0.92) !important;
+}
+html.clarke-theme.mrcxy-scheme-day .post-meta,
+html.clarke-theme.mrcxy-scheme-day .post-meta-detail,
+html.clarke-theme.mrcxy-scheme-day .post-content .text-muted,
+html.clarke-theme.mrcxy-scheme-day .page-navigation-extra-text {
+	color: rgba(51, 65, 85, 0.66) !important;
+}
+
+
+/* MRCXY day scheme controls and nested surfaces. */
+html.clarke-theme.mrcxy-scheme-day #navbar-main {
+	background: rgba(255, 255, 255, 0.78) !important;
+	border-bottom: 1px solid rgba(148, 163, 184, 0.22) !important;
+	box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08) !important;
+	backdrop-filter: blur(18px) saturate(1.35);
+	-webkit-backdrop-filter: blur(18px) saturate(1.35);
+}
+html.clarke-theme.mrcxy-scheme-day #navbar-main,
+html.clarke-theme.mrcxy-scheme-day #navbar-main a,
+html.clarke-theme.mrcxy-scheme-day #navbar_global .nav-link-inner--text {
+	color: rgba(15, 23, 42, 0.88) !important;
+}
+html.clarke-theme.mrcxy-scheme-day #navbar_global .dropdown-menu {
+	background: rgba(255, 255, 255, 0.92) !important;
+	border: 1px solid rgba(148, 163, 184, 0.24) !important;
+	box-shadow: 0 16px 42px rgba(15, 23, 42, 0.1) !important;
+	backdrop-filter: blur(14px) saturate(1.22);
+	-webkit-backdrop-filter: blur(14px) saturate(1.22);
+}
+html.clarke-theme.mrcxy-scheme-day #navbar_global .dropdown-menu .dropdown-item {
+	color: rgba(15, 23, 42, 0.9) !important;
+}
+html.clarke-theme.mrcxy-scheme-day #navbar_global .dropdown-menu .dropdown-item:hover,
+html.clarke-theme.mrcxy-scheme-day #navbar_global .dropdown-menu .dropdown-item:focus,
+html.clarke-theme.mrcxy-scheme-day a.related-post-card:hover {
+	background: rgba(241, 245, 249, 0.96) !important;
+}
+html.clarke-theme.mrcxy-scheme-day a.related-post-card,
+html.clarke-theme.mrcxy-scheme-day #post_comment .form-control,
+html.clarke-theme.mrcxy-scheme-day #post_comment textarea,
+html.clarke-theme.mrcxy-scheme-day #post_comment input,
+html.clarke-theme.mrcxy-scheme-day .form-control,
+html.clarke-theme.mrcxy-scheme-day pre,
+html.clarke-theme.mrcxy-scheme-day code {
+	background: rgba(248, 250, 252, 0.92) !important;
+	border-color: rgba(148, 163, 184, 0.24) !important;
+	color: rgba(15, 23, 42, 0.9) !important;
+}
+html.clarke-theme.mrcxy-scheme-day .related-post-title.clamp,
+html.clarke-theme.mrcxy-scheme-day .has-thumbnail .related-post-title.clamp,
+html.clarke-theme.mrcxy-scheme-day i.related-post-arrow.fa.fa-chevron-right {
+	color: rgba(15, 23, 42, 0.9) !important;
+}
+
+
+/* MRCXY day scheme priority fixes over legacy dark/header rules. */
+html.clarke-theme.mrcxy-scheme-day body #navbar-main.navbar-main {
+	background: rgba(255, 255, 255, 0.78) !important;
+	border-bottom: 1px solid rgba(148, 163, 184, 0.22) !important;
+	box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08) !important;
+	color: rgba(15, 23, 42, 0.88) !important;
+}
+html.clarke-theme.mrcxy-scheme-day body article.post.card,
+html.clarke-theme.mrcxy-scheme-day body .home .post.card,
+html.clarke-theme.mrcxy-scheme-day body .blog .post.card,
+html.clarke-theme.mrcxy-scheme-day body .archive .post.card,
+html.clarke-theme.mrcxy-scheme-day body .search .post.card,
+html.clarke-theme.mrcxy-scheme-day body .category .post.card,
+html.clarke-theme.mrcxy-scheme-day body .tag .post.card {
+	background: rgba(255, 255, 255, 0.92) !important;
+	border: 1px solid rgba(148, 163, 184, 0.24) !important;
+	box-shadow: 0 16px 42px rgba(15, 23, 42, 0.08) !important;
+	color: rgba(15, 23, 42, 0.92) !important;
+}
+
+
+/* MRCXY day scheme homepage/list card priority. */
+html.clarke-theme.mrcxy-scheme-day body.home article.post.card,
+html.clarke-theme.mrcxy-scheme-day body.blog article.post.card,
+html.clarke-theme.mrcxy-scheme-day body.archive article.post.card,
+html.clarke-theme.mrcxy-scheme-day body.search article.post.card,
+html.clarke-theme.mrcxy-scheme-day body.category article.post.card,
+html.clarke-theme.mrcxy-scheme-day body.tag article.post.card,
+html.clarke-theme.mrcxy-scheme-day body.single article.post.card {
+	background: rgba(255, 255, 255, 0.92) !important;
+	border: 1px solid rgba(148, 163, 184, 0.24) !important;
+	box-shadow: 0 16px 42px rgba(15, 23, 42, 0.08) !important;
+}
+
+
+/* MRCXY day scheme search/footer/icons compatibility. */
+html.clarke-theme.mrcxy-scheme-day #navbar_search_container .input-group-text,
+html.clarke-theme.mrcxy-scheme-day #navbar_search_container .fa-search,
+html.clarke-theme.mrcxy-scheme-day .navbar-toggler-icon,
+html.clarke-theme.mrcxy-scheme-day .navbar-toggler-searcg-icon,
+html.clarke-theme.mrcxy-scheme-day .navbar-toggler span {
+	color: rgba(15, 23, 42, 0.72) !important;
+}
+html.clarke-theme.mrcxy-scheme-day #footer.site-footer,
+html.clarke-theme.mrcxy-scheme-day #footer .card,
+html.clarke-theme.mrcxy-scheme-day footer.site-footer {
+	background: rgba(255, 255, 255, 0.92) !important;
+	border: 1px solid rgba(148, 163, 184, 0.24) !important;
+}
+html.clarke-theme.mrcxy-scheme-day #footer a,
+html.clarke-theme.mrcxy-scheme-day #footer .fa-rss-square,
+html.clarke-theme.mrcxy-scheme-day .fa-rss-square,
+html.clarke-theme.mrcxy-scheme-day footer a,
+html.clarke-theme.mrcxy-scheme-day .mrcxy-footer-links a,
+html.clarke-theme.mrcxy-scheme-day .mrcxy-footer-links .fa {
+	color: rgba(15, 23, 42, 0.72) !important;
+}
+/* Search results filter checkboxes/controls. */
+html.clarke-theme.mrcxy-scheme-day .search-filter-wrapper,
+html.clarke-theme.mrcxy-scheme-day .search-filter-wrapper label,
+html.clarke-theme.mrcxy-scheme-day .search-filter-wrapper .custom-control-label,
+html.clarke-theme.mrcxy-scheme-day .search-filter,
+html.clarke-theme.mrcxy-scheme-day label[for*="filter"],
+html.clarke-theme.mrcxy-scheme-day .search-result-count,
+html.clarke-theme.mrcxy-scheme-day .search-results-header,
+html.clarke-theme.mrcxy-scheme-day .search-results-header * {
+	color: rgba(15, 23, 42, 0.88) !important;
+}
+
+
+/* MRCXY day scheme footer polish. */
+html.clarke-theme.mrcxy-scheme-day #footer.site-footer {
+	background-color: rgba(255, 255, 255, 0.92) !important;
+	box-shadow: 0 16px 42px rgba(15, 23, 42, 0.08) !important;
+}
+html.clarke-theme.mrcxy-scheme-day .mrcxy-footer-subtitle {
+	color: rgba(71, 85, 105, 0.74) !important;
+}
+html.clarke-theme.mrcxy-scheme-day .mrcxy-footer-links a {
+	background: rgba(241, 245, 249, 0.92) !important;
+	border: 1px solid rgba(148, 163, 184, 0.24) !important;
+	color: rgba(30, 41, 59, 0.78) !important;
+	box-shadow: 0 1px 0 rgba(255, 255, 255, 0.72) inset !important;
+}
+html.clarke-theme.mrcxy-scheme-day .mrcxy-footer-links a:hover {
+	background: rgba(226, 232, 240, 0.94) !important;
+	border-color: rgba(14, 165, 233, 0.32) !important;
+	color: rgba(15, 23, 42, 0.92) !important;
+}
+html.clarke-theme.mrcxy-scheme-day #mrcxy-site-age,
+html.clarke-theme.mrcxy-scheme-day .mrcxy-footer-runtime {
+	color: rgba(37, 99, 235, 0.72) !important;
+}
+
+
+/* MRCXY scheme radius alignment for the left quote card. */
+html.clarke-theme .widget_search.card,
+html.clarke-theme #leftbar_part1,
+html.clarke-theme #leftbar_part2 {
+	overflow: hidden !important;
+}
+html.clarke-theme .widget_search.card .leftbar-banner {
+	border-radius: 16px 16px 0 0 !important;
+}
+html.clarke-theme.mrcxy-scheme-day .widget_search.card .leftbar-banner {
+	background: linear-gradient(150deg, rgba(248, 250, 252, 0.96) 0%, rgba(241, 245, 249, 0.92) 58%, rgba(226, 232, 240, 0.9) 100%) !important;
+	color: rgba(15, 23, 42, 0.92) !important;
+}
+html.clarke-theme.mrcxy-scheme-day .widget_search.card .leftbar-banner .text-white,
+html.clarke-theme.mrcxy-scheme-day .widget_search.card .leftbar-banner-title,
+html.clarke-theme.mrcxy-scheme-day .widget_search.card .leftbar-banner-subtitle,
+html.clarke-theme.mrcxy-scheme-day .widget_search.card .leftbar-banner .hitokoto {
+	color: rgba(15, 23, 42, 0.88) !important;
+}
+
+
+/* MRCXY smooth day/night scheme transition. */
+html.clarke-theme.mrcxy-scheme-transitioning,
+html.clarke-theme.mrcxy-scheme-transitioning body,
+html.clarke-theme.mrcxy-scheme-transitioning #content,
+html.clarke-theme.mrcxy-scheme-transitioning #navbar-main,
+html.clarke-theme.mrcxy-scheme-transitioning #navbar_global .dropdown-menu,
+html.clarke-theme.mrcxy-scheme-transitioning .card,
+html.clarke-theme.mrcxy-scheme-transitioning article.post,
+html.clarke-theme.mrcxy-scheme-transitioning #comments,
+html.clarke-theme.mrcxy-scheme-transitioning #post_comment,
+html.clarke-theme.mrcxy-scheme-transitioning .post-navigation,
+html.clarke-theme.mrcxy-scheme-transitioning .related-posts,
+html.clarke-theme.mrcxy-scheme-transitioning .related-post-card,
+html.clarke-theme.mrcxy-scheme-transitioning #footer,
+html.clarke-theme.mrcxy-scheme-transitioning .mrcxy-footer-links a,
+html.clarke-theme.mrcxy-scheme-transitioning .leftbar-banner,
+html.clarke-theme.mrcxy-scheme-transitioning input,
+html.clarke-theme.mrcxy-scheme-transitioning textarea,
+html.clarke-theme.mrcxy-scheme-transitioning .form-control,
+html.clarke-theme.mrcxy-scheme-transitioning a,
+html.clarke-theme.mrcxy-scheme-transitioning span,
+html.clarke-theme.mrcxy-scheme-transitioning i,
+html.clarke-theme.mrcxy-scheme-transitioning p,
+html.clarke-theme.mrcxy-scheme-transitioning h1,
+html.clarke-theme.mrcxy-scheme-transitioning h2,
+html.clarke-theme.mrcxy-scheme-transitioning h3,
+html.clarke-theme.mrcxy-scheme-transitioning h4,
+html.clarke-theme.mrcxy-scheme-transitioning h5,
+html.clarke-theme.mrcxy-scheme-transitioning h6 {
+	transition-property: background, background-color, color, border-color, box-shadow, opacity, backdrop-filter, -webkit-backdrop-filter !important;
+	transition-duration: 160ms !important;
+	transition-timing-function: cubic-bezier(0.2, 0, 0.2, 1) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+	html.clarke-theme.mrcxy-scheme-transitioning,
+	html.clarke-theme.mrcxy-scheme-transitioning * {
+		transition-duration: 1ms !important;
+	}
+}
+
+
+/* MRCXY smooth scheme transition priority over stable card transitions. */
+html.clarke-theme.mrcxy-scheme-transitioning #main article.post.card,
+html.clarke-theme.mrcxy-scheme-transitioning #main .shuoshuo-preview-container,
+html.clarke-theme.mrcxy-scheme-transitioning .archive-timeline .archive-timeline-title,
+html.clarke-theme.mrcxy-scheme-transitioning #rightbar > .card,
+html.clarke-theme.mrcxy-scheme-transitioning #leftbar_part1,
+html.clarke-theme.mrcxy-scheme-transitioning #leftbar_part2 > .card,
+html.clarke-theme.mrcxy-scheme-transitioning #footer.site-footer {
+	transition: background 160ms cubic-bezier(0.2, 0, 0.2, 1), background-color 160ms cubic-bezier(0.2, 0, 0.2, 1), color 160ms cubic-bezier(0.2, 0, 0.2, 1), border-color 160ms cubic-bezier(0.2, 0, 0.2, 1), box-shadow 160ms cubic-bezier(0.2, 0, 0.2, 1), opacity 160ms cubic-bezier(0.2, 0, 0.2, 1), backdrop-filter 160ms cubic-bezier(0.2, 0, 0.2, 1), -webkit-backdrop-filter 160ms cubic-bezier(0.2, 0, 0.2, 1) !important;
+}
+
+
+/* MRCXY day scheme article copyright/original-link notice. */
+html.clarke-theme.mrcxy-scheme-day .additional-content-after-post {
+	background: rgba(248, 250, 252, 0.92) !important;
+	border: 1px solid rgba(148, 163, 184, 0.24) !important;
+	box-shadow: 0 1px 0 rgba(255, 255, 255, 0.72) inset, 0 10px 28px rgba(15, 23, 42, 0.06) !important;
+	color: rgba(51, 65, 85, 0.82) !important;
+	border-radius: 12px !important;
+}
+html.clarke-theme.mrcxy-scheme-day .additional-content-after-post a,
+html.clarke-theme.mrcxy-scheme-day .additional-content-after-post .mrcxy-original-link {
+	color: rgba(37, 99, 235, 0.86) !important;
+	font-weight: 600;
+}
+html.clarke-theme.mrcxy-scheme-day .additional-content-after-post a:hover,
+html.clarke-theme.mrcxy-scheme-day .additional-content-after-post .mrcxy-original-link:hover {
+	color: rgba(29, 78, 216, 0.96) !important;
+}
+
+
+/* MRCXY day scheme: u.sb-inspired warm syntax colors only. */
+html.clarke-theme.mrcxy-scheme-day .post-content pre.hljs-codeblock,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-ln-line,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-ln-code,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-ln-numbers {
+	color: #292524 !important;
+}
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-keyword,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-selector-tag,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-literal,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-doctag {
+	color: #9f1239 !important;
+}
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-string,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-title,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-section,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-attribute,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-addition,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-variable,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-template-variable {
+	color: #166534 !important;
+}
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-number,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-regexp,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-built_in,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-attr,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-bullet,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-link {
+	color: #9a3412 !important;
+}
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-comment,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-quote,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-meta,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-deletion {
+	color: #78716c !important;
+	font-style: italic;
+}
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-function,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-name,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-class,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-type,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-selector-id,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-selector-class {
+	color: #92400e !important;
+}
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-control .hljs-control-btn,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-control .hljs-control-btn:before {
+	color: #a16207 !important;
+}
+html.clarke-theme.mrcxy-scheme-day .post-content code:not([hljs-codeblock-inner]) {
+	color: #7c2d12 !important;
+}
+
+
+/* MRCXY smoother scheme switching: keep large background images off the animated path. */
+html.clarke-theme #content::before,
+html.clarke-theme #content::after {
+	will-change: opacity;
+	transform: translateZ(0);
+	backface-visibility: hidden;
+	contain: paint;
+}
+html.clarke-theme.mrcxy-scheme-transitioning #content::before,
+html.clarke-theme.mrcxy-scheme-transitioning #content::after {
+	transition: none !important;
+	animation: none !important;
+}
+html.clarke-theme.mrcxy-scheme-transitioning body::after {
+	content: "";
 	position: fixed;
 	inset: 0;
 	pointer-events: none;
-	z-index: -1;
-	background:
-		radial-gradient(circle at 16% 8%, rgba(14, 165, 233, 0.16), transparent 32%),
-		radial-gradient(circle at 82% 0%, rgba(251, 146, 60, 0.1), transparent 28%),
-		linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(226, 232, 240, 0.52));
+	z-index: 0;
+	background: rgba(255, 255, 255, 0.09);
+	opacity: 0;
+	animation: mrcxy-scheme-soft-veil 180ms cubic-bezier(0.2, 0, 0.2, 1);
+}
+html.clarke-theme.darkmode.mrcxy-scheme-transitioning body::after {
+	background: rgba(15, 23, 42, 0.14);
+}
+@keyframes mrcxy-scheme-soft-veil {
+	0% { opacity: 0; }
+	38% { opacity: 1; }
+	100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+	html.clarke-theme.mrcxy-scheme-transitioning body::after {
+		animation-duration: 1ms !important;
+	}
 }
 
-html:not(.darkmode) #content:before {
-	filter: saturate(0.72) brightness(1.08);
-	opacity: 0.24 !important;
+
+/* MRCXY fast scheme switching trial: minimal animated properties. */
+html.clarke-theme.mrcxy-scheme-transitioning,
+html.clarke-theme.mrcxy-scheme-transitioning body,
+html.clarke-theme.mrcxy-scheme-transitioning #content,
+html.clarke-theme.mrcxy-scheme-transitioning #navbar-main,
+html.clarke-theme.mrcxy-scheme-transitioning #navbar_global .dropdown-menu,
+html.clarke-theme.mrcxy-scheme-transitioning .card,
+html.clarke-theme.mrcxy-scheme-transitioning article.post,
+html.clarke-theme.mrcxy-scheme-transitioning #comments,
+html.clarke-theme.mrcxy-scheme-transitioning #post_comment,
+html.clarke-theme.mrcxy-scheme-transitioning .post-navigation,
+html.clarke-theme.mrcxy-scheme-transitioning .related-posts,
+html.clarke-theme.mrcxy-scheme-transitioning .related-post-card,
+html.clarke-theme.mrcxy-scheme-transitioning #footer,
+html.clarke-theme.mrcxy-scheme-transitioning .mrcxy-footer-links a,
+html.clarke-theme.mrcxy-scheme-transitioning .leftbar-banner,
+html.clarke-theme.mrcxy-scheme-transitioning input,
+html.clarke-theme.mrcxy-scheme-transitioning textarea,
+html.clarke-theme.mrcxy-scheme-transitioning .form-control,
+html.clarke-theme.mrcxy-scheme-transitioning a,
+html.clarke-theme.mrcxy-scheme-transitioning span,
+html.clarke-theme.mrcxy-scheme-transitioning i,
+html.clarke-theme.mrcxy-scheme-transitioning p,
+html.clarke-theme.mrcxy-scheme-transitioning h1,
+html.clarke-theme.mrcxy-scheme-transitioning h2,
+html.clarke-theme.mrcxy-scheme-transitioning h3,
+html.clarke-theme.mrcxy-scheme-transitioning h4,
+html.clarke-theme.mrcxy-scheme-transitioning h5,
+html.clarke-theme.mrcxy-scheme-transitioning h6 {
+	transition-property: background-color, color, border-color !important;
+	transition-duration: 120ms !important;
+	transition-timing-function: cubic-bezier(0.2, 0, 0.2, 1) !important;
+}
+html.clarke-theme.mrcxy-scheme-transitioning #main article.post.card,
+html.clarke-theme.mrcxy-scheme-transitioning #main .shuoshuo-preview-container,
+html.clarke-theme.mrcxy-scheme-transitioning .archive-timeline .archive-timeline-title,
+html.clarke-theme.mrcxy-scheme-transitioning #rightbar > .card,
+html.clarke-theme.mrcxy-scheme-transitioning #leftbar_part1,
+html.clarke-theme.mrcxy-scheme-transitioning #leftbar_part2 > .card,
+html.clarke-theme.mrcxy-scheme-transitioning #footer.site-footer {
+	transition: background-color 120ms cubic-bezier(0.2, 0, 0.2, 1), color 120ms cubic-bezier(0.2, 0, 0.2, 1), border-color 120ms cubic-bezier(0.2, 0, 0.2, 1) !important;
+}
+html.clarke-theme.mrcxy-scheme-transitioning body::after {
+	display: none !important;
+	animation: none !important;
 }
 
-html:not(.darkmode) #content:after {
-	opacity: 0 !important;
+/* MRCXY 404 page */
+.mrcxy-error-area {
+	width: 100%;
 }
 
-html:not(.darkmode) #navbar-main.navbar {
-	background: rgba(255, 255, 255, 0.82) !important;
-	-webkit-backdrop-filter: blur(18px) saturate(150%) !important;
-	backdrop-filter: blur(18px) saturate(150%) !important;
-	border-bottom: 1px solid var(--mrcxy-day-border) !important;
-	box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08) !important;
+.mrcxy-error-main {
+	max-width: 920px;
+	margin: 0 auto;
 }
 
-html:not(.darkmode) #navbar_global .nav-link,
-html:not(.darkmode) #navbar-main .navbar-brand,
-html:not(.darkmode) #navbar-main .navbar-toggler,
-html:not(.darkmode) #navbar_search_btn_mobile {
-	color: rgba(15, 23, 42, 0.76) !important;
+.mrcxy-error-card {
+	padding: 36px;
+	background: rgba(44, 44, 44, 0.92) !important;
+	border: 1px solid rgba(255, 255, 255, 0.08) !important;
+	box-shadow: 0 18px 44px rgba(0, 0, 0, 0.18) !important;
+	overflow: hidden;
 }
 
-html:not(.darkmode) #navbar_global .nav-link:hover,
-html:not(.darkmode) #navbar_global .nav-item.mrcxy-current-nav > .nav-link,
-html:not(.darkmode) #navbar_global .current-menu-item > .nav-link,
-html:not(.darkmode) #navbar_global .current_page_item > .nav-link {
-	color: var(--mrcxy-day-accent) !important;
+.mrcxy-error-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1.08fr) minmax(260px, 0.92fr);
+	gap: 30px;
+	align-items: center;
 }
 
-html:not(.darkmode) #main article.post.card,
-html:not(.darkmode) #main .shuoshuo-preview-container,
-html:not(.darkmode) #main article.shuoshuo-main,
-html:not(.darkmode) .archive-timeline .archive-timeline-title,
-html:not(.darkmode) #rightbar > .card,
-html:not(.darkmode) #leftbar_part1,
-html:not(.darkmode) #leftbar_part2 > .card,
-html:not(.darkmode) .widget_search.card,
-html:not(.darkmode) #footer.site-footer {
+.mrcxy-error-content {
+	min-width: 0;
+}
+
+.mrcxy-error-visual {
+	position: relative;
+	min-height: 300px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 8px;
+	background: transparent;
+	border: 1px solid rgba(255, 255, 255, 0.04);
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.mrcxy-error-visual lottie-player {
+	position: relative;
+	z-index: 1;
+	width: min(380px, 112%);
+	height: 270px;
+	transform: translateY(-6px);
+}
+
+.mrcxy-error-watermark {
+	position: absolute;
+	left: 18px;
+	bottom: 0;
+	font-size: 92px;
+	line-height: 1;
+	font-weight: 800;
+	letter-spacing: 0;
+	color: rgba(238, 238, 238, 0.08);
+	user-select: none;
+}
+
+.mrcxy-error-eyebrow {
+	display: inline-flex;
+	align-items: center;
+	min-height: 26px;
+	padding: 0 10px;
+	margin-bottom: 14px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.07);
+	color: rgba(238, 238, 238, 0.64);
+	font-size: 12px;
+	line-height: 1;
+	font-weight: 700;
+	letter-spacing: 0;
+}
+
+.mrcxy-error-title {
+	font-size: 32px;
+	line-height: 1.26;
+	font-weight: 700;
+	letter-spacing: 0;
+	color: var(--color-text-deeper);
+	margin: 0 0 14px;
+}
+
+.mrcxy-error-copy {
+	max-width: 560px;
+	font-size: 15.5px;
+	line-height: 1.9;
+	color: rgba(238, 238, 238, 0.72);
+	margin: 0 0 24px;
+}
+
+.mrcxy-error-search {
+	margin: 0 0 22px;
+}
+
+.mrcxy-error-search-row {
+	display: grid;
+	grid-template-columns: 42px minmax(0, 1fr) auto;
+	align-items: center;
+	min-height: 48px;
+	background: rgba(30, 30, 30, 0.74);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.mrcxy-error-search-icon {
+	text-align: center;
+	color: rgba(238, 238, 238, 0.5);
+}
+
+.mrcxy-error-search input {
+	width: 100%;
+	min-width: 0;
+	border: 0;
+	outline: 0;
+	background: transparent;
+	color: var(--color-text-deeper);
+	font-size: 15px;
+	padding: 0 12px 0 0;
+}
+
+.mrcxy-error-search input::placeholder {
+	color: rgba(238, 238, 238, 0.42);
+}
+
+.mrcxy-error-search button {
+	align-self: stretch;
+	border: 0;
+	background: rgba(var(--themecolor-rgbstr), 0.9);
+	color: #fff;
+	font-weight: 600;
+	padding: 0 18px;
+	cursor: pointer;
+}
+
+.mrcxy-error-actions {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+	margin: 0;
+}
+
+.mrcxy-error-action {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 42px;
+	padding: 0 12px;
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.07);
+	border: 1px solid rgba(255, 255, 255, 0.09);
+	color: var(--color-text-deeper);
+	font-size: 14px;
+	text-decoration: none !important;
+	transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.mrcxy-error-action:hover {
+	transform: translateY(-1px);
+	background: rgba(255, 255, 255, 0.11);
+	border-color: rgba(255, 255, 255, 0.16);
+}
+
+.mrcxy-error-action-primary {
+	background: rgba(var(--themecolor-rgbstr), 0.9);
+	border-color: rgba(var(--themecolor-rgbstr), 0.26);
+	color: #fff;
+}
+
+.mrcxy-error-recent {
+	margin-top: 30px;
+	padding-top: 22px;
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mrcxy-error-recent h2 {
+	font-size: 16px;
+	line-height: 1.5;
+	font-weight: 700;
+	letter-spacing: 0;
+	color: var(--color-text-deeper);
+	margin: 0 0 12px;
+}
+
+.mrcxy-error-recent ul {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 9px 18px;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.mrcxy-error-recent a {
+	color: rgba(238, 238, 238, 0.74);
+	text-decoration: none !important;
+}
+
+.mrcxy-error-recent a:hover {
+	color: var(--color-text-deeper);
+	text-decoration: underline !important;
+	text-underline-offset: 4px;
+}
+
+html.clarke-theme.mrcxy-scheme-day .mrcxy-error-card {
+	background: rgba(255, 255, 255, 0.92) !important;
+	border-color: rgba(15, 23, 42, 0.08) !important;
+	box-shadow: 0 18px 44px rgba(15, 23, 42, 0.08) !important;
+}
+
+html.clarke-theme.mrcxy-scheme-day .mrcxy-error-visual {
+	background: transparent;
+	border-color: rgba(15, 23, 42, 0.04);
+}
+
+html.clarke-theme.mrcxy-scheme-day .mrcxy-error-watermark {
+	color: rgba(15, 23, 42, 0.07);
+}
+
+html.clarke-theme.mrcxy-scheme-day .mrcxy-error-eyebrow {
+	background: rgba(15, 23, 42, 0.05);
+	color: rgba(15, 23, 42, 0.52);
+}
+
+html.clarke-theme.mrcxy-scheme-day .mrcxy-error-copy,
+html.clarke-theme.mrcxy-scheme-day .mrcxy-error-recent a {
+	color: rgba(15, 23, 42, 0.62);
+}
+
+html.clarke-theme.mrcxy-scheme-day .mrcxy-error-search-row {
+	background: rgba(248, 250, 252, 0.86);
+	border-color: rgba(15, 23, 42, 0.09);
+}
+
+html.clarke-theme.mrcxy-scheme-day .mrcxy-error-search-icon {
+	color: rgba(15, 23, 42, 0.42);
+}
+
+html.clarke-theme.mrcxy-scheme-day .mrcxy-error-search input::placeholder {
+	color: rgba(15, 23, 42, 0.38);
+}
+
+html.clarke-theme.mrcxy-scheme-day .mrcxy-error-action {
+	background: rgba(15, 23, 42, 0.04);
+	border-color: rgba(15, 23, 42, 0.08);
+}
+
+html.clarke-theme.mrcxy-scheme-day .mrcxy-error-action:hover {
+	background: rgba(15, 23, 42, 0.07);
+	border-color: rgba(15, 23, 42, 0.14);
+}
+
+html.clarke-theme.mrcxy-scheme-day .mrcxy-error-action-primary {
+	background: rgba(var(--themecolor-rgbstr), 0.9);
+	color: #fff;
+}
+
+html.clarke-theme.mrcxy-scheme-day .mrcxy-error-recent {
+	border-top-color: rgba(15, 23, 42, 0.08);
+}
+
+@media (max-width: 1199px) {
+	.mrcxy-error-main {
+		max-width: 820px;
+	}
+
+	.mrcxy-error-layout {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 26px;
+	}
+
+	.mrcxy-error-visual {
+		order: -1;
+		min-height: 250px;
+	}
+}
+
+@media (max-width: 991px) {
+	.mrcxy-error-main {
+		max-width: none;
+	}
+
+	.mrcxy-error-card {
+		padding: 32px 28px;
+	}
+
+	.mrcxy-error-recent ul {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 575px) {
+	.mrcxy-error-card {
+		padding: 28px 20px;
+	}
+
+	.mrcxy-error-visual {
+		min-height: 210px;
+	}
+
+	.mrcxy-error-visual lottie-player {
+		height: 220px;
+	}
+
+	.mrcxy-error-watermark {
+		font-size: 72px;
+		bottom: 0;
+	}
+
+	.mrcxy-error-title {
+		font-size: 24px;
+	}
+
+	.mrcxy-error-actions {
+		grid-template-columns: 1fr;
+	}
+
+	.mrcxy-error-search-row {
+		grid-template-columns: 40px minmax(0, 1fr);
+	}
+
+	.mrcxy-error-search button {
+		grid-column: 1 / -1;
+		min-height: 42px;
+	}
+}
+
+/* MRCXY timeline day-mode card blend: hide title/placeholder boxes only in day mode. */
+html.clarke-theme.mrcxy-scheme-day body.page-template-timeline #main .archive-timeline .archive-timeline-title,
+html:not(.darkmode) body.page-template-timeline #main .archive-timeline .archive-timeline-title {
+	background: var(--mrcxy-stable-surface, #f8fafc) !important;
+	background-color: var(--mrcxy-stable-surface, #f8fafc) !important;
+	-webkit-backdrop-filter: none !important;
+	backdrop-filter: none !important;
+	border-color: var(--mrcxy-stable-surface, #f8fafc) !important;
+	box-shadow: none !important;
+}
+html.clarke-theme.mrcxy-scheme-day body.page-template-timeline #main .archive-timeline .archive-timeline-title:empty,
+html:not(.darkmode) body.page-template-timeline #main .archive-timeline .archive-timeline-title:empty {
+	background: var(--mrcxy-stable-surface, #f8fafc) !important;
+	background-color: var(--mrcxy-stable-surface, #f8fafc) !important;
+	border-color: var(--mrcxy-stable-surface, #f8fafc) !important;
+}
+html.clarke-theme.mrcxy-scheme-day body.page-template-timeline #main .archive-timeline .archive-timeline-title > a,
+html:not(.darkmode) body.page-template-timeline #main .archive-timeline .archive-timeline-title > a {
+	background-color: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+}
+
+
+/* MRCXY Anthropic day theme alignment */
+html.clarke-theme.mrcxy-scheme-day body {
+	--mrcxy-day-canvas: #faf9f5;
+	--mrcxy-day-surface: rgba(252, 252, 244, 0.94);
+	--mrcxy-day-surface-inner: rgba(246, 244, 235, 0.86);
+	--mrcxy-day-text: #141413;
+	--mrcxy-day-text-muted: rgba(68, 68, 63, 0.72);
+	--mrcxy-day-border: rgba(20, 20, 19, 0.12);
+	--mrcxy-day-shadow: 0 14px 34px rgba(20, 20, 19, 0.075);
+	--color-background: #faf9f5;
+	--color-foreground: #fcfcf4;
+	--color-widgets: #f6f4eb;
+	--color-widgets-disabled: #ede9dc;
+	--color-border: rgba(20, 20, 19, 0.13);
+	--color-border-on-foreground: rgba(20, 20, 19, 0.1);
+	--color-border-on-foreground-deeper: rgba(20, 20, 19, 0.16);
+	--color-text-deeper: #141413;
+	--color-selection: rgba(200, 200, 54, 0.24);
+	background: #faf9f5 !important;
+	color: #141413 !important;
+}
+html.clarke-theme.mrcxy-scheme-day body:before,
+html.clarke-theme.mrcxy-scheme-day #content:before,
+html.clarke-theme.mrcxy-scheme-day #content:after {
+	background: #faf9f5 !important;
+	background-image: none !important;
+}
+html.clarke-theme.mrcxy-scheme-day .card,
+html.clarke-theme.mrcxy-scheme-day .bg-white,
+html.clarke-theme.mrcxy-scheme-day article.post,
+html.clarke-theme.mrcxy-scheme-day #leftbar_part1,
+html.clarke-theme.mrcxy-scheme-day #leftbar_part2 .card,
+html.clarke-theme.mrcxy-scheme-day #rightbar > .card,
+html.clarke-theme.mrcxy-scheme-day #footer.site-footer,
+html.clarke-theme.mrcxy-scheme-day footer.site-footer,
+html.clarke-theme.mrcxy-scheme-day #comments,
+html.clarke-theme.mrcxy-scheme-day #post_comment,
+html.clarke-theme.mrcxy-scheme-day .post-navigation,
+html.clarke-theme.mrcxy-scheme-day .related-posts {
+	background: rgba(252, 252, 244, 0.94) !important;
+	border-color: rgba(20, 20, 19, 0.12) !important;
+	box-shadow: 0 14px 34px rgba(20, 20, 19, 0.075) !important;
+	color: #141413 !important;
+}
+html.clarke-theme.mrcxy-scheme-day #navbar-main,
+html.clarke-theme.mrcxy-scheme-day body #navbar-main.navbar-main,
+html.clarke-theme.mrcxy-scheme-day #navbar_global .dropdown-menu {
+	background: rgba(250, 249, 245, 0.88) !important;
+	border-color: rgba(20, 20, 19, 0.13) !important;
+	box-shadow: 0 10px 26px rgba(20, 20, 19, 0.06) !important;
+}
+html.clarke-theme.mrcxy-scheme-day .post-title,
+html.clarke-theme.mrcxy-scheme-day .post-title a,
+html.clarke-theme.mrcxy-scheme-day .post-content,
+html.clarke-theme.mrcxy-scheme-day .post-content p,
+html.clarke-theme.mrcxy-scheme-day .post-content li,
+html.clarke-theme.mrcxy-scheme-day #navbar-main,
+html.clarke-theme.mrcxy-scheme-day #navbar-main a,
+html.clarke-theme.mrcxy-scheme-day #navbar_global .nav-link-inner--text {
+	color: #141413 !important;
+}
+html.clarke-theme.mrcxy-scheme-day .post-meta,
+html.clarke-theme.mrcxy-scheme-day .post-meta-detail,
+html.clarke-theme.mrcxy-scheme-day .page-navigation-extra-text,
+html.clarke-theme.mrcxy-scheme-day .mrcxy-footer-subtitle {
+	color: rgba(68, 68, 63, 0.72) !important;
+}
+html.clarke-theme.mrcxy-scheme-day .tag.badge,
+html.clarke-theme.mrcxy-scheme-day .post-tags a,
+html.clarke-theme.mrcxy-scheme-day .mrcxy-footer-links a,
+html.clarke-theme.mrcxy-scheme-day a.related-post-card,
+html.clarke-theme.mrcxy-scheme-day #post_comment .form-control,
+html.clarke-theme.mrcxy-scheme-day #post_comment textarea,
+html.clarke-theme.mrcxy-scheme-day #post_comment input,
+html.clarke-theme.mrcxy-scheme-day .form-control {
+	background: rgba(246, 244, 235, 0.86) !important;
+	border-color: rgba(20, 20, 19, 0.12) !important;
+	color: #141413 !important;
+}
+html.clarke-theme.mrcxy-scheme-day a,
+html.clarke-theme.mrcxy-scheme-day #footer a,
+html.clarke-theme.mrcxy-scheme-day footer a,
+html.clarke-theme.mrcxy-scheme-day .mrcxy-footer-links a {
+	color: #141413 !important;
+}
+html.clarke-theme.mrcxy-scheme-day .post.card:hover,
+html.clarke-theme.mrcxy-scheme-day a.related-post-card:hover,
+html.clarke-theme.mrcxy-scheme-day .mrcxy-footer-links a:hover {
+	background: rgba(252, 252, 244, 0.98) !important;
+	border-color: rgba(20, 20, 19, 0.18) !important;
+	box-shadow: 0 16px 38px rgba(20, 20, 19, 0.095) !important;
+}
+
+
+/* MRCXY Anthropic day theme card priority */
+html.clarke-theme.mrcxy-scheme-day body.home article.post.card,
+html.clarke-theme.mrcxy-scheme-day body.blog article.post.card,
+html.clarke-theme.mrcxy-scheme-day body.archive article.post.card,
+html.clarke-theme.mrcxy-scheme-day body.search article.post.card,
+html.clarke-theme.mrcxy-scheme-day body.category article.post.card,
+html.clarke-theme.mrcxy-scheme-day body.tag article.post.card,
+html.clarke-theme.mrcxy-scheme-day body.single article.post.card,
+html.clarke-theme.mrcxy-scheme-day body .widget_search.card,
+html.clarke-theme.mrcxy-scheme-day body #leftbar_part1,
+html.clarke-theme.mrcxy-scheme-day body #leftbar_part2 > .card,
+html.clarke-theme.mrcxy-scheme-day body #rightbar > .card {
+	background: rgba(252, 252, 244, 0.94) !important;
+	border-color: rgba(20, 20, 19, 0.12) !important;
+	box-shadow: 0 14px 34px rgba(20, 20, 19, 0.075) !important;
+	color: #141413 !important;
+}
+html.clarke-theme.mrcxy-scheme-day body.home article.post.card:hover,
+html.clarke-theme.mrcxy-scheme-day body.blog article.post.card:hover,
+html.clarke-theme.mrcxy-scheme-day body.archive article.post.card:hover,
+html.clarke-theme.mrcxy-scheme-day body.search article.post.card:hover,
+html.clarke-theme.mrcxy-scheme-day body.category article.post.card:hover,
+html.clarke-theme.mrcxy-scheme-day body.tag article.post.card:hover {
+	background: rgba(252, 252, 244, 0.98) !important;
+	border-color: rgba(20, 20, 19, 0.18) !important;
+	box-shadow: 0 16px 38px rgba(20, 20, 19, 0.095) !important;
+}
+
+
+/* MRCXY Anthropic day theme inline-CSS override */
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-day-priority) {
+	background: #faf9f5 !important;
+	background-color: #faf9f5 !important;
+	color: #141413 !important;
+}
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-day-priority):before,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-day-priority) #content:before,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-day-priority) #content:after {
+	background: #faf9f5 !important;
+	background-color: #faf9f5 !important;
+	background-image: none !important;
+}
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-day-priority) #content #primary #main article.post.card.bg-white,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-day-priority) #content #primary #main article.post.card,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-day-priority) #content #primary #main .post.card.bg-white {
+	background: rgba(252, 252, 244, 0.94) !important;
+	background-color: rgba(252, 252, 244, 0.94) !important;
+	border-color: rgba(20, 20, 19, 0.12) !important;
+	box-shadow: 0 14px 34px rgba(20, 20, 19, 0.075) !important;
+	color: #141413 !important;
+}
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-day-priority) #content #primary #main article.post.card.bg-white:hover,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-day-priority) #content #primary #main article.post.card:hover {
+	background: rgba(252, 252, 244, 0.98) !important;
+	background-color: rgba(252, 252, 244, 0.98) !important;
+	border-color: rgba(20, 20, 19, 0.18) !important;
+	box-shadow: 0 16px 38px rgba(20, 20, 19, 0.095) !important;
+}
+
+
+/* MRCXY Anthropic day unified palette */
+html.clarke-theme.mrcxy-scheme-day {
+	--mrcxy-day-page: #faf9f5;
+	--mrcxy-day-surface: #fcfcf4;
+	--mrcxy-day-chip: #f6f4eb;
+	--mrcxy-day-text: #141413;
+	--mrcxy-day-muted: rgba(68, 68, 63, 0.72);
+	--mrcxy-day-line: rgba(20, 20, 19, 0.12);
+	--mrcxy-day-line-strong: rgba(20, 20, 19, 0.18);
+	--mrcxy-day-shadow: 0 14px 34px rgba(20, 20, 19, 0.075);
+}
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-day-unified-palette) {
+	background: var(--mrcxy-day-page) !important;
+	background-color: var(--mrcxy-day-page) !important;
+	color: var(--mrcxy-day-text) !important;
+}
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-day-unified-palette) #navbar-main,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-day-unified-palette) #footer.site-footer,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-day-unified-palette) #leftbar_part1,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-day-unified-palette) #leftbar_part2 > .card,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-day-unified-palette) #rightbar > .card,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-day-unified-palette) .widget.card,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-day-unified-palette) #main article.post.card {
+	background: var(--mrcxy-day-surface) !important;
 	background-color: var(--mrcxy-day-surface) !important;
-	-webkit-backdrop-filter: blur(14px) saturate(140%);
-	backdrop-filter: blur(14px) saturate(140%);
-	border: 1px solid var(--mrcxy-day-border) !important;
-	border-radius: 16px !important;
+	border-color: var(--mrcxy-day-line) !important;
+	box-shadow: var(--mrcxy-day-shadow) !important;
+	color: var(--mrcxy-day-text) !important;
+}
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-day-unified-palette) #main article .post-meta,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-day-unified-palette) #main article .post-meta-detail {
+	color: var(--mrcxy-day-muted) !important;
+	border-color: var(--mrcxy-day-muted) !important;
+}
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-day-unified-palette) #main article a.badge,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-day-unified-palette) .post-tags a,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-day-unified-palette) .tag.badge {
+	background: var(--mrcxy-day-chip) !important;
+	background-color: var(--mrcxy-day-chip) !important;
+	border-color: var(--mrcxy-day-line) !important;
+	color: var(--mrcxy-day-text) !important;
+}
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-day-unified-palette) .pagination .page-item.active .page-link,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-day-unified-palette) .pagination .page-numbers.current {
+	background: var(--mrcxy-day-surface) !important;
+	background-color: var(--mrcxy-day-surface) !important;
+	border-color: var(--mrcxy-day-line-strong) !important;
+	box-shadow: var(--mrcxy-day-shadow) !important;
+	color: var(--mrcxy-day-text) !important;
+}
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-day-unified-palette) #navbar-main .nav-link,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-day-unified-palette) #navbar-main a,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-day-unified-palette) #footer.site-footer a {
+	color: var(--mrcxy-day-text) !important;
+}
+
+
+/* MRCXY Anthropic day unified residual surfaces */
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-day-unified-residual) #main .shuoshuo-preview-container.card,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-day-unified-residual) #main .shuoshuo-preview-container.bg-white {
+	background: var(--mrcxy-day-surface) !important;
+	background-color: var(--mrcxy-day-surface) !important;
+	border-color: var(--mrcxy-day-line) !important;
+	box-shadow: var(--mrcxy-day-shadow) !important;
+	color: var(--mrcxy-day-text) !important;
+}
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-day-unified-residual) #fabtn_toggle_darkmode,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-day-unified-residual) .fabtn.btn-neutral {
+	background: var(--mrcxy-day-chip) !important;
+	background-color: var(--mrcxy-day-chip) !important;
+	border-color: var(--mrcxy-day-line) !important;
 	box-shadow: var(--mrcxy-day-shadow) !important;
 	color: var(--mrcxy-day-text) !important;
 }
 
-html:not(.darkmode) #main article.post.card:hover,
-html:not(.darkmode) #main .shuoshuo-preview-container:hover,
-html:not(.darkmode) .archive-timeline .archive-timeline-title:hover {
-	border-color: rgba(14, 165, 233, 0.32) !important;
-	box-shadow: 0 18px 48px rgba(15, 23, 42, 0.13) !important;
-}
 
-html:not(.darkmode) .post-title,
-html:not(.darkmode) .post-title a,
-html:not(.darkmode) article .post-content,
-html:not(.darkmode) article .post-content p,
-html:not(.darkmode) .shuoshuo-content,
-html:not(.darkmode) .archive-timeline-title > a {
+/* MRCXY Anthropic home day palette */
+html.clarke-theme.mrcxy-scheme-day {
+	--mrcxy-day-page: #faf9f5;
+	--mrcxy-day-surface: #faf9f5;
+	--mrcxy-day-chip: #f0eee6;
+	--mrcxy-day-text: #141413;
+	--mrcxy-day-muted: rgba(20, 20, 19, 0.64);
+	--mrcxy-day-line: rgba(20, 20, 19, 0.14);
+	--mrcxy-day-shadow: none;
+}
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-palette),
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-palette) #content {
+	background: var(--mrcxy-day-page) !important;
+	background-color: var(--mrcxy-day-page) !important;
 	color: var(--mrcxy-day-text) !important;
 }
-
-html:not(.darkmode) .post-meta,
-html:not(.darkmode) .post-meta-detail,
-html:not(.darkmode) .post-excerpt,
-html:not(.darkmode) .shuoshuo-preview-meta,
-html:not(.darkmode) .site-state-item-name,
-html:not(.darkmode) .mrcxy-footer-subtitle,
-html:not(.darkmode) .mrcxy-footer-runtime,
-html:not(.darkmode) .mrcxy-footer-metrics {
-	color: var(--mrcxy-day-muted) !important;
-}
-
-html:not(.darkmode) a,
-html:not(.darkmode) article .post-content a:not([class*="button"]):not(.no-hover-underline),
-html:not(.darkmode) .shuoshuo-content a:not([class*="button"]):not(.no-hover-underline),
-html:not(.darkmode) .archive-timeline-title > a:hover,
-html:not(.darkmode) .shuoshuo-preview-link {
-	color: var(--mrcxy-day-accent) !important;
-}
-
-html:not(.darkmode) .post-tags .tag.badge,
-html:not(.darkmode) .page-item .page-link,
-html:not(.darkmode) .mrcxy-footer-links a,
-html:not(.darkmode) .mrcxy-footer-metrics span,
-html:not(.darkmode) .hljs-control .hljs-control-btn {
-	background-color: rgba(255, 255, 255, 0.72) !important;
-	border: 1px solid var(--mrcxy-day-border) !important;
-	color: rgba(15, 23, 42, 0.72) !important;
-	box-shadow: none !important;
-}
-
-html:not(.darkmode) .post-tags .tag.badge:hover,
-html:not(.darkmode) .page-item .page-link:hover,
-html:not(.darkmode) .mrcxy-footer-links a:hover,
-html:not(.darkmode) .hljs-control .hljs-control-btn:hover {
-	background-color: var(--mrcxy-day-accent-soft) !important;
-	border-color: rgba(14, 165, 233, 0.28) !important;
-	color: var(--mrcxy-day-accent) !important;
-}
-
-html:not(.darkmode) #leftbar_search_container,
-html:not(.darkmode) #leftbar .widget_search.card .btn,
-html:not(.darkmode) #leftbar_search_input {
-	background: rgba(255, 255, 255, 0.72) !important;
-	border: 1px solid var(--mrcxy-day-border) !important;
-	border-radius: 999px !important;
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-palette) #navbar-main,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-palette) #footer.site-footer,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-palette) #leftbar_part1,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-palette) #leftbar_part2 > .card,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-palette) #rightbar > .card,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-palette) .widget.card,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-palette) #main article.post.card,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-palette) #main .shuoshuo-preview-container.card {
+	background: var(--mrcxy-day-surface) !important;
+	background-color: var(--mrcxy-day-surface) !important;
+	border: 1px solid var(--mrcxy-day-line) !important;
 	box-shadow: none !important;
 	color: var(--mrcxy-day-text) !important;
 }
-
-html:not(.darkmode) #leftbar_part2_inner > .nav-tabs,
-html:not(.darkmode) #leftbar_part2_inner > ul.nav-tabs {
-	border-bottom: 1px solid var(--mrcxy-day-border) !important;
-}
-
-html:not(.darkmode) #leftbar_part2_inner > .nav-tabs .nav-link {
-	color: rgba(71, 85, 105, 0.72) !important;
-}
-
-html:not(.darkmode) #leftbar_part2_inner > .nav-tabs .nav-link.active {
-	color: var(--mrcxy-day-accent) !important;
-}
-
-html:not(.darkmode) #leftbar_part2_inner > .nav-tabs .nav-link.active::after {
-	background: var(--mrcxy-day-accent) !important;
-}
-
-html:not(.darkmode) #leftbar_tab_tools .widget,
-html:not(.darkmode) #leftbar_tab_tools .widget.card,
-html:not(.darkmode) #leftbar_tab_tools .widget_calendar,
-html:not(.darkmode) #leftbar_tab_tools .widget_recent_entries,
-html:not(.darkmode) #leftbar_tab_tools .widget_archive {
-	background: transparent !important;
-	border: 0 !important;
-	box-shadow: none !important;
-}
-
-html:not(.darkmode) #leftbar_tab_tools .widget_calendar caption,
-html:not(.darkmode) #leftbar_tab_tools .widget_calendar th,
-html:not(.darkmode) #leftbar_tab_tools .widget_recent_entries li,
-html:not(.darkmode) #leftbar_tab_tools .widget_archive li {
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-palette) #main article .post-meta,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-palette) #main article .post-meta-detail {
 	color: var(--mrcxy-day-muted) !important;
-	border-color: rgba(15, 23, 42, 0.08) !important;
+	border-color: var(--mrcxy-day-muted) !important;
+}
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-palette) #main article a.badge,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-palette) .post-tags a,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-palette) .tag.badge,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-palette) #footer.site-footer a,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-palette) #fabtn_toggle_darkmode,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-palette) .pagination .page-item.active .page-link,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-palette) .pagination .page-numbers.current {
+	background: var(--mrcxy-day-chip) !important;
+	background-color: var(--mrcxy-day-chip) !important;
+	border-color: var(--mrcxy-day-line) !important;
+	box-shadow: none !important;
+	color: var(--mrcxy-day-text) !important;
+}
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-palette) a,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-palette) .post-title a,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-palette) #navbar-main a {
+	color: var(--mrcxy-day-text) !important;
 }
 
-html:not(.darkmode) #leftbar_tab_tools .widget_calendar td a,
-html:not(.darkmode) #leftbar_tab_tools .widget_recent_entries a,
-html:not(.darkmode) #leftbar_tab_tools .widget_archive a {
-	color: rgba(2, 132, 199, 0.88) !important;
-	background: transparent !important;
-	border: 0 !important;
+
+/* MRCXY Anthropic home final specificity */
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-final) #content #primary #main article.post.card,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-final) #content #primary #main article.post.card.bg-white,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-final) #content #primary #main .shuoshuo-preview-container.card,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-final) #content #primary #main .shuoshuo-preview-container.bg-white,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-final) #content #leftbar_part1,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-final) #content #leftbar_part2 > .card,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-final) #navbar-main,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-final) #footer.site-footer {
+	background: #faf9f5 !important;
+	background-color: #faf9f5 !important;
+	border-color: rgba(20, 20, 19, 0.14) !important;
+	box-shadow: none !important;
+	color: #141413 !important;
+}
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-final) #content #primary #main article.post.card:hover,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-final) #content #primary #main .shuoshuo-preview-container.card:hover {
+	background: #faf9f5 !important;
+	background-color: #faf9f5 !important;
 	box-shadow: none !important;
 }
 
-html:not(.darkmode) #leftbar_tab_tools .widget_calendar td a:hover,
-html:not(.darkmode) #leftbar_tab_tools .widget_calendar td a:focus-visible {
-	color: var(--mrcxy-day-accent) !important;
-	text-decoration: underline !important;
-	text-decoration-color: rgba(2, 132, 199, 0.45) !important;
-	text-underline-offset: 3px !important;
+
+/* MRCXY Anthropic home widget final specificity */
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-widget-final) #content #leftbar_part1.widget_search.card,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-widget-final) #content #leftbar_part1 .widget_search.card,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-home-widget-final) #content .widget_search.card.bg-white {
+	background: #faf9f5 !important;
+	background-color: #faf9f5 !important;
+	border-color: rgba(20, 20, 19, 0.14) !important;
+	box-shadow: none !important;
+	color: #141413 !important;
 }
 
-html:not(.darkmode) #leftbar_tab_tools .widget_calendar td a[aria-current="date"] {
-	display: inline-flex !important;
-	align-items: center !important;
-	justify-content: center !important;
-	box-sizing: border-box !important;
-	width: 24px !important;
-	height: 24px !important;
-	margin: 0 auto !important;
-	padding: 0 !important;
-	border: 1px solid rgba(2, 132, 199, 0.56) !important;
-	border-radius: 50% !important;
-	background: rgba(14, 165, 233, 0.16) !important;
-	box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.08) !important;
-	line-height: 1 !important;
-	text-decoration: none !important;
+
+/* MRCXY Anthropic home cold residual cleanup */
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-cold-residual) .leftbar-banner,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-cold-residual) .leftbar-banner * {
+	background-color: transparent !important;
+	border-color: rgba(20, 20, 19, 0.14) !important;
+	color: #141413 !important;
+}
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-cold-residual) #yearprogress_yearname {
+	background: #f0eee6 !important;
+	background-color: #f0eee6 !important;
+	color: #141413 !important;
+}
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-cold-residual) .progress {
+	background: #f0eee6 !important;
+	background-color: #f0eee6 !important;
+}
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-cold-residual) #yearprogress_progressbar {
+	background: #141413 !important;
+	background-color: #141413 !important;
+}
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-cold-residual) #main .shuoshuo-preview-container::before {
+	background: #f0eee6 !important;
+	background-color: #f0eee6 !important;
+	border: 1px solid rgba(20, 20, 19, 0.14) !important;
+	box-shadow: none !important;
+}
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-cold-residual) #main .shuoshuo-preview-meta,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-cold-residual) #main .shuoshuo-preview-meta *,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-cold-residual) #main .shuoshuo-preview-link {
+	border-color: rgba(20, 20, 19, 0.14) !important;
+	color: rgba(20, 20, 19, 0.64) !important;
+}
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-cold-residual) #main .shuoshuo-preview-link {
+	background: #f0eee6 !important;
+	background-color: #f0eee6 !important;
 }
 
-html:not(.darkmode) article .post-content pre,
-html:not(.darkmode) article .post-content pre code,
-html:not(.darkmode) .hljs-codeblock {
-	background-color: rgba(248, 250, 252, 0.92) !important;
-	border-color: rgba(15, 23, 42, 0.1) !important;
-	color: rgba(15, 23, 42, 0.88) !important;
+
+/* MRCXY timeline flat frames */
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-timeline-flat-frames) .argon-timeline .argon-timeline-card.archive-timeline-title,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-timeline-flat-frames) .archive-timeline .argon-timeline-card.archive-timeline-title,
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-timeline-flat-frames) .archive-timeline .card.bg-gradient-secondary.archive-timeline-title {
+	background: #faf9f5 !important;
+	background-color: #faf9f5 !important;
+	border-color: #faf9f5 !important;
+	box-shadow: none !important;
+	color: #141413 !important;
+}
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-timeline-flat-frames) .archive-timeline .argon-timeline-card.archive-timeline-title a {
+	color: #141413 !important;
 }
 
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-	html:not(.darkmode) #navbar-main.navbar,
-	html:not(.darkmode) #main article.post.card,
-	html:not(.darkmode) #main .shuoshuo-preview-container,
-	html:not(.darkmode) #main article.shuoshuo-main,
-	html:not(.darkmode) .archive-timeline .archive-timeline-title,
-	html:not(.darkmode) #rightbar > .card,
-	html:not(.darkmode) #leftbar_part1,
-	html:not(.darkmode) #leftbar_part2 > .card,
-	html:not(.darkmode) .widget_search.card,
-	html:not(.darkmode) #footer.site-footer {
-		-webkit-backdrop-filter: none !important;
-		backdrop-filter: none !important;
-		background-color: var(--mrcxy-day-surface-strong) !important;
-	}
+/* MRCXY home card title and shuoshuo marker clarity */
+html.clarke-theme .post-header.post-header-with-thumbnail .post-header-text-container .post-title {
+	filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.32)) !important;
+	text-shadow: none !important;
 }
 
-/* MRCXY daylight priority correction: beat legacy toolbar dark material. */
-html:not(.darkmode) body #navbar-main.navbar,
-html:not(.darkmode) body #navbar-main.navbar.navbar-transparent,
-html:not(.darkmode) body #navbar-main.navbar.navbar-light,
-html:not(.darkmode) body #navbar-main.navbar.bg-primary {
-	background: rgba(255, 255, 255, 0.84) !important;
-	-webkit-backdrop-filter: blur(18px) saturate(150%) !important;
-	backdrop-filter: blur(18px) saturate(150%) !important;
-	border-bottom: 1px solid rgba(15, 23, 42, 0.1) !important;
-	box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08) !important;
+html.clarke-theme #main .shuoshuo-preview-container::before {
+	left: 18px !important;
+	top: 18px !important;
+	width: 28px !important;
+	height: 28px !important;
+	z-index: 2 !important;
+	background-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyB3aWR0aD0iMTc5MiIgaGVpZ2h0PSIxNzkyIiB2aWV3Qm94PSIwIDAgMTc5MiAxNzkyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Ik0xMTIwIDU3NnEwIDEzLTkuNSAyMi41dC0yMi41IDkuNS0yMi41LTkuNS05LjUtMjIuNXEwLTQ2LTU0LTcxdC0xMDYtMjVxLTEzIDAtMjIuNS05LjV0LTkuNS0yMi41IDkuNS0yMi41IDIyLjUtOS41cTUwIDAgOTkuNSAxNnQ4NyA1NCAzNy41IDkwem0xNjAgMHEwLTcyLTM0LjUtMTM0dC05MC0xMDEuNS0xMjMtNjItMTM2LjUtMjIuNS0xMzYuNSAyMi41LTEyMyA2Mi05MCAxMDEuNS0zNC41IDEzNHEwIDEwMSA2OCAxODAgMTAgMTEgMzAuNSAzM3QzMC41IDMzcTEyOCAxNTMgMTQxIDI5OGgyMjhxMTMtMTQ1IDE0MS0yOTggMTAtMTEgMzAuNS0zM3QzMC41LTMzcTY4LTc5IDY4LTE4MHptMTI4IDBxMCAxNTUtMTAzIDI2OC00NSA0OS03NC41IDg3dC01OS41IDk1LjUtMzQgMTA3LjVxNDcgMjggNDcgODIgMCAzNy0yNSA2NCAyNSAyNyAyNSA2NCAwIDUyLTQ1IDgxIDEzIDIzIDEzIDQ3IDAgNDYtMzEuNSA3MXQtNzcuNSAyNXEtMjAgNDQtNjAgNzB0LTg3IDI2LTg3LTI2LTYwLTcwcS00NiAwLTc3LjUtMjV0LTMxLjUtNzFxMC0yNCAxMy00Ny00NS0yOS00NS04MSAwLTM3IDI1LTY0LTI1LTI3LTI1LTY0IDAtNTQgNDctODItNC01MC0zNC0xMDcuNXQtNTkuNS05NS41LTc0LjUtODdxLTEwMy0xMTMtMTAzLTI2OCAwLTk5IDQ0LjUtMTg0LjV0MTE3LTE0MiAxNjQtODkgMTg2LjUtMzIuNSAxODYuNSAzMi41IDE2NCA4OSAxMTcgMTQyIDQ0LjUgMTg0LjV6IiBmaWxsPSIjZmFmOWY1Ii8+PC9zdmc+) !important;
+	background-position: center !important;
+	background-repeat: no-repeat !important;
+	background-size: 58% !important;
 }
-html:not(.darkmode) body #navbar_global .nav-link,
-html:not(.darkmode) body #navbar-main .navbar-brand,
-html:not(.darkmode) body #navbar-main .navbar-toggler,
-html:not(.darkmode) body #navbar_search_btn_mobile {
-	color: rgba(15, 23, 42, 0.76) !important;
+
+html.clarke-theme.mrcxy-scheme-day #main .shuoshuo-preview-container::before {
+	background-color: #141413 !important;
+	border: 1px solid rgba(20, 20, 19, 0.18) !important;
+	box-shadow: 0 0 0 4px rgba(20, 20, 19, 0.08) !important;
 }
-html:not(.darkmode) body #navbar_global .nav-link:hover,
-html:not(.darkmode) body #navbar_global .nav-item.mrcxy-current-nav > .nav-link,
-html:not(.darkmode) body #navbar_global .current-menu-item > .nav-link,
-html:not(.darkmode) body #navbar_global .current_page_item > .nav-link {
-	color: #0284c7 !important;
+
+html.darkmode.clarke-theme #main .shuoshuo-preview-container::before {
+	background-color: var(--mrcxy-stable-accent) !important;
+	box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.14) !important;
+}
+html.clarke-theme #main .shuoshuo-preview-container:hover::before {
+	left: 18px !important;
+	top: 18px !important;
+	width: 28px !important;
+	height: 28px !important;
+	background-position: center !important;
+	background-size: 58% !important;
+}
+
+/* MRCXY shuoshuo marker glyph fallback */
+html.clarke-theme #main .shuoshuo-preview-container::before {
+	content: "\f0eb" !important;
+	font-family: FontAwesome, "Font Awesome 5 Free" !important;
+	font-size: 15px !important;
+	font-style: normal !important;
+	font-weight: normal !important;
+	line-height: 28px !important;
+	text-align: center !important;
+	color: #faf9f5 !important;
+	background-image: none !important;
+}
+html.clarke-theme.mrcxy-scheme-day #main .shuoshuo-preview-container::before {
+	background: #141413 !important;
+	background-color: #141413 !important;
+	color: #faf9f5 !important;
+}
+html.darkmode.clarke-theme #main .shuoshuo-preview-container::before,
+html.clarke-theme.mrcxy-scheme-night #main .shuoshuo-preview-container::before {
+	color: #fff !important;
+}
+
+/* MRCXY shuoshuo marker day contrast final */
+html.clarke-theme.mrcxy-scheme-day body:not(#mrcxy-anthropic-cold-residual) #main .shuoshuo-preview-container::before {
+	background: #141413 !important;
+	background-color: #141413 !important;
+	border: 1px solid rgba(20, 20, 19, 0.18) !important;
+	box-shadow: 0 0 0 4px rgba(20, 20, 19, 0.08) !important;
+	color: #faf9f5 !important;
+}
+
+/* MRCXY shuoshuo marker title spacing */
+html.clarke-theme #main .shuoshuo-preview-container > .shuoshuo-title:first-child {
+	display: inline-block !important;
+	padding-left: 42px !important;
+	min-height: 28px !important;
+	line-height: 28px !important;
+}
+
+/* MRCXY shuoshuo marker corner placement final */
+html.clarke-theme #main .shuoshuo-preview-container::before,
+html.clarke-theme #main .shuoshuo-preview-container:hover::before {
+	left: -10px !important;
+	top: -10px !important;
+	width: 28px !important;
+	height: 28px !important;
+	line-height: 28px !important;
+	z-index: 2 !important;
+}
+html.clarke-theme #main .shuoshuo-preview-container > .shuoshuo-title:first-child {
+	display: block !important;
+	padding-left: 0 !important;
+	min-height: 0 !important;
+	line-height: inherit !important;
+}
+
+/* MRCXY Anthropic code token theme */
+html.clarke-theme .post-content pre.hljs-codeblock,
+html.clarke-theme .post-content .hljs,
+html.clarke-theme .post-content .hljs-ln-line,
+html.clarke-theme .post-content .hljs-ln-code {
+	color: #e8e1d7 !important;
+}
+html.clarke-theme .post-content .hljs-keyword,
+html.clarke-theme .post-content .hljs-selector-tag,
+html.clarke-theme .post-content .hljs-literal,
+html.clarke-theme .post-content .hljs-doctag {
+	color: #e08a7a !important;
+}
+html.clarke-theme .post-content .hljs-string,
+html.clarke-theme .post-content .hljs-title,
+html.clarke-theme .post-content .hljs-section,
+html.clarke-theme .post-content .hljs-attribute,
+html.clarke-theme .post-content .hljs-addition,
+html.clarke-theme .post-content .hljs-variable,
+html.clarke-theme .post-content .hljs-template-variable {
+	color: #8fbc9a !important;
+}
+html.clarke-theme .post-content .hljs-number,
+html.clarke-theme .post-content .hljs-regexp,
+html.clarke-theme .post-content .hljs-built_in,
+html.clarke-theme .post-content .hljs-attr,
+html.clarke-theme .post-content .hljs-bullet,
+html.clarke-theme .post-content .hljs-link {
+	color: #d6a75d !important;
+}
+html.clarke-theme .post-content .hljs-comment,
+html.clarke-theme .post-content .hljs-quote,
+html.clarke-theme .post-content .hljs-meta,
+html.clarke-theme .post-content .hljs-deletion {
+	color: #8f867c !important;
+	font-style: italic !important;
+}
+html.clarke-theme .post-content .hljs-function,
+html.clarke-theme .post-content .hljs-name,
+html.clarke-theme .post-content .hljs-class,
+html.clarke-theme .post-content .hljs-type,
+html.clarke-theme .post-content .hljs-selector-id,
+html.clarke-theme .post-content .hljs-selector-class {
+	color: #9bb7d4 !important;
+}
+html.clarke-theme .post-content .hljs-control .hljs-control-btn,
+html.clarke-theme .post-content .hljs-control .hljs-control-btn:before {
+	color: #b8ada3 !important;
+}
+html.clarke-theme .post-content code:not([hljs-codeblock-inner]) {
+	color: #e08a7a !important;
+}
+html.clarke-theme.mrcxy-scheme-day .post-content pre.hljs-codeblock,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-ln-line,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-ln-code {
+	color: #2f2a24 !important;
+}
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-keyword,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-selector-tag,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-literal,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-doctag {
+	color: #a14d43 !important;
+}
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-string,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-title,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-section,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-attribute,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-addition,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-variable,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-template-variable {
+	color: #3f6f58 !important;
+}
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-number,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-regexp,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-built_in,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-attr,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-bullet,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-link {
+	color: #9a6a28 !important;
+}
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-comment,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-quote,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-meta,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-deletion {
+	color: #8a8178 !important;
+	font-style: italic !important;
+}
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-function,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-name,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-class,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-type,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-selector-id,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-selector-class {
+	color: #3f6384 !important;
+}
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-control .hljs-control-btn,
+html.clarke-theme.mrcxy-scheme-day .post-content .hljs-control .hljs-control-btn:before {
+	color: #7a6f64 !important;
+}
+html.clarke-theme.mrcxy-scheme-day .post-content code:not([hljs-codeblock-inner]) {
+	color: #a14d43 !important;
+}
+
+/* MRCXY day admin bar contrast */
+html.clarke-theme.mrcxy-scheme-day #wpadminbar,
+html.clarke-theme.mrcxy-scheme-day #wpadminbar * {
+	color: #f0f0f1 !important;
+}
+html.clarke-theme.mrcxy-scheme-day #wpadminbar .ab-item,
+html.clarke-theme.mrcxy-scheme-day #wpadminbar a.ab-item,
+html.clarke-theme.mrcxy-scheme-day #wpadminbar > #wp-toolbar span.ab-label,
+html.clarke-theme.mrcxy-scheme-day #wpadminbar > #wp-toolbar span.noticon,
+html.clarke-theme.mrcxy-scheme-day #wpadminbar .ab-icon:before,
+html.clarke-theme.mrcxy-scheme-day #wpadminbar .ab-item:before {
+	color: #f0f0f1 !important;
+}
+html.clarke-theme.mrcxy-scheme-day #wpadminbar .ab-empty-item,
+html.clarke-theme.mrcxy-scheme-day #wpadminbar .ab-submenu .ab-item {
+	color: #dcdcde !important;
+}
+html.clarke-theme.mrcxy-scheme-day #wpadminbar .ab-item:hover,
+html.clarke-theme.mrcxy-scheme-day #wpadminbar .ab-item:focus,
+html.clarke-theme.mrcxy-scheme-day #wpadminbar li.hover > .ab-item {
+	color: #fff !important;
+}
+html.clarke-theme.mrcxy-scheme-day #wpadminbar .ab-icon,
+html.clarke-theme.mrcxy-scheme-day #wpadminbar .ab-label {
+	opacity: 1 !important;
+}
+
+/* MRCXY zine article inline images: align with the article text column and stay banner-like. */
+.post-content figure.mrcxy-zine-inline-figure {
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 21 / 9;
+    margin: 1.35rem 0 1.7rem;
+    overflow: hidden;
+    border-radius: 10px;
+}
+.post-content figure.mrcxy-zine-inline-figure img.mrcxy-zine-inline-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+@media (max-width: 768px) {
+    .post-content figure.mrcxy-zine-inline-figure {
+        aspect-ratio: 16 / 9;
+        margin: 1.15rem 0 1.45rem;
+    }
 }

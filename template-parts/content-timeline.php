@@ -1,12 +1,12 @@
 <article class="post post-full card bg-white shadow-sm border-0" id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
-	<header class="post-header text-center<?php if (argon_has_post_thumbnail() && get_option('argon_show_thumbnail_in_banner_in_content_page') != 'true'){echo " post-header-with-thumbnail";}?>">
+	<header class="post-header text-center<?php if (argon_has_post_thumbnail() && mrcxy_get_theme_option('show_thumbnail_in_banner_in_content_page') != 'true'){echo " post-header-with-thumbnail";}?>">
 		<?php
-			if (argon_has_post_thumbnail() && get_option('argon_show_thumbnail_in_banner_in_content_page') != 'true'){
+			if (argon_has_post_thumbnail() && mrcxy_get_theme_option('show_thumbnail_in_banner_in_content_page') != 'true'){
 				$thumbnail_url = argon_get_post_thumbnail();
 				echo "<img class='post-thumbnail' src='" . $thumbnail_url . "'></img>";
 				echo "<div class='post-header-text-container'>";
 			}
-			if (argon_has_post_thumbnail() && get_option('argon_show_thumbnail_in_banner_in_content_page') == 'true'){
+			if (argon_has_post_thumbnail() && mrcxy_get_theme_option('show_thumbnail_in_banner_in_content_page') == 'true'){
 				$thumbnail_url = argon_get_post_thumbnail();
 				echo "
 				<style>
@@ -19,7 +19,7 @@
 		<a class="post-title" href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
 		<div class="post-meta">
 			<?php
-				$metaList = explode('|', get_option('argon_article_meta', 'time|views|comments|categories'));
+				$metaList = explode('|', mrcxy_get_theme_option('article_meta', 'time|views|comments|categories'));
 				if (is_sticky() && is_home() && ! is_paged()){
 					array_unshift($metaList, "sticky");
 				}
@@ -44,7 +44,7 @@
 			?>
 		</div>
 		<?php
-			if (has_post_thumbnail() && get_option('argon_show_thumbnail_in_banner_in_content_page') != 'true'){
+			if (has_post_thumbnail() && mrcxy_get_theme_option('show_thumbnail_in_banner_in_content_page') != 'true'){
 				echo "</div>";
 			}
 		?>
@@ -70,7 +70,7 @@
 			</div>
 		<?php
 			}else{
-				$show_month = get_option('argon_archives_timeline_show_month', 'true');
+				$show_month = mrcxy_get_theme_option('archives_timeline_show_month', 'true');
 				$POST = $GLOBALS['post'];
 				echo "<div class='argon-timeline archive-timeline'>";
 				$last_year = 0;

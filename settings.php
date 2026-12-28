@@ -27,27 +27,10 @@ function themeoptions_page(){
 				padding: 0;
 			}
 			.gu-mirror{position:fixed!important;margin:0!important;z-index:9999!important;opacity:.8;-ms-filter:"progid:DXImageTransform.Microsoft.Alpha(Opacity=80)";filter:alpha(opacity=80)}.gu-hide{display:none!important}.gu-unselectable{-webkit-user-select:none!important;-moz-user-select:none!important;-ms-user-select:none!important;user-select:none!important}.gu-transit{opacity:.2;-ms-filter:"progid:DXImageTransform.Microsoft.Alpha(Opacity=20)";filter:alpha(opacity=20)}
-		</p>
-		<h1 style="color: #5e72e4;"><?php _e("MRCXY 主题配置", 'argon'); ?></h1>
-		<p><?php _e("按下", 'argon'); ?> <kbd style="font-family: sans-serif;">Ctrl + F</kbd> <?php _e("或在右侧目录中来查找设置", 'argon'); ?></p>
-		<div class="mrcxy-theme-state-card">
-			<div class="mrcxy-theme-state-title">MRCXY 当前设计系统</div>
-			<p>当前前台已经不是原版 Argon 视觉。夜间模式由主题层固定为默认状态，深色玻璃卡片、PJAX 状态同步、代码块、时间轴、脑电波与侧栏组件都由 <code>style.css</code> / <code>argontheme.js</code> 中的 MRCXY 覆盖层接管。</p>
-			<ul>
-				<li><strong>夜间模式：</strong>当前生产主视觉，已稳定；不要仅凭下面的 Argon 原版“夜间模式切换方案”判断实际前台状态。</li>
-				<li><strong>日间模式：</strong>作为同一设计系统的浅色配色存在，用于后续切换适配；不是恢复原版 Argon 白底外观。</li>
-				<li><strong>仍建议在这里维护：</strong>背景图、PJAX、代码高亮、Lazyload、评论、数学公式、页脚与脚本。</li>
-				<li><strong>谨慎修改：</strong>主题色、沉浸式主题色、卡片圆角、卡片阴影、字体、夜间默认策略。这些旧选项会被 MRCXY 覆盖层部分接管。</li>
-			</ul>
-		</div>
-		<style>
-			.mrcxy-theme-state-card{max-width:980px;margin:18px 0 24px;padding:18px 20px;border:1px solid #c3d8ff;border-left:5px solid #0ea5e9;border-radius:10px;background:linear-gradient(135deg,#f8fbff,#eef7ff);box-shadow:0 10px 24px rgba(15,23,42,.06);color:#172033;}
-			.mrcxy-theme-state-title{font-size:18px;font-weight:700;margin-bottom:8px;color:#075985;}
-			.mrcxy-theme-state-card p{margin:0 0 10px;line-height:1.7;}
-			.mrcxy-theme-state-card ul{margin:0 0 0 18px;}
-			.mrcxy-theme-state-card li{margin:6px 0;line-height:1.65;}
-			.mrcxy-theme-state-card code{background:rgba(14,165,233,.1);padding:2px 5px;border-radius:5px;color:#075985;}
 		</style>
+		<h1 style="color: #5e72e4;">Clarke Theme</h1>
+		<p>Independent MRCXY blog theme. Night channel is based on the current production design.</p>
+		<p><?php _e("按下", 'argon'); ?> <kbd style="font-family: sans-serif;">Ctrl + F</kbd> <?php _e("或在右侧目录中来查找设置", 'argon'); ?></p>
 		<form method="POST" action="" id="main_form">
 			<input type="hidden" name="update_themeoptions" value="true" />
 			<?php wp_nonce_field("argon_update_themeoptions", "argon_update_themeoptions_nonce");?>
@@ -58,8 +41,8 @@ function themeoptions_page(){
 					<tr>
 						<th><label><?php _e("主题颜色", 'argon');?></label></th>
 						<td>
-							<input type="color" class="regular-text" name="argon_theme_color" value="<?php echo get_option('argon_theme_color') == "" ? "#5e72e4" : get_option('argon_theme_color'); ?>" style="height:40px;width: 80px;cursor: pointer;"/>
-							<input type="text" readonly name="argon_theme_color_hex_preview" value="<?php echo get_option('argon_theme_color') == "" ? "#5e72e4" : get_option('argon_theme_color'); ?>" style="height: 40px;width: 80px;vertical-align: bottom;background: #fff;cursor: pointer;" onclick="$('input[name=\'argon_theme_color\']').click()"/></p>
+							<input type="color" class="regular-text" name="argon_theme_color" value="<?php echo mrcxy_get_theme_option('theme_color') == "" ? "#5e72e4" : mrcxy_get_theme_option('theme_color'); ?>" style="height:40px;width: 80px;cursor: pointer;"/>
+							<input type="text" readonly name="argon_theme_color_hex_preview" value="<?php echo mrcxy_get_theme_option('theme_color') == "" ? "#5e72e4" : mrcxy_get_theme_option('theme_color'); ?>" style="height: 40px;width: 80px;vertical-align: bottom;background: #fff;cursor: pointer;" onclick="$('input[name=\'argon_theme_color\']').click()"/></p>
 							<p class="description"><div style="margin-top: 15px;"><?php _e("选择预置颜色 或", 'argon');?> <span onclick="$('input[name=\'argon_theme_color\']').click()" style="text-decoration: underline;cursor: pointer;"><?php _e("自定义色值", 'argon');?></span>
 								<br/><br/><?php _e("预置颜色：", 'argon');?></div>
 								<div class="themecolor-preview-container">
@@ -102,7 +85,7 @@ function themeoptions_page(){
 									}
 								</style>
 
-								<?php $argon_show_customize_theme_color_picker = get_option('argon_show_customize_theme_color_picker');?>
+								<?php $argon_show_customize_theme_color_picker = mrcxy_get_theme_option('show_customize_theme_color_picker');?>
 								<div style="margin-top: 15px;">
 									<label>
 										<input type="checkbox" name="argon_show_customize_theme_color_picker" value="true" <?php if ($argon_show_customize_theme_color_picker!='false'){echo 'checked';}?>/> <?php _e('允许用户自定义主题色（位于博客浮动操作栏设置菜单中）', 'argon');?>
@@ -115,7 +98,7 @@ function themeoptions_page(){
 						<th><label><?php _e('沉浸式主题色', 'argon');?></label></th>
 						<td>
 							<select name="argon_enable_immersion_color">
-								<?php $argon_enable_immersion_color = get_option('argon_enable_immersion_color', 'false'); ?>
+								<?php $argon_enable_immersion_color = mrcxy_get_theme_option('enable_immersion_color', 'false'); ?>
 								<option value="true" <?php if ($argon_enable_immersion_color=='true'){echo 'selected';} ?>><?php _e('开启', 'argon');?></option>
 								<option value="false" <?php if ($argon_enable_immersion_color=='false'){echo 'selected';} ?>><?php _e('关闭', 'argon');?></option>
 							</select>
@@ -133,20 +116,20 @@ function themeoptions_page(){
 						<th><label><?php _e('夜间模式切换方案', 'argon');?></label></th>
 						<td>
 							<select name="argon_darkmode_autoswitch">
-								<?php $argon_darkmode_autoswitch = get_option('argon_darkmode_autoswitch'); ?>
+								<?php $argon_darkmode_autoswitch = mrcxy_get_theme_option('darkmode_autoswitch', 'alwayson'); ?>
 								<option value="false" <?php if ($argon_darkmode_autoswitch=='false'){echo 'selected';} ?>><?php _e('默认使用日间模式', 'argon');?></option>
 								<option value="alwayson" <?php if ($argon_darkmode_autoswitch=='alwayson'){echo 'selected';} ?>><?php _e('默认使用夜间模式', 'argon');?></option>
 								<option value="system" <?php if ($argon_darkmode_autoswitch=='system'){echo 'selected';} ?>><?php _e('跟随系统夜间模式', 'argon');?></option>
 								<option value="time" <?php if ($argon_darkmode_autoswitch=='time'){echo 'selected';} ?>><?php _e('根据时间切换夜间模式 (22:00 ~ 7:00)', 'argon');?></option>
 							</select>
-							<p class="description"><?php _e('Argon 主题会根据这里的选项来决定是否默认使用夜间模式。', 'argon');?><br/><?php _e('用户也可以手动切换夜间模式，用户的设置将保留到标签页关闭为止。', 'argon');?></p>
+							<p class="description"><?php _e('Clarke Theme 使用此项作为新访客和无手动选择时的默认日/夜配色。', 'argon');?><br/><?php _e('前台按钮可自由切换日间/夜间；URL 参数 mrcxy_scheme=day/night 仅用于预览，不会写入用户偏好。', 'argon');?></p>
 						</td>
 					</tr>
 					<tr>
 						<th><label><?php _e('夜间模式颜色方案', 'argon');?></label></th>
 						<td>
 							<select name="argon_enable_amoled_dark">
-								<?php $argon_enable_amoled_dark = get_option('argon_enable_amoled_dark'); ?>
+								<?php $argon_enable_amoled_dark = mrcxy_get_theme_option('enable_amoled_dark'); ?>
 								<option value="false" <?php if ($argon_enable_amoled_dark=='false'){echo 'selected';} ?>><?php _e('灰黑', 'argon');?></option>
 								<option value="true" <?php if ($argon_enable_amoled_dark=='true'){echo 'selected';} ?>><?php _e('暗黑 (AMOLED Black)', 'argon');?></option>
 							</select>
@@ -157,7 +140,7 @@ function themeoptions_page(){
 					<tr>
 						<th><label><?php _e('卡片圆角大小', 'argon');?></label></th>
 						<td>
-							<input type="number" name="argon_card_radius" min="0" max="30" step="0.5" value="<?php echo (get_option('argon_card_radius') == '' ? '4' : get_option('argon_card_radius')); ?>"/>	px
+							<input type="number" name="argon_card_radius" min="0" max="30" step="0.5" value="<?php echo (mrcxy_get_theme_option('card_radius') == '' ? '4' : mrcxy_get_theme_option('card_radius')); ?>"/>	px
 							<p class="description"><?php _e('卡片的圆角大小，默认为', 'argon');?> <code>4px</code><?php _e('。建议设置为', 'argon');?> <code>2px</code> - <code>15px</code></p>
 						</td>
 					</tr>
@@ -165,7 +148,7 @@ function themeoptions_page(){
 						<th><label><?php _e('卡片阴影', 'argon');?></label></th>
 						<td>
 							<div class="radio-h">
-								<?php $argon_card_shadow = (get_option('argon_card_shadow') == '' ? 'default' : get_option('argon_card_shadow')); ?>
+								<?php $argon_card_shadow = (mrcxy_get_theme_option('card_shadow') == '' ? 'default' : mrcxy_get_theme_option('card_shadow')); ?>
 								<label>
 									<input name="argon_card_shadow" type="radio" value="default" <?php if ($argon_card_shadow=='default'){echo 'checked';} ?>>
 									<?php _e('浅阴影', 'argon');?>
@@ -183,7 +166,7 @@ function themeoptions_page(){
 						<th><label><?php _e('页面布局', 'argon');?></label></th>
 						<td>
 							<div class="radio-with-img">
-								<?php $argon_page_layout = get_option('argon_page_layout', 'double'); ?>
+								<?php $argon_page_layout = mrcxy_get_theme_option('page_layout', 'double'); ?>
 								<div class="radio-img">
 									<svg width="250" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><rect width="1920" height="1080" style="fill:#e6e6e6"/><g style="opacity:0.5"><rect width="1920" height="381" style="fill:#5e72e4"/></g><rect x="388.5" y="256" width="258" height="179" style="fill:#5e72e4"/><rect x="388.5" y="470" width="258" height="485" style="fill:#fff"/><rect x="689.5" y="256.5" width="842" height="250" style="fill:#fff"/><rect x="689.5" y="536.5" width="842" height="250" style="fill:#fff"/><rect x="689.5" y="817" width="842" height="250" style="fill:#fff"/></svg>
 								</div>
@@ -214,7 +197,7 @@ function themeoptions_page(){
 						<th><label><?php _e('文章列表布局', 'argon');?></label></th>
 						<td>
 							<div class="radio-with-img">
-								<?php $argon_article_list_waterflow = get_option('argon_article_list_waterflow', '1'); ?>
+								<?php $argon_article_list_waterflow = mrcxy_get_theme_option('article_list_waterflow', '1'); ?>
 								<div class="radio-img">
 									<svg width="200" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1880.72 1340.71"><rect width="1880.72" height="1340.71" style="fill:#f7f8f8"/><rect x="46.34" y="46.48" width="1785.73" height="412.09" style="fill:#abb7ff"/><rect x="46.34" y="496.66" width="1785.73" height="326.05" style="fill:#abb7ff"/><rect x="46.34" y="860.8" width="1785.73" height="350.87" style="fill:#abb7ff"/><rect x="46.34" y="1249.76" width="1785.73" height="90.94" style="fill:#abb7ff"/></svg>
 								</div>
@@ -245,7 +228,7 @@ function themeoptions_page(){
 						<th><label><?php _e('文章列表卡片布局', 'argon');?></label></th>
 						<td>
 							<div class="radio-with-img">
-								<?php $argon_article_list_layout = get_option('argon_article_list_layout', '1'); ?>
+								<?php $argon_article_list_layout = mrcxy_get_theme_option('article_list_layout', '1'); ?>
 								<div class="radio-img">
 									<svg width="250" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1921 871"><rect x="0.5" y="0.5" width="1920" height="870" style="fill:#f7f8f8;stroke:#231815;stroke-miterlimit:10"/><rect x="0.5" y="0.5" width="1920" height="538.05" style="fill:#abb7ff"/><rect x="48.5" y="613.55" width="1806" height="35" rx="4" style="fill:#efefef"/><rect x="48.5" y="663.05" width="1806" height="35" rx="4" style="fill:#efefef"/><rect x="48.5" y="712.55" width="1806" height="35" rx="4" style="fill:#efefef"/><rect x="48.5" y="792.52" width="116.97" height="38.07" rx="4" style="fill:#dcdddd"/><rect x="178.95" y="792.52" width="97.38" height="38.07" rx="4" style="fill:#dcdddd"/><rect x="288.4" y="792.52" width="125.79" height="38.07" rx="4" style="fill:#dcdddd"/><g style="opacity:0.66"><rect x="432.78" y="320.9" width="1055.43" height="55.93" rx="4" style="fill:#f7f8f8"/></g><g style="opacity:0.31"><rect x="734.76" y="411.73" width="451.48" height="25.08" rx="4" style="fill:#fff"/></g><g style="opacity:0.31"><rect x="734.76" y="453.24" width="451.48" height="25.08" rx="4" style="fill:#fff"/></g></svg>
 								</div>
@@ -270,7 +253,7 @@ function themeoptions_page(){
 						<th><label><?php _e('默认字体', 'argon');?></label></th>
 						<td>
 							<div class="radio-h">
-								<?php $argon_font = (get_option('argon_font') == '' ? 'sans-serif' : get_option('argon_font')); ?>
+								<?php $argon_font = (mrcxy_get_theme_option('font') == '' ? 'sans-serif' : mrcxy_get_theme_option('font')); ?>
 								<label>
 									<input name="argon_font" type="radio" value="sans-serif" <?php if ($argon_font=='sans-serif'){echo 'checked';} ?>>
 									Sans Serif
@@ -288,19 +271,11 @@ function themeoptions_page(){
 						<th><label>CDN</label></th>
 						<td>
 							<select name="argon_assets_path">
-								<?php $argon_assets_path = get_option('argon_assets_path'); ?>
-								<option value="default" <?php if ($argon_assets_path=='default'){echo 'selected';} ?>><?php _e('不使用', 'argon');?></option>
-								<option value="jsdelivr" <?php if ($argon_assets_path=='jsdelivr'){echo 'selected';} ?>>Jsdelivr</option>
-								<option value="fastgit" <?php if ($argon_assets_path=='fastgit'){echo 'selected';} ?>>Fastgit</option>
-								<option value="sourcegcdn" <?php if ($argon_assets_path=='sourcegcdn'){echo 'selected';} ?>>Source Global CDN</option>
-								<option value="jsdelivr_gcore" <?php if ($argon_assets_path=='jsdelivr_gcore'){echo 'selected';} ?>>Jsdelivr (gcore)</option>
-								<option value="jsdelivr_fastly" <?php if ($argon_assets_path=='jsdelivr_fastly'){echo 'selected';} ?>>Jsdelivr (fastly)</option>
-								<option value="jsdelivr_cf" <?php if ($argon_assets_path=='jsdelivr_cf'){echo 'selected';} ?>>Jsdelivr (cf)</option>
-								<option value="custom" <?php if ($argon_assets_path=='custom'){echo 'selected';} ?>><?php _e('自定义...', 'argon');?></option>
+								<option value="default" selected><?php _e('使用本主题本地资源', 'argon');?></option>
 							</select>
-							<input type="text" class="regular-text" name="argon_custom_assets_path" placeholder="https://" value="<?php echo get_option('argon_custom_assets_path', ''); ?>" autocomplete="off">
-							<p class="description"><?php _e('选择主题资源文件的引用地址。使用 CDN 可以加速资源文件的访问并减少服务器压力。', 'argon');?></p>
-							<p class="description custom-assets-path-desctiption"><?php _e('在自定义路径中使用 <code>%theme_version%</code> 来表示主题版本号。', 'argon');?></p>
+							<input type="text" class="regular-text" name="argon_custom_assets_path" placeholder="https://" value="<?php echo mrcxy_get_theme_option('custom_assets_path', ''); ?>" autocomplete="off">
+							<p class="description"><?php _e('Clarke Theme uses local bundled assets by default to avoid upstream Argon dependencies.', 'argon');?></p>
+							<p class="description custom-assets-path-desctiption"><?php _e('This legacy field is ignored by Clarke Theme runtime.', 'argon');?></p>
 						</td>
 						<script>
 							$("select[name='argon_assets_path']").change(function(){
@@ -318,7 +293,7 @@ function themeoptions_page(){
 					<tr>
 						<th><label><?php _e('Wordpress 安装目录', 'argon');?></label></th>
 						<td>
-							<input type="text" class="regular-text" name="argon_wp_path" value="<?php echo get_option('argon_wp_path', '/'); ?>"/>
+							<input type="text" class="regular-text" name="argon_wp_path" value="<?php echo mrcxy_get_theme_option('wp_path', '/'); ?>"/>
 							<p class="description"><?php _e('如果 Wordpress 安装在子目录中，请在此填写子目录地址（例如', 'argon');?> <code>/blog/</code><?php _e('），注意前后各有一个斜杠。默认为', 'argon');?> <code>/</code> <?php _e('。', 'argon');?><br/><?php _e('如果不清楚该选项的用处，请保持默认。', 'argon');?></p>
 						</td>
 					</tr>
@@ -327,7 +302,7 @@ function themeoptions_page(){
 						<th><label><?php _e('日期格式', 'argon');?></label></th>
 						<td>
 							<select name="argon_dateformat">
-								<?php $argon_dateformat = get_option('argon_dateformat'); ?>
+								<?php $argon_dateformat = mrcxy_get_theme_option('dateformat'); ?>
 								<option value="YMD" <?php if ($argon_dateformat=='YMD'){echo 'selected';} ?>>Y-M-D</option>
 								<option value="DMY" <?php if ($argon_dateformat=='DMY'){echo 'selected';} ?>>D-M-Y</option>
 								<option value="MDY" <?php if ($argon_dateformat=='MDY'){echo 'selected';} ?>>M-D-Y</option>
@@ -341,7 +316,7 @@ function themeoptions_page(){
 						<th><label><?php _e('顶栏显示状态', 'argon');?></label></th>
 						<td>
 							<select name="argon_enable_headroom">
-								<?php $argon_enable_headroom = get_option('argon_enable_headroom'); ?>
+								<?php $argon_enable_headroom = mrcxy_get_theme_option('enable_headroom'); ?>
 								<option value="false" <?php if ($argon_enable_headroom=='false'){echo 'selected';} ?>><?php _e('始终固定悬浮', 'argon');?></option>
 								<option value="true" <?php if ($argon_enable_headroom=='true'){echo 'selected';} ?>><?php _e('滚动时自动折叠', 'argon');?></option>
 								<option value="absolute" <?php if ($argon_enable_headroom=='absolute'){echo 'selected';} ?>><?php _e('不固定', 'argon');?></option>
@@ -353,7 +328,7 @@ function themeoptions_page(){
 					<tr>
 						<th><label><?php _e('顶栏标题', 'argon');?></label></th>
 						<td>
-							<input type="text" class="regular-text" name="argon_toolbar_title" value="<?php echo get_option('argon_toolbar_title'); ?>"/></p>
+							<input type="text" class="regular-text" name="argon_toolbar_title" value="<?php echo mrcxy_get_theme_option('toolbar_title'); ?>"/></p>
 							<p class="description"><?php _e('留空则显示博客名称，输入 <code>--hidden--</code> 可以隐藏标题', 'argon');?></p>
 						</td>
 					</tr>
@@ -361,14 +336,14 @@ function themeoptions_page(){
 					<tr>
 						<th><label><?php _e('图标地址', 'argon');?></label></th>
 						<td>
-							<input type="text" class="regular-text" name="argon_toolbar_icon" value="<?php echo get_option('argon_toolbar_icon'); ?>"/>
+							<input type="text" class="regular-text" name="argon_toolbar_icon" value="<?php echo mrcxy_get_theme_option('toolbar_icon'); ?>"/>
 							<p class="description"><?php _e('图片地址，留空则不显示', 'argon');?></p>
 						</td>
 					</tr>
 					<tr>
 						<th><label><?php _e('图标链接', 'argon');?></label></th>
 						<td>
-							<input type="text" class="regular-text" name="argon_toolbar_icon_link" value="<?php echo get_option('argon_toolbar_icon_link'); ?>"/>
+							<input type="text" class="regular-text" name="argon_toolbar_icon_link" value="<?php echo mrcxy_get_theme_option('toolbar_icon_link'); ?>"/>
 							<p class="description"><?php _e('点击图标后会跳转到的链接，留空则不跳转', 'argon');?></p>
 						</td>
 					</tr>
@@ -377,7 +352,7 @@ function themeoptions_page(){
 						<th><label><?php _e('顶栏毛玻璃效果', 'argon');?></label></th>
 						<td>
 							<select name="argon_toolbar_blur">
-								<?php $argon_toolbar_blur = get_option('argon_toolbar_blur'); ?>
+								<?php $argon_toolbar_blur = mrcxy_get_theme_option('toolbar_blur'); ?>
 								<option value="false" <?php if ($argon_toolbar_blur=='false'){echo 'selected';} ?>><?php _e('关闭', 'argon');?></option>
 								<option value="true" <?php if ($argon_toolbar_blur=='true'){echo 'selected';} ?>><?php _e('开启', 'argon');?></option>
 							</select>
@@ -389,14 +364,14 @@ function themeoptions_page(){
 					<tr>
 						<th><label><?php _e('Banner 标题', 'argon');?></label></th>
 						<td>
-							<input type="text" class="regular-text" name="argon_banner_title" value="<?php echo get_option('argon_banner_title'); ?>"/>
+							<input type="text" class="regular-text" name="argon_banner_title" value="<?php echo mrcxy_get_theme_option('banner_title'); ?>"/>
 							<p class="description"><?php _e('留空则显示博客名称', 'argon');?></p>
 						</td>
 					</tr>
 					<tr>
 						<th><label><?php _e('Banner 副标题', 'argon');?></label></th>
 						<td>
-							<input type="text" class="regular-text" name="argon_banner_subtitle" value="<?php echo get_option('argon_banner_subtitle'); ?>"/>
+							<input type="text" class="regular-text" name="argon_banner_subtitle" value="<?php echo mrcxy_get_theme_option('banner_subtitle'); ?>"/>
 							<p class="description"><?php _e('显示在 Banner 标题下，留空则不显示', 'argon');?></p>
 						</td>
 					</tr>
@@ -405,7 +380,7 @@ function themeoptions_page(){
 						<th><label><?php _e('Banner 显示状态', 'argon');?></label></th>
 						<td>
 							<select name="argon_banner_size">
-							<?php $argon_banner_size = get_option('argon_banner_size', 'full'); ?>
+							<?php $argon_banner_size = mrcxy_get_theme_option('banner_size', 'full'); ?>
 								<option value="full" <?php if ($argon_banner_size=='full'){echo 'selected';} ?>><?php _e('完整', 'argon');?></option>
 								<option value="mini" <?php if ($argon_banner_size=='mini'){echo 'selected';} ?>><?php _e('迷你', 'argon');?></option>
 								<option value="fullscreen" <?php if ($argon_banner_size=='fullscreen'){echo 'selected';} ?>><?php _e('全屏', 'argon');?></option>
@@ -418,13 +393,13 @@ function themeoptions_page(){
 						<th><label><?php _e('Banner 透明化', 'argon');?></label></th>
 						<td>
 							<select name="argon_page_background_banner_style">
-								<?php $argon_page_background_banner_style = get_option('argon_page_background_banner_style'); ?>
+								<?php $argon_page_background_banner_style = mrcxy_get_theme_option('page_background_banner_style'); ?>
 								<option value="false" <?php if ($argon_page_background_banner_style=='false'){echo 'selected';} ?>><?php _e('关闭', 'argon');?></option>
 								<option value="transparent" <?php if ($argon_page_background_banner_style=='transparent' || ($argon_page_background_banner_style!='' && $argon_page_background_banner_style!='false')){echo 'selected';} ?>><?php _e('开启', 'argon');?></option>
 							</select>
 							<div style="margin-top: 15px;margin-bottom: 15px;">
 								<label>
-									<?php $argon_show_toolbar_mask = get_option('argon_show_toolbar_mask');?>
+									<?php $argon_show_toolbar_mask = mrcxy_get_theme_option('show_toolbar_mask');?>
 									<input type="checkbox" name="argon_show_toolbar_mask" value="true" <?php if ($argon_show_toolbar_mask=='true'){echo 'checked';}?>/>	<?php _e('在顶栏添加浅色遮罩，Banner 标题添加阴影（当背景过亮影响文字阅读时勾选）', 'argon');?>
 								</label>
 							</div>
@@ -434,7 +409,7 @@ function themeoptions_page(){
 					<tr>
 						<th><label><?php _e('Banner 背景图 (地址)', 'argon');?></label></th>
 						<td>
-							<input type="text" class="regular-text" name="argon_banner_background_url" value="<?php echo get_option('argon_banner_background_url'); ?>"/>
+							<input type="text" class="regular-text" name="argon_banner_background_url" value="<?php echo mrcxy_get_theme_option('banner_background_url'); ?>"/>
 							<p class="description"><?php _e('需带上 http(s) ，留空则显示默认背景', 'argon');?><br/><?php _e('输入', 'argon');?> <code>--bing--</code> <?php _e('调用必应每日一图', 'argon');?></p>
 						</td>
 					</tr>
@@ -442,7 +417,7 @@ function themeoptions_page(){
 						<th><label><?php _e('Banner 渐变背景样式', 'argon');?></label></th>
 						<td>
 							<select name="argon_banner_background_color_type">
-								<?php $color_type = get_option('argon_banner_background_color_type'); ?>
+								<?php $color_type = mrcxy_get_theme_option('banner_background_color_type'); ?>
 								<option value="shape-primary" <?php if ($color_type=='shape-primary'){echo 'selected';} ?>><?php _e('样式', 'argon');?> 1</option>
 								<option value="shape-default" <?php if ($color_type=='shape-default'){echo 'selected';} ?>><?php _e('样式', 'argon');?> 2</option>
 								<option value="shape-dark" <?php if ($color_type=='shape-dark'){echo 'selected';} ?>><?php _e('样式', 'argon');?> 3</option>
@@ -451,7 +426,7 @@ function themeoptions_page(){
 								<option value="bg-gradient-warning" <?php if ($color_type=='bg-gradient-warning'){echo 'selected';} ?>><?php _e('样式', 'argon');?> 6</option>
 								<option value="bg-gradient-danger" <?php if ($color_type=='bg-gradient-danger'){echo 'selected';} ?>><?php _e('样式', 'argon');?> 7</option>
 							</select>
-							<?php $hide_shapes = get_option('argon_banner_background_hide_shapes'); ?>
+							<?php $hide_shapes = mrcxy_get_theme_option('banner_background_hide_shapes'); ?>
 							<label>
 								<input type="checkbox" name="argon_banner_background_hide_shapes" value="true" <?php if ($hide_shapes=='true'){echo 'checked';}?>/>	<?php _e('隐藏背景半透明圆', 'argon');?>
 							</label>
@@ -478,7 +453,7 @@ function themeoptions_page(){
 						<th><label><?php _e('Banner 标题打字动画', 'argon');?></label></th>
 						<td>
 							<select name="argon_enable_banner_title_typing_effect">
-							<?php $argon_enable_banner_title_typing_effect = get_option('argon_enable_banner_title_typing_effect'); ?>
+							<?php $argon_enable_banner_title_typing_effect = mrcxy_get_theme_option('enable_banner_title_typing_effect'); ?>
 								<option value="false" <?php if ($argon_enable_banner_title_typing_effect=='false'){echo 'selected';} ?>><?php _e('不启用', 'argon');?></option>
 								<option value="true" <?php if ($argon_enable_banner_title_typing_effect=='true'){echo 'selected';} ?>><?php _e('启用', 'argon');?></option>
 							</select>
@@ -488,7 +463,7 @@ function themeoptions_page(){
 					<tr>
 						<th><label><?php _e('Banner 标题打字动画时长', 'argon');?></label></th>
 						<td>
-							<input type="number" name="argon_banner_typing_effect_interval" min="1" max="10000"  value="<?php echo (get_option('argon_banner_typing_effect_interval') == '' ? '100' : get_option('argon_banner_typing_effect_interval')); ?>"/> <?php _e('ms/字', 'argon');?>
+							<input type="number" name="argon_banner_typing_effect_interval" min="1" max="10000"  value="<?php echo (mrcxy_get_theme_option('banner_typing_effect_interval') == '' ? '100' : mrcxy_get_theme_option('banner_typing_effect_interval')); ?>"/> <?php _e('ms/字', 'argon');?>
 							<p class="description"></p>
 						</td>
 					</tr>
@@ -496,21 +471,21 @@ function themeoptions_page(){
 					<tr>
 						<th><label><?php _e('页面背景', 'argon');?></label></th>
 						<td>
-							<input type="text" class="regular-text" name="argon_page_background_url" value="<?php echo get_option('argon_page_background_url'); ?>"/>
+							<input type="text" class="regular-text" name="argon_page_background_url" value="<?php echo mrcxy_get_theme_option('page_background_url'); ?>"/>
 							<p class="description"><?php _e('页面背景的地址，需带上 http(s)。留空则不设置页面背景。如果设置了背景，推荐开启 Banner 透明化。', 'argon');?></p>
 						</td>
 					</tr>
 					<tr>
 						<th><label><?php _e('页面背景（夜间模式时）', 'argon');?></label></th>
 						<td>
-							<input type="text" class="regular-text" name="argon_page_background_dark_url" value="<?php echo get_option('argon_page_background_dark_url'); ?>"/>
+							<input type="text" class="regular-text" name="argon_page_background_dark_url" value="<?php echo mrcxy_get_theme_option('page_background_dark_url'); ?>"/>
 							<p class="description"><?php _e('夜间模式时页面背景的地址，需带上 http(s)。设置后日间模式和夜间模式会使用不同的背景。留空则跟随日间模式背景。该选项仅在设置了日间模式背景时生效。', 'argon');?></p>
 						</td>
 					</tr>
 					<tr>
 						<th><label><?php _e('背景不透明度', 'argon');?></label></th>
 						<td>
-							<input type="number" name="argon_page_background_opacity" min="0" max="1" step="0.01" value="<?php echo (get_option('argon_page_background_opacity') == '' ? '1' : get_option('argon_page_background_opacity')); ?>"/>
+							<input type="number" name="argon_page_background_opacity" min="0" max="1" step="0.01" value="<?php echo (mrcxy_get_theme_option('page_background_opacity') == '' ? '1' : mrcxy_get_theme_option('page_background_opacity')); ?>"/>
 							<p class="description"><?php _e('0 ~ 1 的小数，越小透明度越高，默认为 1 不透明', 'argon');?></p>
 						</td>
 					</tr>
@@ -518,35 +493,35 @@ function themeoptions_page(){
 					<tr>
 						<th><label><?php _e('左侧栏标题', 'argon');?></label></th>
 						<td>
-							<input type="text" class="regular-text" name="argon_sidebar_banner_title" value="<?php echo get_option('argon_sidebar_banner_title'); ?>"/>
+							<input type="text" class="regular-text" name="argon_sidebar_banner_title" value="<?php echo mrcxy_get_theme_option('sidebar_banner_title'); ?>"/>
 							<p class="description"><?php _e('留空则显示博客名称', 'argon');?></p>
 						</td>
 					</tr>
 					<tr>
 						<th><label><?php _e('左侧栏子标题（格言）', 'argon');?></label></th>
 						<td>
-							<input type="text" class="regular-text" name="argon_sidebar_banner_subtitle" value="<?php echo get_option('argon_sidebar_banner_subtitle'); ?>"/>
+							<input type="text" class="regular-text" name="argon_sidebar_banner_subtitle" value="<?php echo mrcxy_get_theme_option('sidebar_banner_subtitle'); ?>"/>
 							<p class="description"><?php _e('留空则不显示', 'argon');?><br/><?php _e('输入', 'argon');?> <code>--hitokoto--</code> <?php _e('调用一言 API', 'argon');?></p>
 						</td>
 					</tr>
 					<tr>
 						<th><label><?php _e('左侧栏作者名称', 'argon');?></label></th>
 						<td>
-							<input type="text" class="regular-text" name="argon_sidebar_auther_name" value="<?php echo get_option('argon_sidebar_auther_name'); ?>"/>
+							<input type="text" class="regular-text" name="argon_sidebar_auther_name" value="<?php echo mrcxy_get_theme_option('sidebar_auther_name'); ?>"/>
 							<p class="description"><?php _e('留空则显示博客名', 'argon');?></p>
 						</td>
 					</tr>
 					<tr>
 						<th><label><?php _e('左侧栏作者头像地址', 'argon');?></label></th>
 						<td>
-							<input type="text" class="regular-text" name="argon_sidebar_auther_image" value="<?php echo get_option('argon_sidebar_auther_image'); ?>"/>
+							<input type="text" class="regular-text" name="argon_sidebar_auther_image" value="<?php echo mrcxy_get_theme_option('sidebar_auther_image'); ?>"/>
 							<p class="description"><?php _e('需带上 http(s) 开头', 'argon');?></p>
 						</td>
 					</tr>
 					<tr>
 						<th><label><?php _e('左侧栏作者简介', 'argon');?></label></th>
 						<td>
-							<input type="text" class="regular-text" name="argon_sidebar_author_description" value="<?php echo get_option('argon_sidebar_author_description'); ?>"/>
+							<input type="text" class="regular-text" name="argon_sidebar_author_description" value="<?php echo mrcxy_get_theme_option('sidebar_author_description'); ?>"/>
 							<p class="description"><?php _e('留空则不显示', 'argon');?></p>
 						</td>
 					</tr>
@@ -554,7 +529,7 @@ function themeoptions_page(){
 					<tr>
 						<th><label><?php _e('公告内容', 'argon');?></label></th>
 						<td>
-							<textarea type="text" rows="5" cols="50" name="argon_sidebar_announcement"><?php echo htmlspecialchars(get_option('argon_sidebar_announcement')); ?></textarea>
+							<textarea type="text" rows="5" cols="50" name="argon_sidebar_announcement"><?php echo htmlspecialchars(mrcxy_get_theme_option('sidebar_announcement')); ?></textarea>
 							<p class="description"><?php _e('显示在左侧栏顶部，留空则不显示，支持 HTML 标签', 'argon');?></p>
 						</td>
 					</tr>
@@ -564,7 +539,7 @@ function themeoptions_page(){
 						<th><label><?php _e('显示设置按钮', 'argon');?></label></th>
 						<td>
 							<select name="argon_fab_show_settings_button">
-							<?php $argon_fab_show_settings_button = get_option('argon_fab_show_settings_button'); ?>
+							<?php $argon_fab_show_settings_button = mrcxy_get_theme_option('fab_show_settings_button'); ?>
 								<option value="true" <?php if ($argon_fab_show_settings_button=='true'){echo 'selected';} ?>><?php _e('显示', 'argon');?></option>
 								<option value="false" <?php if ($argon_fab_show_settings_button=='false'){echo 'selected';} ?>><?php _e('不显示', 'argon');?></option>
 							</select>
@@ -575,7 +550,7 @@ function themeoptions_page(){
 						<th><label><?php _e('显示夜间模式切换按钮', 'argon');?></label></th>
 						<td>
 							<select name="argon_fab_show_darkmode_button">
-							<?php $argon_fab_show_darkmode_button = get_option('argon_fab_show_darkmode_button'); ?>
+							<?php $argon_fab_show_darkmode_button = mrcxy_get_theme_option('fab_show_darkmode_button'); ?>
 								<option value="false" <?php if ($argon_fab_show_darkmode_button=='false'){echo 'selected';} ?>><?php _e('不显示', 'argon');?></option>
 								<option value="true" <?php if ($argon_fab_show_darkmode_button=='true'){echo 'selected';} ?>><?php _e('显示', 'argon');?></option>
 							</select>
@@ -586,7 +561,7 @@ function themeoptions_page(){
 						<th><label><?php _e('显示跳转到评论按钮', 'argon');?></label></th>
 						<td>
 							<select name="argon_fab_show_gotocomment_button">
-							<?php $argon_fab_show_gotocomment_button = get_option('argon_fab_show_gotocomment_button'); ?>
+							<?php $argon_fab_show_gotocomment_button = mrcxy_get_theme_option('fab_show_gotocomment_button'); ?>
 								<option value="false" <?php if ($argon_fab_show_gotocomment_button=='false'){echo 'selected';} ?>><?php _e('不显示', 'argon');?></option>
 								<option value="true" <?php if ($argon_fab_show_gotocomment_button=='true'){echo 'selected';} ?>><?php _e('显示', 'argon');?></option>
 							</select>
@@ -597,14 +572,14 @@ function themeoptions_page(){
 					<tr>
 						<th><label><?php _e('网站描述 (Description Meta 标签)', 'argon');?></label></th>
 						<td>
-							<textarea type="text" rows="5" cols="100" name="argon_seo_description"><?php echo htmlspecialchars(get_option('argon_seo_description')); ?></textarea>
+							<textarea type="text" rows="5" cols="100" name="argon_seo_description"><?php echo htmlspecialchars(mrcxy_get_theme_option('seo_description')); ?></textarea>
 							<p class="description"><?php _e('设置针对搜索引擎的 Description Meta 标签内容。', 'argon');?><br/><?php _e('在文章中，Argon 会自动根据文章内容生成描述。在其他页面中，Argon 将使用这里设置的内容。如不填，Argon 将不会在其他页面输出 Description Meta 标签。', 'argon');?></p>
 						</td>
 					</tr>
 					<tr>
 						<th><label><?php _e('搜索引擎关键词（Keywords Meta 标签）', 'argon');?></label></th>
 						<td>
-							<input type="text" class="regular-text" name="argon_seo_keywords" value="<?php echo get_option('argon_seo_keywords'); ?>"/>
+							<input type="text" class="regular-text" name="argon_seo_keywords" value="<?php echo mrcxy_get_theme_option('seo_keywords'); ?>"/>
 							<p class="description"><?php _e('设置针对搜索引擎使用的关键词（Keywords Meta 标签内容）。用英文逗号隔开。不设置则不输出该 Meta 标签。', 'argon');?></p>
 						</td>
 					</tr>
@@ -645,7 +620,7 @@ function themeoptions_page(){
 							}
 						</style>
 						<td>
-							<input type="text" class="regular-text" name="argon_article_meta" value="<?php echo get_option('argon_article_meta', 'time|views|comments|categories'); ?>" style="display: none;"/>
+							<input type="text" class="regular-text" name="argon_article_meta" value="<?php echo mrcxy_get_theme_option('article_meta', 'time|views|comments|categories'); ?>" style="display: none;"/>
 							<?php _e('拖动来自定义文章 Meta 信息的显示和顺序', 'argon');?>
 							<div class="article-meta-container">
 								<?php _e('显示', 'argon');?>
@@ -694,7 +669,7 @@ function themeoptions_page(){
 						<th><label><?php _e('显示字数和预计阅读时间', 'argon');?></label></th>
 						<td>
 							<select name="argon_show_readingtime">
-								<?php $argon_show_readingtime = get_option('argon_show_readingtime'); ?>
+								<?php $argon_show_readingtime = mrcxy_get_theme_option('show_readingtime'); ?>
 								<option value="true" <?php if ($argon_show_readingtime=='true'){echo 'selected';} ?>><?php _e('显示', 'argon');?></option>
 								<option value="false" <?php if ($argon_show_readingtime=='false'){echo 'selected';} ?>><?php _e('不显示', 'argon');?></option>
 							</select>
@@ -703,7 +678,7 @@ function themeoptions_page(){
 					<tr>
 						<th><label><?php _e('每分钟阅读字数（中文）', 'argon');?></label></th>
 						<td>
-							<input type="number" name="argon_reading_speed" min="1" max="5000"  value="<?php echo (get_option('argon_reading_speed') == '' ? '300' : get_option('argon_reading_speed')); ?>"/>
+							<input type="number" name="argon_reading_speed" min="1" max="5000"  value="<?php echo (mrcxy_get_theme_option('reading_speed') == '' ? '300' : mrcxy_get_theme_option('reading_speed')); ?>"/>
 							<?php _e('字/分钟', 'argon');?>
 							<p class="description"></p>
 						</td>
@@ -711,14 +686,14 @@ function themeoptions_page(){
 					<tr>
 						<th><label><?php _e('每分钟阅读单词数（英文）', 'argon');?></label></th>
 						<td>
-							<input type="number" name="argon_reading_speed_en" min="1" max="5000"  value="<?php echo (get_option('argon_reading_speed_en') == '' ? '160' : get_option('argon_reading_speed_en')); ?>"/>
+							<input type="number" name="argon_reading_speed_en" min="1" max="5000"  value="<?php echo (mrcxy_get_theme_option('reading_speed_en') == '' ? '160' : mrcxy_get_theme_option('reading_speed_en')); ?>"/>
 							<?php _e('单词/分钟', 'argon');?>
 						</td>
 					</tr>
 					<tr>
 						<th><label><?php _e('每分钟阅读代码行数', 'argon');?></label></th>
 						<td>
-							<input type="number" name="argon_reading_speed_code" min="1" max="5000"  value="<?php echo (get_option('argon_reading_speed_code') == '' ? '20' : get_option('argon_reading_speed_code')); ?>"/>
+							<input type="number" name="argon_reading_speed_code" min="1" max="5000"  value="<?php echo (mrcxy_get_theme_option('reading_speed_code') == '' ? '20' : mrcxy_get_theme_option('reading_speed_code')); ?>"/>
 							<?php _e('行/分钟', 'argon');?>
 							<p class="description"><?php _e('预计阅读时间由每分钟阅读字数计算', 'argon');?></p>
 						</td>
@@ -728,7 +703,7 @@ function themeoptions_page(){
 						<th><label><?php _e('文章头图的位置', 'argon');?></label></th>
 						<td>
 							<select name="argon_show_thumbnail_in_banner_in_content_page">
-								<?php $argon_show_thumbnail_in_banner_in_content_page = get_option('argon_show_thumbnail_in_banner_in_content_page'); ?>
+								<?php $argon_show_thumbnail_in_banner_in_content_page = mrcxy_get_theme_option('show_thumbnail_in_banner_in_content_page'); ?>
 								<option value="false" <?php if ($argon_show_thumbnail_in_banner_in_content_page=='false'){echo 'selected';} ?>><?php _e('文章卡片顶端', 'argon');?></option>
 								<option value="true" <?php if ($argon_show_thumbnail_in_banner_in_content_page=='true'){echo 'selected';} ?>><?php _e('Banner (顶部背景)', 'argon');?></option>
 							</select>
@@ -739,7 +714,7 @@ function themeoptions_page(){
 						<th><label><?php _e('默认使用文章中第一张图作为头图', 'argon');?></label></th>
 						<td>
 							<select name="argon_first_image_as_thumbnail_by_default">
-								<?php $argon_first_image_as_thumbnail_by_default = get_option('argon_first_image_as_thumbnail_by_default'); ?>
+								<?php $argon_first_image_as_thumbnail_by_default = mrcxy_get_theme_option('first_image_as_thumbnail_by_default'); ?>
 								<option value="false" <?php if ($argon_first_image_as_thumbnail_by_default=='false'){echo 'selected';} ?>><?php _e('禁用', 'argon');?></option>
 								<option value="true" <?php if ($argon_first_image_as_thumbnail_by_default=='true'){echo 'selected';} ?>><?php _e('启用', 'argon');?></option>
 							</select>
@@ -750,7 +725,7 @@ function themeoptions_page(){
 					<tr>
 						<th><label><?php _e('脚注列表标题', 'argon');?></label></th>
 						<td>
-							<input type="text" class="regular-text" name="argon_reference_list_title" value="<?php echo (get_option('argon_reference_list_title') == "" ? __('参考', 'argon') : get_option('argon_reference_list_title')); ?>"/>
+							<input type="text" class="regular-text" name="argon_reference_list_title" value="<?php echo (mrcxy_get_theme_option('reference_list_title') == "" ? __('参考', 'argon') : mrcxy_get_theme_option('reference_list_title')); ?>"/>
 							<p class="description"><?php _e('脚注列表显示在文末，在文章中有脚注的时候会显示。<br/>使用 <code>ref</code> 短代码可以在文中插入脚注。', 'argon');?></p>
 						</td>
 					</tr>
@@ -759,7 +734,7 @@ function themeoptions_page(){
 						<th><label><?php _e('显示文章分享按钮', 'argon');?></label></th>
 						<td>
 							<select name="argon_show_sharebtn">
-								<?php $argon_show_sharebtn = get_option('argon_show_sharebtn'); ?>
+								<?php $argon_show_sharebtn = mrcxy_get_theme_option('show_sharebtn'); ?>
 								<option value="true" <?php if ($argon_show_sharebtn=='true'){echo 'selected';} ?>><?php _e('显示全部社交媒体', 'argon');?></option>
 								<option value="domestic" <?php if ($argon_show_sharebtn=='domestic'){echo 'selected';} ?>><?php _e('显示国内社交媒体', 'argon');?></option>
 								<option value="abroad" <?php if ($argon_show_sharebtn=='abroad'){echo 'selected';} ?>><?php _e('显示国外社交媒体', 'argon');?></option>
@@ -773,7 +748,7 @@ function themeoptions_page(){
 						<th><label><?php _e('在目录中显示序号', 'argon');?></label></th>
 						<td>
 							<select name="argon_show_headindex_number">
-								<?php $argon_show_headindex_number = get_option('argon_show_headindex_number'); ?>
+								<?php $argon_show_headindex_number = mrcxy_get_theme_option('show_headindex_number'); ?>
 								<option value="false" <?php if ($argon_show_headindex_number=='false'){echo 'selected';} ?>><?php _e('不显示', 'argon');?></option>
 								<option value="true" <?php if ($argon_show_headindex_number=='true'){echo 'selected';} ?>><?php _e('显示', 'argon');?></option>
 							</select>
@@ -784,7 +759,7 @@ function themeoptions_page(){
 					<tr>
 						<th><label><?php _e('赞赏二维码图片链接', 'argon');?></label></th>
 						<td>
-							<input type="text" class="regular-text" name="argon_donate_qrcode_url" value="<?php echo get_option('argon_donate_qrcode_url'); ?>"/>
+							<input type="text" class="regular-text" name="argon_donate_qrcode_url" value="<?php echo mrcxy_get_theme_option('donate_qrcode_url'); ?>"/>
 							<p class="description"><?php _e('赞赏二维码图片链接，填写后会在文章最后显示赞赏按钮，留空则不显示赞赏按钮', 'argon');?></p>
 						</td>
 					</tr>
@@ -792,7 +767,7 @@ function themeoptions_page(){
 					<tr>
 						<th><label><?php _e('文末附加内容', 'argon');?></label></th>
 						<td>
-							<textarea type="text" rows="5" cols="100" name="argon_additional_content_after_post"><?php echo htmlspecialchars(get_option('argon_additional_content_after_post')); ?></textarea>
+							<textarea type="text" rows="5" cols="100" name="argon_additional_content_after_post"><?php echo htmlspecialchars(mrcxy_get_theme_option('additional_content_after_post')); ?></textarea>
 							<p class="description"><?php _e('将会显示在每篇文章末尾，支持 HTML 标签，留空则不显示。', 'argon');?><br/><?php _e('使用 <code>%url%</code> 来代替当前页面 URL，<code>%link%</code> 来代替当前页面链接，<code>%title%</code> 来代替当前文章标题，<code>%author%</code> 来代替当前文章作者。', 'argon');?></p>
 						</td>
 					</tr>
@@ -801,7 +776,7 @@ function themeoptions_page(){
 						<th><label><?php _e('相似文章推荐', 'argon');?></label></th>
 						<td>
 							<select name="argon_related_post">
-								<?php $argon_related_post = get_option('argon_related_post'); ?>
+								<?php $argon_related_post = mrcxy_get_theme_option('related_post'); ?>
 								<option value="disabled" <?php if ($argon_related_post=='disabled'){echo 'selected';} ?>><?php _e('关闭', 'argon');?></option>
 								<option value="category" <?php if ($argon_related_post=='category'){echo 'selected';} ?>><?php _e('根据分类推荐', 'argon');?></option>
 								<option value="tag" <?php if ($argon_related_post=='tag'){echo 'selected';} ?>><?php _e('根据标签推荐', 'argon');?></option>
@@ -813,7 +788,7 @@ function themeoptions_page(){
 						<th><label><?php _e('排序依据', 'argon');?></label></th>
 						<td>
 							<select name="argon_related_post_sort_orderby">
-								<?php $argon_related_post_sort_orderby = get_option('argon_related_post_sort_orderby'); ?>
+								<?php $argon_related_post_sort_orderby = mrcxy_get_theme_option('related_post_sort_orderby'); ?>
 								<option value="date" <?php if ($argon_related_post_sort_orderby=='date'){echo 'selected';} ?>><?php _e('发布时间', 'argon');?></option>
 								<option value="modified" <?php if ($argon_related_post_sort_orderby=='modified'){echo 'selected';} ?>><?php _e('修改时间', 'argon');?></option>
 								<option value="meta_value_num" <?php if ($argon_related_post_sort_orderby=='meta_value_num'){echo 'selected';} ?>><?php _e('阅读量', 'argon');?></option>
@@ -828,7 +803,7 @@ function themeoptions_page(){
 						<th><label><?php _e('顺序', 'argon');?></label></th>
 						<td>
 							<select name="argon_related_post_sort_order">
-								<?php $argon_related_post_sort_order = get_option('argon_related_post_sort_order'); ?>
+								<?php $argon_related_post_sort_order = mrcxy_get_theme_option('related_post_sort_order'); ?>
 								<option value="DESC" <?php if ($argon_related_post_sort_order=='DESC'){echo 'selected';} ?>><?php _e('倒序', 'argon');?></option>
 								<option value="ASC" <?php if ($argon_related_post_sort_order=='ASC'){echo 'selected';} ?>><?php _e('正序', 'argon');?></option>
 							<p class="description"></p>
@@ -837,7 +812,7 @@ function themeoptions_page(){
 					<tr>
 						<th><label><?php _e('推荐文章数', 'argon');?></label></th>
 						<td>
-							<input type="number" name="argon_related_post_limit" min="1" max="100" value="<?php echo get_option('argon_related_post_limit' , '10'); ?>"/>
+							<input type="number" name="argon_related_post_limit" min="1" max="100" value="<?php echo mrcxy_get_theme_option('related_post_limit', '10'); ?>"/>
 							<p class="description"><?php _e('最多推荐多少篇文章', 'argon');?></p>
 						</td>
 					</tr>
@@ -846,7 +821,7 @@ function themeoptions_page(){
 						<th><label><?php _e('文章内标题样式', 'argon');?></label></th>
 						<td>
 							<select name="argon_article_header_style">
-								<?php $argon_article_header_style = get_option('argon_article_header_style'); ?>
+								<?php $argon_article_header_style = mrcxy_get_theme_option('article_header_style'); ?>
 								<option value="article-header-style-default" <?php if ($argon_article_header_style=='article-header-style-default'){echo 'selected';} ?>><?php _e('默认样式', 'argon');?></option>
 								<option value="article-header-style-1" <?php if ($argon_article_header_style=='article-header-style-1'){echo 'selected';} ?>><?php _e('样式 1', 'argon');?></option>
 								<option value="article-header-style-2" <?php if ($argon_article_header_style=='article-header-style-2'){echo 'selected';} ?>><?php _e('样式 2', 'argon');?></option>
@@ -896,21 +871,21 @@ function themeoptions_page(){
 						<td>
 							<?php _e('当一篇文章的', 'argon');?>
 							<select name="argon_outdated_info_time_type">
-								<?php $argon_outdated_info_time_type = get_option('argon_outdated_info_time_type'); ?>
+								<?php $argon_outdated_info_time_type = mrcxy_get_theme_option('outdated_info_time_type'); ?>
 								<option value="modifiedtime" <?php if ($argon_outdated_info_time_type=='modifiedtime'){echo 'selected';} ?>><?php _e('最后修改时间', 'argon');?></option>
 								<option value="createdtime" <?php if ($argon_outdated_info_time_type=='createdtime'){echo 'selected';} ?>><?php _e('发布时间', 'argon');?></option>
 							</select>
 							<?php _e('距离现在超过', 'argon');?>
-							<input type="number" name="argon_outdated_info_days" min="-1" max="99999"  value="<?php echo (get_option('argon_outdated_info_days') == '' ? '-1' : get_option('argon_outdated_info_days')); ?>"/>
+							<input type="number" name="argon_outdated_info_days" min="-1" max="99999"  value="<?php echo (mrcxy_get_theme_option('outdated_info_days') == '' ? '-1' : mrcxy_get_theme_option('outdated_info_days')); ?>"/>
 							<?php _e('天时，用', 'argon');?>
 							<select name="argon_outdated_info_tip_type">
-								<?php $argon_outdated_info_tip_type = get_option('argon_outdated_info_tip_type'); ?>
+								<?php $argon_outdated_info_tip_type = mrcxy_get_theme_option('outdated_info_tip_type'); ?>
 								<option value="inpost" <?php if ($argon_outdated_info_tip_type=='inpost'){echo 'selected';} ?>><?php _e('在文章顶部显示信息条', 'argon');?></option>
 								<option value="toast" <?php if ($argon_outdated_info_tip_type=='toast'){echo 'selected';} ?>><?php _e('在页面右上角弹出提示条', 'argon');?></option>
 							</select>
 							<?php _e('的方式提示', 'argon');?>
 							<br/>
-							<textarea type="text" name="argon_outdated_info_tip_content" rows="3" cols="100" style="margin-top: 15px;"><?php echo get_option('argon_outdated_info_tip_content') == '' ? __('本文最后更新于 %date_delta% 天前，其中的信息可能已经有所发展或是发生改变。', 'argpm') : get_option('argon_outdated_info_tip_content'); ?></textarea>
+							<textarea type="text" name="argon_outdated_info_tip_content" rows="3" cols="100" style="margin-top: 15px;"><?php echo mrcxy_get_theme_option('outdated_info_tip_content') == '' ? __('本文最后更新于 %date_delta% 天前，其中的信息可能已经有所发展或是发生改变。', 'argpm') : mrcxy_get_theme_option('outdated_info_tip_content'); ?></textarea>
 							<p class="description"><?php _e('天数为 -1 表示永不提示。', 'argon');?><br/><code>%date_delta%</code> <?php _e('表示文章发布/修改时间与当前时间的差距，', 'argon');?><code>%post_date_delta%</code> <?php _e('表示文章发布时间与当前时间的差距，', 'argon');?><code>%modify_date_delta%</code> <?php _e('表示文章修改时间与当前时间的差距（单位: 天）。', 'argon');?></p>
 						</td>
 					</tr>
@@ -926,7 +901,7 @@ function themeoptions_page(){
 						<th><label><?php _e('在时间轴上显示月份', 'argon');?></label></th>
 						<td>
 							<select name="argon_archives_timeline_show_month">
-								<?php $argon_archives_timeline_show_month = get_option('argon_archives_timeline_show_month'); ?>
+								<?php $argon_archives_timeline_show_month = mrcxy_get_theme_option('archives_timeline_show_month'); ?>
 								<option value="true" <?php if ($argon_archives_timeline_show_month=='true'){echo 'selected';} ?>><?php _e('显示', 'argon');?></option>
 								<option value="false" <?php if ($argon_archives_timeline_show_month=='false'){echo 'selected';} ?>><?php _e('不显示', 'argon');?></option>
 							</select>
@@ -937,7 +912,7 @@ function themeoptions_page(){
 					<tr>
 						<th><label><?php _e('归档页面链接', 'argon');?></label></th>
 						<td>
-							<input type="text" class="regular-text" name="argon_archives_timeline_url" value="<?php echo get_option('argon_archives_timeline_url'); ?>"/>
+							<input type="text" class="regular-text" name="argon_archives_timeline_url" value="<?php echo mrcxy_get_theme_option('archives_timeline_url'); ?>"/>
 							<p class="description"><?php _e('归档页面的 URL。点击左侧栏 "博客概览" 中的 "博文总数" 一栏时可跳转到该地址。', 'argon');?></p>
 						</td>
 					</tr>
@@ -945,7 +920,7 @@ function themeoptions_page(){
 					<tr>
 						<th><label><?php _e('页脚内容', 'argon');?></label></th>
 						<td>
-							<textarea type="text" rows="15" cols="100" name="argon_footer_html"><?php echo htmlspecialchars(get_option('argon_footer_html')); ?></textarea>
+							<textarea type="text" rows="15" cols="100" name="argon_footer_html"><?php echo htmlspecialchars(mrcxy_get_theme_option('footer_html')); ?></textarea>
 							<p class="description"><?php _e('HTML , 支持 script 等标签', 'argon');?></p>
 						</td>
 					</tr>
@@ -954,7 +929,7 @@ function themeoptions_page(){
 						<th><label><?php _e('启用 Highlight.js 代码高亮', 'argon');?></label></th>
 						<td>
 							<select name="argon_enable_code_highlight">
-								<?php $argon_enable_code_highlight = get_option('argon_enable_code_highlight'); ?>
+								<?php $argon_enable_code_highlight = mrcxy_get_theme_option('enable_code_highlight'); ?>
 								<option value="false" <?php if ($argon_enable_code_highlight=='false'){echo 'selected';} ?>><?php _e('不启用', 'argon');?></option>
 								<option value="true" <?php if ($argon_enable_code_highlight=='true'){echo 'selected';} ?>><?php _e('启用', 'argon');?></option>
 							</select>
@@ -967,7 +942,7 @@ function themeoptions_page(){
 							<select name="argon_code_theme">
 								<?php
 								$argon_code_themes_list = array("a11y-dark", "a11y-light", "agate", "an-old-hope", "androidstudio", "arduino-light", "arta", "ascetic", "atelier-cave-dark", "atelier-cave-light", "atelier-dune-dark", "atelier-dune-light", "atelier-estuary-dark", "atelier-estuary-light", "atelier-forest-dark", "atelier-forest-light", "atelier-heath-dark", "atelier-heath-light", "atelier-lakeside-dark", "atelier-lakeside-light", "atelier-plateau-dark", "atelier-plateau-light", "atelier-savanna-dark", "atelier-savanna-light", "atelier-seaside-dark", "atelier-seaside-light", "atelier-sulphurpool-dark", "atelier-sulphurpool-light", "atom-one-dark-reasonable", "atom-one-dark", "atom-one-light", "brown-paper", "codepen-embed", "color-brewer", "darcula", "dark", "darkula", "default", "devibeans", "docco", "dracula", "far", "felipec", "foundation", "github-dark-dimmed", "github-dark", "github-gist", "github", "gml", "googlecode", "gradient-dark", "gradient-light", "grayscale", "gruvbox-dark", "gruvbox-light", "hopscotch", "hybrid", "idea", "intellij-light", "ir-black", "isbl-editor-dark", "isbl-editor-light", "kimbie-dark", "kimbie-light", "kimbie.dark", "kimbie.light", "lightfair", "lioshi", "magula", "mono-blue", "monokai-sublime", "monokai", "night-owl", "nnfx-dark", "nnfx-light", "nnfx", "nord", "obsidian", "ocean", "onedark", "paraiso-dark", "paraiso-light", "pojoaque", "pojoaque.jpg", "purebasic", "qtcreator-dark", "qtcreator-light", "railscasts", "rainbow", "routeros", "school-book", "shades-of-purple", "solarized-dark", "solarized-light", "srcery", "stackoverflow-dark", "stackoverflow-light", "sunburst", "tokyo-night-dark", "tomorrow-night-blue", "tomorrow-night-bright", "tomorrow-night-eighties", "tomorrow-night", "tomorrow", "vs", "vs2015", "xcode", "xt256", "zenburn", "base16/3024", "base16/apathy", "base16/apprentice", "base16/ashes", "base16/atelier-cave-light", "base16/atelier-cave", "base16/atelier-dune-light", "base16/atelier-dune", "base16/atelier-estuary-light", "base16/atelier-estuary", "base16/atelier-forest-light", "base16/atelier-forest", "base16/atelier-heath-light", "base16/atelier-heath", "base16/atelier-lakeside-light", "base16/atelier-lakeside", "base16/atelier-plateau-light", "base16/atelier-plateau", "base16/atelier-savanna-light", "base16/atelier-savanna", "base16/atelier-seaside-light", "base16/atelier-seaside", "base16/atelier-sulphurpool-light", "base16/atelier-sulphurpool", "base16/atlas", "base16/bespin", "base16/black-metal-bathory", "base16/black-metal-burzum", "base16/black-metal-dark-funeral", "base16/black-metal-gorgoroth", "base16/black-metal-immortal", "base16/black-metal-khold", "base16/black-metal-marduk", "base16/black-metal-mayhem", "base16/black-metal-nile", "base16/black-metal-venom", "base16/black-metal", "base16/brewer", "base16/bright", "base16/brogrammer", "base16/brush-trees-dark", "base16/brush-trees", "base16/chalk", "base16/circus", "base16/classic-dark", "base16/classic-light", "base16/codeschool", "base16/colors", "base16/cupcake", "base16/cupertino", "base16/danqing", "base16/darcula", "base16/dark-violet", "base16/darkmoss", "base16/darktooth", "base16/decaf", "base16/default-dark", "base16/default-light", "base16/dirtysea", "base16/dracula", "base16/edge-dark", "base16/edge-light", "base16/eighties", "base16/embers", "base16/equilibrium-dark", "base16/equilibrium-gray-dark", "base16/equilibrium-gray-light", "base16/equilibrium-light", "base16/espresso", "base16/eva-dim", "base16/eva", "base16/flat", "base16/framer", "base16/fruit-soda", "base16/gigavolt", "base16/github", "base16/google-dark", "base16/google-light", "base16/grayscale-dark", "base16/grayscale-light", "base16/green-screen", "base16/gruvbox-dark-hard", "base16/gruvbox-dark-medium", "base16/gruvbox-dark-pale", "base16/gruvbox-dark-soft", "base16/gruvbox-light-hard", "base16/gruvbox-light-medium", "base16/gruvbox-light-soft", "base16/hardcore", "base16/harmonic16-dark", "base16/harmonic16-light", "base16/heetch-dark", "base16/heetch-light", "base16/helios", "base16/hopscotch", "base16/horizon-dark", "base16/horizon-light", "base16/humanoid-dark", "base16/humanoid-light", "base16/ia-dark", "base16/ia-light", "base16/icy-dark", "base16/ir-black", "base16/isotope", "base16/kimber", "base16/london-tube", "base16/macintosh", "base16/marrakesh", "base16/materia", "base16/material-darker", "base16/material-lighter", "base16/material-palenight", "base16/material-vivid", "base16/material", "base16/mellow-purple", "base16/mexico-light", "base16/mocha", "base16/monokai", "base16/nebula", "base16/nord", "base16/nova", "base16/ocean", "base16/oceanicnext", "base16/one-light", "base16/onedark", "base16/outrun-dark", "base16/papercolor-dark", "base16/papercolor-light", "base16/paraiso", "base16/pasque", "base16/phd", "base16/pico", "base16/pop", "base16/porple", "base16/qualia", "base16/railscasts", "base16/rebecca", "base16/ros-pine-dawn", "base16/ros-pine-moon", "base16/ros-pine", "base16/sagelight", "base16/sandcastle", "base16/seti-ui", "base16/shapeshifter", "base16/silk-dark", "base16/silk-light", "base16/snazzy", "base16/solar-flare-light", "base16/solar-flare", "base16/solarized-dark", "base16/solarized-light", "base16/spacemacs", "base16/summercamp", "base16/summerfruit-dark", "base16/summerfruit-light", "base16/synth-midnight-terminal-dark", "base16/synth-midnight-terminal-light", "base16/tango", "base16/tender", "base16/tomorrow-night", "base16/tomorrow", "base16/twilight", "base16/unikitty-dark", "base16/unikitty-light", "base16/vulcan", "base16/windows-10-light", "base16/windows-10", "base16/windows-95-light", "base16/windows-95", "base16/windows-high-contrast-light", "base16/windows-high-contrast", "base16/windows-nt-light", "base16/windows-nt", "base16/woodland", "base16/xcode-dusk", "base16/zenburn");
-								$argon_code_theme = get_option('argon_code_theme');
+								$argon_code_theme = mrcxy_get_theme_option('code_theme');
 								if ($argon_code_theme == ''){
 									$argon_code_theme = "vs2015";
 								}
@@ -987,7 +962,7 @@ function themeoptions_page(){
 						<th><label><?php _e('默认显示行号', 'argon');?></label></th>
 						<td>
 							<select name="argon_code_highlight_hide_linenumber">
-								<?php $argon_code_highlight_hide_linenumber = get_option('argon_code_highlight_hide_linenumber'); ?>
+								<?php $argon_code_highlight_hide_linenumber = mrcxy_get_theme_option('code_highlight_hide_linenumber'); ?>
 								<option value="false" <?php if ($argon_code_highlight_hide_linenumber=='false'){echo 'selected';} ?>><?php _e('显示', 'argon');?></option>
 								<option value="true" <?php if ($argon_code_highlight_hide_linenumber=='true'){echo 'selected';} ?>><?php _e('不显示', 'argon');?></option>
 							</select>
@@ -997,7 +972,7 @@ function themeoptions_page(){
 						<th><label><?php _e('默认启用自动折行', 'argon');?></label></th>
 						<td>
 							<select name="argon_code_highlight_break_line">
-								<?php $argon_code_highlight_break_line = get_option('argon_code_highlight_break_line'); ?>
+								<?php $argon_code_highlight_break_line = mrcxy_get_theme_option('code_highlight_break_line'); ?>
 								<option value="false" <?php if ($argon_code_highlight_break_line=='false'){echo 'selected';} ?>><?php _e('不启用', 'argon');?></option>
 								<option value="true" <?php if ($argon_code_highlight_break_line=='true'){echo 'selected';} ?>><?php _e('启用', 'argon');?></option>
 							</select>
@@ -1007,7 +982,7 @@ function themeoptions_page(){
 						<th><label><?php _e('行号背景透明', 'argon');?></label></th>
 						<td>
 							<select name="argon_code_highlight_transparent_linenumber">
-								<?php $argon_code_highlight_transparent_linenumber = get_option('argon_code_highlight_transparent_linenumber', 'false'); ?>
+								<?php $argon_code_highlight_transparent_linenumber = mrcxy_get_theme_option('code_highlight_transparent_linenumber', 'false'); ?>
 								<option value="false" <?php if ($argon_code_highlight_transparent_linenumber=='false'){echo 'selected';} ?>><?php _e('不透明', 'argon');?></option>
 								<option value="true" <?php if ($argon_code_highlight_transparent_linenumber=='true'){echo 'selected';} ?>><?php _e('透明', 'argon');?></option>
 							</select>
@@ -1025,7 +1000,7 @@ function themeoptions_page(){
 						<td>
 							<table class="form-table form-table-dense form-table-mathrender">
 								<tbody>
-									<?php $argon_math_render = (get_option('argon_math_render') == '' ? 'none' : get_option('argon_math_render')); ?>
+									<?php $argon_math_render = (mrcxy_get_theme_option('math_render') == '' ? 'none' : mrcxy_get_theme_option('math_render')); ?>
 									<tr>
 										<th>
 											<label>
@@ -1041,7 +1016,7 @@ function themeoptions_page(){
 												Mathjax 3
 												<div>
 													Mathjax 3 CDN <?php _e('地址', 'argon');?>:
-													<input type="text" class="regular-text" name="argon_mathjax_cdn_url" value="<?php echo get_option('argon_mathjax_cdn_url') == '' ? '//cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js' : get_option('argon_mathjax_cdn_url'); ?>"/>
+													<input type="text" class="regular-text" name="argon_mathjax_cdn_url" value="<?php echo mrcxy_get_theme_option('mathjax_cdn_url') == '' ? '//cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js' : mrcxy_get_theme_option('mathjax_cdn_url'); ?>"/>
 													<p class="description">Mathjax 3.0+<?php _e('，默认为', 'argon');?> <code>//cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js</code></p>
 												</div>
 											</label>
@@ -1054,7 +1029,7 @@ function themeoptions_page(){
 												Mathjax 2
 												<div>
 													Mathjax 2 CDN <?php _e('地址', 'argon');?>:
-													<input type="text" class="regular-text" name="argon_mathjax_v2_cdn_url" value="<?php echo get_option('argon_mathjax_v2_cdn_url') == '' ? '//cdn.jsdelivr.net/npm/mathjax@2.7.5/MathJax.js?config=TeX-AMS_HTML' : get_option('argon_mathjax_v2_cdn_url'); ?>"/>
+													<input type="text" class="regular-text" name="argon_mathjax_v2_cdn_url" value="<?php echo mrcxy_get_theme_option('mathjax_v2_cdn_url') == '' ? '//cdn.jsdelivr.net/npm/mathjax@2.7.5/MathJax.js?config=TeX-AMS_HTML' : mrcxy_get_theme_option('mathjax_v2_cdn_url'); ?>"/>
 													<p class="description">Mathjax 2.0+<?php _e('，默认为', 'argon');?> <code>//cdn.jsdelivr.net/npm/mathjax@2.7.5/MathJax.js?config=TeX-AMS_HTML</code></p>
 												</div>
 											</label>
@@ -1067,7 +1042,7 @@ function themeoptions_page(){
 												Katex
 												<div>
 													Katex CDN <?php _e('地址', 'argon');?>:
-													<input type="text" class="regular-text" name="argon_katex_cdn_url" value="<?php echo get_option('argon_katex_cdn_url') == '' ? '//cdn.jsdelivr.net/npm/katex@0.11.1/dist/' : get_option('argon_katex_cdn_url'); ?>"/>
+													<input type="text" class="regular-text" name="argon_katex_cdn_url" value="<?php echo mrcxy_get_theme_option('katex_cdn_url') == '' ? '//cdn.jsdelivr.net/npm/katex@0.11.1/dist/' : mrcxy_get_theme_option('katex_cdn_url'); ?>"/>
 													<p class="description"><?php _e('Argon 会同时引用', 'argon');?> <code>katex.min.css</code> <?php _e('和', 'argon');?> <code>katex.min.js</code> <?php _e('两个文件，所以在此填写的是上层的路径，而不是具体的文件。注意路径后要带一个斜杠。', 'argon');?><br/><?php _e('默认为', 'argon');?> <code>//cdn.jsdelivr.net/npm/katex@0.11.1/dist/</code></p>
 												</div>
 											</label>
@@ -1083,7 +1058,7 @@ function themeoptions_page(){
 						<th><label><?php _e('是否启用 Lazyload', 'argon');?></label></th>
 						<td>
 							<select name="argon_enable_lazyload">
-								<?php $argon_enable_lazyload = get_option('argon_enable_lazyload'); ?>
+								<?php $argon_enable_lazyload = mrcxy_get_theme_option('enable_lazyload'); ?>
 								<option value="true" <?php if ($argon_enable_lazyload=='true'){echo 'selected';} ?>><?php _e('启用', 'argon');?></option>
 								<option value="false" <?php if ($argon_enable_lazyload=='false'){echo 'selected';} ?>><?php _e('禁用', 'argon');?></option>
 							</select>
@@ -1093,7 +1068,7 @@ function themeoptions_page(){
 					<tr>
 						<th><label><?php _e('提前加载阈值', 'argon');?></label></th>
 						<td>
-							<input type="number" name="argon_lazyload_threshold" min="0" max="2500"  value="<?php echo (get_option('argon_lazyload_threshold') == '' ? '800' : get_option('argon_lazyload_threshold')); ?>"/>
+							<input type="number" name="argon_lazyload_threshold" min="0" max="2500"  value="<?php echo (mrcxy_get_theme_option('lazyload_threshold') == '' ? '800' : mrcxy_get_theme_option('lazyload_threshold')); ?>"/>
 							<p class="description"><?php _e('图片距离页面底部还有多少距离就开始提前加载', 'argon');?></p>
 						</td>
 					</tr>
@@ -1101,7 +1076,7 @@ function themeoptions_page(){
 						<th><label><?php _e('LazyLoad 图片加载完成过渡', 'argon');?></label></th>
 						<td>
 							<select name="argon_lazyload_effect">
-								<?php $argon_lazyload_effect = get_option('argon_lazyload_effect'); ?>
+								<?php $argon_lazyload_effect = mrcxy_get_theme_option('lazyload_effect'); ?>
 								<option value="fadeIn" <?php if ($argon_lazyload_effect=='fadeIn'){echo 'selected';} ?>>fadeIn</option>
 								<option value="slideDown" <?php if ($argon_lazyload_effect=='slideDown'){echo 'selected';} ?>>slideDown</option>
 								<option value="none" <?php if ($argon_lazyload_effect=='none'){echo 'selected';} ?>><?php _e('不使用过渡', 'argon');?></option>
@@ -1113,7 +1088,7 @@ function themeoptions_page(){
 						<th><label><?php _e('LazyLoad 图片加载动效', 'argon');?></label></th>
 						<td>
 							<select name="argon_lazyload_loading_style">
-								<?php $argon_lazyload_loading_style = get_option('argon_lazyload_loading_style'); ?>
+								<?php $argon_lazyload_loading_style = mrcxy_get_theme_option('lazyload_loading_style'); ?>
 								<option value="1" <?php if ($argon_lazyload_loading_style=='1'){echo 'selected';} ?>><?php _e('加载动画', 'argon');?> 1</option>
 								<option value="2" <?php if ($argon_lazyload_loading_style=='2'){echo 'selected';} ?>><?php _e('加载动画', 'argon');?> 2</option>
 								<option value="3" <?php if ($argon_lazyload_loading_style=='3'){echo 'selected';} ?>><?php _e('加载动画', 'argon');?> 3</option>
@@ -1135,7 +1110,7 @@ function themeoptions_page(){
 						<th><label><?php _e('是否启用图片放大浏览 (Fancybox)', 'argon');?></label></th>
 						<td>
 							<select name="argon_enable_fancybox" onchange="if (this.value == 'true'){setInputValue('argon_enable_zoomify','false');}">
-								<?php $argon_enable_fancybox = get_option('argon_enable_fancybox'); ?>
+								<?php $argon_enable_fancybox = mrcxy_get_theme_option('enable_fancybox'); ?>
 								<option value="true" <?php if ($argon_enable_fancybox=='true'){echo 'selected';} ?>><?php _e('启用', 'argon');?></option>
 								<option value="false" <?php if ($argon_enable_fancybox=='false'){echo 'selected';} ?>><?php _e('禁用', 'argon');?></option>
 							</select>
@@ -1159,7 +1134,7 @@ function themeoptions_page(){
 						<th><label><?php _e('是否启用旧版图片放大浏览 (Zoomify)', 'argon');?></label></th>
 						<td>
 							<select name="argon_enable_zoomify" onchange="if (this.value == 'true'){setInputValue('argon_enable_fancybox','false');}">
-								<?php $argon_enable_zoomify = get_option('argon_enable_zoomify'); ?>
+								<?php $argon_enable_zoomify = mrcxy_get_theme_option('enable_zoomify'); ?>
 								<option value="true" <?php if ($argon_enable_zoomify=='true'){echo 'selected';} ?>><?php _e('启用', 'argon');?></option>
 								<option value="false" <?php if ($argon_enable_zoomify=='false'){echo 'selected';} ?>><?php _e('禁用', 'argon');?></option>
 							</select>
@@ -1169,14 +1144,14 @@ function themeoptions_page(){
 					<tr class="zoomify-old-settings" style="display: none;">
 						<th><label><?php _e('缩放动画长度', 'argon');?></label></th>
 						<td>
-							<input type="number" name="argon_zoomify_duration" min="0" max="10000" value="<?php echo (get_option('argon_zoomify_duration') == '' ? '200' : get_option('argon_zoomify_duration')); ?>"/>	ms
+							<input type="number" name="argon_zoomify_duration" min="0" max="10000" value="<?php echo (mrcxy_get_theme_option('zoomify_duration') == '' ? '200' : mrcxy_get_theme_option('zoomify_duration')); ?>"/>	ms
 							<p class="description"><?php _e('图片被单击后缩放到全屏动画的时间长度', 'argon');?></p>
 						</td>
 					</tr>
 					<tr class="zoomify-old-settings" style="display: none;">
 						<th><label><?php _e('缩放动画曲线', 'argon');?></label></th>
 						<td>
-							<input type="text" class="regular-text" name="argon_zoomify_easing" value="<?php echo (get_option('argon_zoomify_easing') == '' ? 'cubic-bezier(0.4,0,0,1)' : get_option('argon_zoomify_easing')); ?>"/>
+							<input type="text" class="regular-text" name="argon_zoomify_easing" value="<?php echo (mrcxy_get_theme_option('zoomify_easing') == '' ? 'cubic-bezier(0.4,0,0,1)' : mrcxy_get_theme_option('zoomify_easing')); ?>"/>
 							<p class="description">
 								<?php _e('例：', 'argon');?> <code>ease</code> , <code>ease-in-out</code> , <code>ease-out</code> , <code>linear</code> , <code>cubic-bezier(0.4,0,0,1)</code><br/><?php _e('如果你不知道这是什么，参考', 'argon');?><a href="https://www.w3school.com.cn/cssref/pr_animation-timing-function.asp" target="_blank"><?php _e('这里', 'argon');?></a>
 							</p>
@@ -1185,7 +1160,7 @@ function themeoptions_page(){
 					<tr class="zoomify-old-settings" style="display: none;">
 						<th><label><?php _e('图片最大缩放比例', 'argon');?></label></th>
 						<td>
-							<input type="number" name="argon_zoomify_scale" min="0.01" max="1" step="0.01" value="<?php echo (get_option('argon_zoomify_scale') == '' ? '0.9' : get_option('argon_zoomify_scale')); ?>"/>
+							<input type="number" name="argon_zoomify_scale" min="0.01" max="1" step="0.01" value="<?php echo (mrcxy_get_theme_option('zoomify_scale') == '' ? '0.9' : mrcxy_get_theme_option('zoomify_scale')); ?>"/>
 							<p class="description"><?php _e('图片相对于页面的最大缩放比例 (0 ~ 1 的小数)', 'argon');?></p>
 						</td>
 					</tr>
@@ -1194,7 +1169,7 @@ function themeoptions_page(){
 						<th><label><?php _e('启用 Pangu.js (自动在中英文之间添加空格)', 'argon');?></label></th>
 						<td>
 							<select name="argon_enable_pangu">
-								<?php $argon_enable_pangu = get_option('argon_enable_pangu'); ?>
+								<?php $argon_enable_pangu = mrcxy_get_theme_option('enable_pangu'); ?>
 								<option value="false" <?php if ($argon_enable_pangu=='false'){echo 'selected';} ?>><?php _e('禁用', 'argon');?></option>
 								<option value="article" <?php if ($argon_enable_pangu=='article'){echo 'selected';} ?>><?php _e('格式化文章内容', 'argon');?></option>
 								<option value="shuoshuo" <?php if ($argon_enable_pangu=='shuoshuo'){echo 'selected';} ?>><?php _e('格式化说说', 'argon');?></option>
@@ -1225,14 +1200,14 @@ window.pjaxLoaded = function(){
 					<tr>
 						<th><label><?php _e('页头脚本', 'argon');?></label></th>
 						<td>
-							<textarea type="text" rows="15" cols="100" name="argon_custom_html_head"><?php echo htmlspecialchars(get_option('argon_custom_html_head')); ?></textarea>
+							<textarea type="text" rows="15" cols="100" name="argon_custom_html_head"><?php echo htmlspecialchars(mrcxy_get_theme_option('custom_html_head')); ?></textarea>
 							<p class="description"><?php _e('HTML , 支持 script 等标签', 'argon');?><br/><?php _e('插入到 body 之前', 'argon');?></p>
 						</td>
 					</tr>
 					<tr>
 						<th><label><?php _e('页尾脚本', 'argon');?></label></th>
 						<td>
-							<textarea type="text" rows="15" cols="100" name="argon_custom_html_foot"><?php echo htmlspecialchars(get_option('argon_custom_html_foot')); ?></textarea>
+							<textarea type="text" rows="15" cols="100" name="argon_custom_html_foot"><?php echo htmlspecialchars(mrcxy_get_theme_option('custom_html_foot')); ?></textarea>
 							<p class="description"><?php _e('HTML , 支持 script 等标签', 'argon');?><br/><?php _e('插入到 body 之后', 'argon');?></p>
 						</td>
 					</tr>
@@ -1241,7 +1216,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('是否启用平滑滚动', 'argon');?></label></th>
 						<td>
 							<select name="argon_enable_smoothscroll_type">
-								<?php $enable_smoothscroll_type = get_option('argon_enable_smoothscroll_type'); ?>
+								<?php $enable_smoothscroll_type = mrcxy_get_theme_option('enable_smoothscroll_type'); ?>
 								<option value="1" <?php if ($enable_smoothscroll_type=='1'){echo 'selected';} ?>><?php _e('使用平滑滚动方案 1 (平滑) (推荐)', 'argon');?></option>
 								<option value="1_pulse" <?php if ($enable_smoothscroll_type=='1_pulse'){echo 'selected';} ?>><?php _e('使用平滑滚动方案 1 (脉冲式滚动) (仿 Edge) (推荐)', 'argon');?></option>
 								<option value="2" <?php if ($enable_smoothscroll_type=='2'){echo 'selected';} ?>><?php _e('使用平滑滚动方案 2 (较稳)', 'argon');?></option>
@@ -1255,7 +1230,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('是否启用进入文章动画', 'argon');?></label></th>
 						<td>
 							<select name="argon_enable_into_article_animation">
-								<?php $argon_enable_into_article_animation = get_option('argon_enable_into_article_animation'); ?>
+								<?php $argon_enable_into_article_animation = mrcxy_get_theme_option('enable_into_article_animation'); ?>
 								<option value="false" <?php if ($argon_enable_into_article_animation=='false'){echo 'selected';} ?>><?php _e('不启用', 'argon');?></option>
 								<option value="true" <?php if ($argon_enable_into_article_animation=='true'){echo 'selected';} ?>><?php _e('启用', 'argon');?></option>
 							</select>
@@ -1266,7 +1241,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('禁用 Pjax 加载后的页面滚动动画', 'argon');?></label></th>
 						<td>
 							<select name="argon_disable_pjax_animation">
-								<?php $argon_disable_pjax_animation = get_option('argon_disable_pjax_animation'); ?>
+								<?php $argon_disable_pjax_animation = mrcxy_get_theme_option('disable_pjax_animation'); ?>
 								<option value="false" <?php if ($argon_disable_pjax_animation=='false'){echo 'selected';} ?>><?php _e('不禁用', 'argon');?></option>
 								<option value="true" <?php if ($argon_disable_pjax_animation=='true'){echo 'selected';} ?>><?php _e('禁用', 'argon');?></option>
 							</select>
@@ -1279,7 +1254,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('评论分页方式', 'argon');?></label></th>
 						<td>
 							<select name="argon_comment_pagination_type">
-								<?php $argon_comment_pagination_type = get_option('argon_comment_pagination_type'); ?>
+								<?php $argon_comment_pagination_type = mrcxy_get_theme_option('comment_pagination_type'); ?>
 								<option value="feed" <?php if ($argon_comment_pagination_type=='feed'){echo 'selected';} ?>><?php _e('无限加载', 'argon');?></option>
 								<option value="page" <?php if ($argon_comment_pagination_type=='page'){echo 'selected';} ?>><?php _e('页码', 'argon');?></option>
 							</select>
@@ -1318,18 +1293,18 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('评论表情面板', 'argon');?></label></th>
 						<td>
 							<select name="argon_comment_emotion_keyboard">
-								<?php $argon_comment_emotion_keyboard = get_option('argon_comment_emotion_keyboard'); ?>
+								<?php $argon_comment_emotion_keyboard = mrcxy_get_theme_option('comment_emotion_keyboard'); ?>
 								<option value="true" <?php if ($argon_comment_emotion_keyboard=='true'){echo 'selected';} ?>><?php _e('启用', 'argon');?></option>
 								<option value="false" <?php if ($argon_comment_emotion_keyboard=='false'){echo 'selected';} ?>><?php _e('禁用', 'argon');?></option>
 							</select>
-							<p class="description"><?php _e('开启后评论支持插入表情，会在评论输入框下显示表情键盘按钮。', 'argon');?><br/><a href="#" style="color: #6c757d;" target="_blank"><?php _e('如何添加新的表情或修改已有表情列表？', 'argon');?></a></p>
+							<p class="description"><?php _e('开启后评论支持插入表情，会在评论输入框下显示表情键盘按钮。', 'argon');?><br/><a href="https://argon-docs.solstice23.top/#/emotions" target="_blank"><?php _e('如何添加新的表情或修改已有表情列表？', 'argon');?></a></p>
 						</td>
 					</tr>
 					<tr>
 						<th><label><?php _e('是否隐藏 "昵称"、"邮箱"、"网站" 输入框', 'argon');?></label></th>
 						<td>
 							<select name="argon_hide_name_email_site_input">
-								<?php $argon_hide_name_email_site_input = get_option('argon_hide_name_email_site_input'); ?>
+								<?php $argon_hide_name_email_site_input = mrcxy_get_theme_option('hide_name_email_site_input'); ?>
 								<option value="false" <?php if ($argon_hide_name_email_site_input=='false'){echo 'selected';} ?>><?php _e('不隐藏', 'argon');?></option>
 								<option value="true" <?php if ($argon_hide_name_email_site_input=='true'){echo 'selected';} ?>><?php _e('隐藏', 'argon');?></option>
 							</select>
@@ -1340,7 +1315,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('评论是否需要验证码', 'argon');?></label></th>
 						<td>
 							<select name="argon_comment_need_captcha">
-								<?php $argon_comment_need_captcha = get_option('argon_comment_need_captcha'); ?>
+								<?php $argon_comment_need_captcha = mrcxy_get_theme_option('comment_need_captcha'); ?>
 								<option value="true" <?php if ($argon_comment_need_captcha=='true'){echo 'selected';} ?>><?php _e('需要', 'argon');?></option>
 								<option value="false" <?php if ($argon_comment_need_captcha=='false'){echo 'selected';} ?>><?php _e('不需要', 'argon');?></option>
 							</select>
@@ -1351,7 +1326,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('使用 Ajax 获取评论验证码', 'argon');?></label></th>
 						<td>
 							<select name="argon_get_captcha_by_ajax">
-								<?php $argon_get_captcha_by_ajax = get_option('argon_get_captcha_by_ajax'); ?>
+								<?php $argon_get_captcha_by_ajax = mrcxy_get_theme_option('get_captcha_by_ajax'); ?>
 								<option value="false" <?php if ($argon_get_captcha_by_ajax=='false'){echo 'selected';} ?>><?php _e('禁用', 'argon');?></option>
 								<option value="true" <?php if ($argon_get_captcha_by_ajax=='true'){echo 'selected';} ?>><?php _e('启用', 'argon');?></option>
 							</select>
@@ -1362,7 +1337,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('是否允许在评论中使用 Markdown 语法', 'argon');?></label></th>
 						<td>
 							<select name="argon_comment_allow_markdown">
-								<?php $argon_comment_allow_markdown = get_option('argon_comment_allow_markdown'); ?>
+								<?php $argon_comment_allow_markdown = mrcxy_get_theme_option('comment_allow_markdown'); ?>
 								<option value="true" <?php if ($argon_comment_allow_markdown=='true'){echo 'selected';} ?>><?php _e('允许', 'argon');?></option>
 								<option value="false" <?php if ($argon_comment_allow_markdown=='false'){echo 'selected';} ?>><?php _e('不允许', 'argon');?></option>
 							</select>
@@ -1373,7 +1348,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('是否允许评论者再次编辑评论', 'argon');?></label></th>
 						<td>
 							<select name="argon_comment_allow_editing">
-								<?php $argon_comment_allow_editing = get_option('argon_comment_allow_editing'); ?>
+								<?php $argon_comment_allow_editing = mrcxy_get_theme_option('comment_allow_editing'); ?>
 								<option value="true" <?php if ($argon_comment_allow_editing=='true'){echo 'selected';} ?>><?php _e('允许', 'argon');?></option>
 								<option value="false" <?php if ($argon_comment_allow_editing=='false'){echo 'selected';} ?>><?php _e('不允许', 'argon');?></option>
 							</select>
@@ -1384,7 +1359,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('是否允许评论者使用悄悄话模式', 'argon');?></label></th>
 						<td>
 							<select name="argon_comment_allow_privatemode">
-								<?php $argon_comment_allow_privatemode = get_option('argon_comment_allow_privatemode'); ?>
+								<?php $argon_comment_allow_privatemode = mrcxy_get_theme_option('comment_allow_privatemode'); ?>
 								<option value="false" <?php if ($argon_comment_allow_privatemode=='false'){echo 'selected';} ?>><?php _e('不允许', 'argon');?></option>
 								<option value="true" <?php if ($argon_comment_allow_privatemode=='true'){echo 'selected';} ?>><?php _e('允许', 'argon');?></option>
 							</select>
@@ -1395,13 +1370,13 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('是否允许评论者接收评论回复邮件提醒', 'argon');?></label></th>
 						<td>
 							<select name="argon_comment_allow_mailnotice">
-								<?php $argon_comment_allow_mailnotice = get_option('argon_comment_allow_mailnotice'); ?>
+								<?php $argon_comment_allow_mailnotice = mrcxy_get_theme_option('comment_allow_mailnotice'); ?>
 								<option value="false" <?php if ($argon_comment_allow_mailnotice=='false'){echo 'selected';} ?>><?php _e('不允许', 'argon');?></option>
 								<option value="true" <?php if ($argon_comment_allow_mailnotice=='true'){echo 'selected';} ?>><?php _e('允许', 'argon');?></option>
 							</select>
 							<div style="margin-top: 15px;margin-bottom: 15px;">
 								<label>
-									<?php $argon_comment_mailnotice_checkbox_checked = get_option('argon_comment_mailnotice_checkbox_checked');?>
+									<?php $argon_comment_mailnotice_checkbox_checked = mrcxy_get_theme_option('comment_mailnotice_checkbox_checked');?>
 									<input type="checkbox" name="argon_comment_mailnotice_checkbox_checked" value="true" <?php if ($argon_comment_mailnotice_checkbox_checked=='true'){echo 'checked';}?>/>	<?php _e('评论时默认勾选 "启用邮件通知" 复选框', 'argon');?>
 								</label>
 							</div>
@@ -1412,7 +1387,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('允许评论者使用 QQ 头像', 'argon');?></label></th>
 						<td>
 							<select name="argon_comment_enable_qq_avatar">
-								<?php $argon_comment_enable_qq_avatar = get_option('argon_comment_enable_qq_avatar'); ?>
+								<?php $argon_comment_enable_qq_avatar = mrcxy_get_theme_option('comment_enable_qq_avatar'); ?>
 								<option value="false" <?php if ($argon_comment_enable_qq_avatar=='false'){echo 'selected';} ?>><?php _e('不允许', 'argon');?></option>
 								<option value="true" <?php if ($argon_comment_enable_qq_avatar=='true'){echo 'selected';} ?>><?php _e('允许', 'argon');?></option>
 							</select>
@@ -1424,7 +1399,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('评论头像垂直位置', 'argon');?></label></th>
 						<td>
 							<select name="argon_comment_avatar_vcenter">
-								<?php $argon_comment_avatar_vcenter = get_option('argon_comment_avatar_vcenter'); ?>
+								<?php $argon_comment_avatar_vcenter = mrcxy_get_theme_option('comment_avatar_vcenter'); ?>
 								<option value="false" <?php if ($argon_comment_avatar_vcenter=='false'){echo 'selected';} ?>><?php _e('居上', 'argon');?></option>
 								<option value="true" <?php if ($argon_comment_avatar_vcenter=='true'){echo 'selected';} ?>><?php _e('居中', 'argon');?></option>
 							</select>
@@ -1435,7 +1410,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('谁可以查看评论编辑记录', 'argon');?></label></th>
 						<td>
 							<select name="argon_who_can_visit_comment_edit_history">
-								<?php $argon_who_can_visit_comment_edit_history = get_option('argon_who_can_visit_comment_edit_history'); ?>
+								<?php $argon_who_can_visit_comment_edit_history = mrcxy_get_theme_option('who_can_visit_comment_edit_history'); ?>
 								<option value="admin" <?php if ($argon_who_can_visit_comment_edit_history=='admin'){echo 'selected';} ?>><?php _e('只有博主', 'argon');?></option>
 								<option value="commentsender" <?php if ($argon_who_can_visit_comment_edit_history=='commentsender'){echo 'selected';} ?>><?php _e('评论发送者和博主', 'argon');?></option>
 								<option value="everyone" <?php if ($argon_who_can_visit_comment_edit_history=='everyone'){echo 'selected';} ?>><?php _e('任何人', 'argon');?></option>
@@ -1447,7 +1422,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('开启评论置顶功能', 'argon');?></label></th>
 						<td>
 							<select name="argon_enable_comment_pinning">
-								<?php $argon_enable_comment_pinning = get_option('argon_enable_comment_pinning'); ?>
+								<?php $argon_enable_comment_pinning = mrcxy_get_theme_option('enable_comment_pinning'); ?>
 								<option value="false" <?php if ($argon_enable_comment_pinning=='false'){echo 'selected';} ?>><?php _e('关闭', 'argon');?></option>
 								<option value="true" <?php if ($argon_enable_comment_pinning=='true'){echo 'selected';} ?>><?php _e('开启', 'argon');?></option>
 							</select>
@@ -1458,7 +1433,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('评论点赞', 'argon');?></label></th>
 						<td>
 							<select name="argon_enable_comment_upvote">
-								<?php $argon_enable_comment_upvote = get_option('argon_enable_comment_upvote'); ?>
+								<?php $argon_enable_comment_upvote = mrcxy_get_theme_option('enable_comment_upvote'); ?>
 								<option value="false" <?php if ($argon_enable_comment_upvote=='false'){echo 'selected';} ?>><?php _e('禁用', 'argon');?></option>
 								<option value="true" <?php if ($argon_enable_comment_upvote=='true'){echo 'selected';} ?>><?php _e('启用', 'argon');?></option>
 							</select>
@@ -1469,7 +1444,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('评论者 UA 显示', 'argon');?></label></th>
 						<td>
 							<select name="argon_comment_ua">
-								<?php $argon_comment_ua = get_option('argon_comment_ua'); ?>
+								<?php $argon_comment_ua = mrcxy_get_theme_option('comment_ua'); ?>
 								<option value="hidden" <?php if ($argon_comment_ua=='hidden'){echo 'selected';} ?>><?php _e('不显示', 'argon');?></option>
 								<option value="browser" <?php if ($argon_comment_ua=='browser'){echo 'selected';} ?>><?php _e('浏览器', 'argon');?></option>
 								<option value="browser,version" <?php if ($argon_comment_ua=='browser,version'){echo 'selected';} ?>><?php _e('浏览器+版本号', 'argon');?></option>
@@ -1484,7 +1459,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('在子评论中显示被回复者用户名', 'argon');?></label></th>
 						<td>
 							<select name="argon_show_comment_parent_info">
-								<?php $argon_show_comment_parent_info = get_option('argon_show_comment_parent_info'); ?>
+								<?php $argon_show_comment_parent_info = mrcxy_get_theme_option('show_comment_parent_info'); ?>
 								<option value="true" <?php if ($argon_show_comment_parent_info=='true'){echo 'selected';} ?>><?php _e('显示', 'argon');?></option>
 								<option value="false" <?php if ($argon_show_comment_parent_info=='false'){echo 'selected';} ?>><?php _e('不显示', 'argon');?></option>
 							</select>
@@ -1495,7 +1470,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('折叠过长评论', 'argon');?></label></th>
 						<td>
 							<select name="argon_fold_long_comments">
-								<?php $argon_fold_long_comments = get_option('argon_fold_long_comments'); ?>
+								<?php $argon_fold_long_comments = mrcxy_get_theme_option('fold_long_comments'); ?>
 								<option value="false" <?php if ($argon_fold_long_comments=='false'){echo 'selected';} ?>><?php _e('不折叠', 'argon');?></option>
 								<option value="true" <?php if ($argon_fold_long_comments=='true'){echo 'selected';} ?>><?php _e('折叠', 'argon');?></option>
 							</select>
@@ -1505,7 +1480,7 @@ window.pjaxLoaded = function(){
 					<tr>
 						<th><label>Gravatar CDN</label></th>
 						<td>
-							<input type="text" class="regular-text" name="argon_gravatar_cdn" value="<?php echo get_option('argon_gravatar_cdn' , ''); ?>"/>
+							<input type="text" class="regular-text" name="argon_gravatar_cdn" value="<?php echo mrcxy_get_theme_option('gravatar_cdn', ''); ?>"/>
 							<p class="description"><?php _e('使用 CDN 来加速 Gravatar 在某些地区的访问，填写 CDN 地址，留空则不使用。', 'argon');?><br/><?php _e('在中国速度较快的一些 CDN :', 'argon');?><code onclick="$('input[name=\'argon_gravatar_cdn\']').val(this.innerText);" style="cursor: pointer;">gravatar.pho.ink/avatar/</code> , <code onclick="$('input[name=\'argon_gravatar_cdn\']').val(this.innerText);" style="cursor: pointer;">cdn.v2ex.com/gravatar/</code> , <code onclick="$('input[name=\'argon_gravatar_cdn\']').val(this.innerText);" style="cursor: pointer;">dn-qiniu-avatar.qbox.me/avatar/</code></p>
 						</td>
 					</tr>
@@ -1513,7 +1488,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('评论文字头像', 'argon');?></label></th>
 						<td>
 							<select name="argon_text_gravatar">
-								<?php $argon_text_gravatar = get_option('argon_text_gravatar'); ?>
+								<?php $argon_text_gravatar = mrcxy_get_theme_option('text_gravatar'); ?>
 								<option value="false" <?php if ($argon_text_gravatar=='false'){echo 'selected';} ?>><?php _e('禁用', 'argon');?></option>
 								<option value="true" <?php if ($argon_text_gravatar=='true'){echo 'selected';} ?>><?php _e('启用', 'argon');?></option>
 							</select>
@@ -1526,7 +1501,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('启用过滤器', 'argon');?></label></th>
 						<td>	
 							<select name="argon_enable_search_filters">
-								<?php $argon_enable_search_filters = get_option('argon_enable_search_filters', 'true'); ?>
+								<?php $argon_enable_search_filters = mrcxy_get_theme_option('enable_search_filters', 'true'); ?>
 								<option value="true" <?php if ($argon_enable_search_filters=='true'){echo 'selected';} ?>><?php _e('启用', 'argon');?></option>
 								<option value="false" <?php if ($argon_enable_search_filters=='false'){echo 'selected';} ?>><?php _e('禁用', 'argon');?></option>
 							</select>
@@ -1583,7 +1558,7 @@ window.pjaxLoaded = function(){
 							}
 						</style>
 						<td>
-							<input type="text" class="regular-text" name="argon_search_filters_type" value="<?php echo get_option('argon_search_filters_type', '*post,*page,shuoshuo'); ?>" style="display: none;"/>
+							<input type="text" class="regular-text" name="argon_search_filters_type" value="<?php echo mrcxy_get_theme_option('search_filters_type', '*post,*page,shuoshuo'); ?>" style="display: none;"/>
 							<?php _e('拖动来自定义启用的过滤器，单击来切换默认勾选状态', 'argon');?>
 							<div class="search-filters-container">
 								<?php _e('启用', 'argon');?>
@@ -1647,7 +1622,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('是否启用 Pjax', 'argon');?></label></th>
 						<td>
 							<select name="argon_pjax_disabled">
-								<?php $argon_pjax_disabled = get_option('argon_pjax_disabled'); ?>
+								<?php $argon_pjax_disabled = mrcxy_get_theme_option('pjax_disabled'); ?>
 								<option value="false" <?php if ($argon_pjax_disabled=='false'){echo 'selected';} ?>><?php _e('启用', 'argon');?></option>
 								<option value="true" <?php if ($argon_pjax_disabled=='true'){echo 'selected';} ?>><?php _e('不启用', 'argon');?></option>
 							</select>
@@ -1657,7 +1632,7 @@ window.pjaxLoaded = function(){
 					<tr>
 						<th><label><?php _e('首页隐藏特定 分类/Tag 下的文章', 'argon');?></label></th>
 						<td>
-							<input type="text" class="regular-text" name="argon_hide_categories" value="<?php echo get_option('argon_hide_categories'); ?>"/>
+							<input type="text" class="regular-text" name="argon_hide_categories" value="<?php echo mrcxy_get_theme_option('hide_categories'); ?>"/>
 							<p class="description"><?php _e('输入要隐藏的 分类/Tag 的 ID，用英文逗号分隔，留空则不隐藏', 'argon');?><br/><a onclick="$('#id_of_categories_and_tags').slideDown(500);" style="cursor: pointer;"><?php _e('点此查看', 'argon');?></a><?php _e('所有分类和 Tag 的 ID', 'argon');?>
 								<?php
 									echo "<div id='id_of_categories_and_tags' style='display: none;'><div style='font-size: 22px;margin-bottom: 10px;margin-top: 10px;'>分类</div>";
@@ -1697,7 +1672,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('美化登录界面', 'argon');?></label></th>
 						<td>
 							<select name="argon_enable_login_css">
-								<?php $argon_enable_login_css = get_option('argon_enable_login_css'); ?>
+								<?php $argon_enable_login_css = mrcxy_get_theme_option('enable_login_css'); ?>
 								<option value="false" <?php if ($argon_enable_login_css=='false'){echo 'selected';} ?>><?php _e('不启用', 'argon');?></option>
 								<option value="true" <?php if ($argon_enable_login_css=='true'){echo 'selected';} ?>><?php _e('启用', 'argon');?></option>
 							</select>
@@ -1717,7 +1692,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('博客首页是否显示说说', 'argon');?></label></th>
 						<td>
 							<select name="argon_home_show_shuoshuo">
-								<?php $argon_home_show_shuoshuo = get_option('argon_home_show_shuoshuo'); ?>
+								<?php $argon_home_show_shuoshuo = mrcxy_get_theme_option('home_show_shuoshuo'); ?>
 								<option value="false" <?php if ($argon_home_show_shuoshuo=='false'){echo 'selected';} ?>><?php _e('不显示', 'argon');?></option>
 								<option value="true" <?php if ($argon_home_show_shuoshuo=='true'){echo 'selected';} ?>><?php _e('显示', 'argon');?></option>
 							</select>
@@ -1728,7 +1703,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('折叠长说说', 'argon');?></label></th>
 						<td>
 							<select name="argon_fold_long_shuoshuo">
-								<?php $argon_fold_long_shuoshuo = get_option('argon_fold_long_shuoshuo'); ?>
+								<?php $argon_fold_long_shuoshuo = mrcxy_get_theme_option('fold_long_shuoshuo'); ?>
 								<option value="false" <?php if ($argon_fold_long_shuoshuo=='false'){echo 'selected';} ?>><?php _e('不折叠', 'argon');?></option>
 								<option value="true" <?php if ($argon_fold_long_shuoshuo=='true'){echo 'selected';} ?>><?php _e('折叠', 'argon');?></option>
 							</select>
@@ -1739,7 +1714,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('是否修正时区错误', 'argon');?></label></th>
 						<td>
 							<select name="argon_enable_timezone_fix">
-								<?php $argon_enable_timezone_fix = get_option('argon_enable_timezone_fix'); ?>
+								<?php $argon_enable_timezone_fix = mrcxy_get_theme_option('enable_timezone_fix'); ?>
 								<option value="false" <?php if ($argon_enable_timezone_fix=='false'){echo 'selected';} ?>><?php _e('关闭', 'argon');?></option>
 								<option value="true" <?php if ($argon_enable_timezone_fix=='true'){echo 'selected';} ?>><?php _e('开启', 'argon');?></option>
 							</select>
@@ -1750,7 +1725,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('是否在文章列表内容预览中隐藏短代码', 'argon');?></label></th>
 						<td>
 							<select name="argon_hide_shortcode_in_preview">
-								<?php $argon_hide_shortcode_in_preview = get_option('argon_hide_shortcode_in_preview'); ?>
+								<?php $argon_hide_shortcode_in_preview = mrcxy_get_theme_option('hide_shortcode_in_preview'); ?>
 								<option value="false" <?php if ($argon_hide_shortcode_in_preview=='false'){echo 'selected';} ?>><?php _e('否', 'argon');?></option>
 								<option value="true" <?php if ($argon_hide_shortcode_in_preview=='true'){echo 'selected';} ?>><?php _e('是', 'argon');?></option>
 							</select>
@@ -1760,7 +1735,7 @@ window.pjaxLoaded = function(){
 					<tr>
 						<th><label><?php _e('文章内容预览截取字数', 'argon');?></label></th>
 						<td>
-							<input type="number" name="argon_trim_words_count" min="0" max="1000" value="<?php echo get_option('argon_trim_words_count', 175); ?>"/>
+							<input type="number" name="argon_trim_words_count" min="0" max="1000" value="<?php echo mrcxy_get_theme_option('trim_words_count', 175); ?>"/>
 							<p class="description"><?php _e('设为 0 来隐藏文章内容预览', 'argon');?></p>
 						</td>
 					</tr>
@@ -1768,7 +1743,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('是否允许移动端缩放页面', 'argon');?></label></th>
 						<td>
 							<select name="argon_enable_mobile_scale">
-								<?php $argon_enable_mobile_scale = get_option('argon_enable_mobile_scale'); ?>
+								<?php $argon_enable_mobile_scale = mrcxy_get_theme_option('enable_mobile_scale'); ?>
 								<option value="false" <?php if ($argon_enable_mobile_scale=='false'){echo 'selected';} ?>><?php _e('否', 'argon');?></option>
 								<option value="true" <?php if ($argon_enable_mobile_scale=='true'){echo 'selected';} ?>><?php _e('是', 'argon');?></option>
 							</select>
@@ -1779,7 +1754,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('禁用 Google 字体', 'argon');?></label></th>
 						<td>
 							<select name="argon_disable_googlefont">
-								<?php $argon_disable_googlefont = get_option('argon_disable_googlefont'); ?>
+								<?php $argon_disable_googlefont = mrcxy_get_theme_option('disable_googlefont'); ?>
 								<option value="false" <?php if ($argon_disable_googlefont=='false'){echo 'selected';} ?>><?php _e('不禁用', 'argon');?></option>
 								<option value="true" <?php if ($argon_disable_googlefont=='true'){echo 'selected';} ?>><?php _e('禁用', 'argon');?></option>
 							</select>
@@ -1790,7 +1765,7 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('禁用 Argon 代码块样式', 'argon');?></label></th>
 						<td>
 							<select name="argon_disable_codeblock_style">
-								<?php $argon_disable_codeblock_style = get_option('argon_disable_codeblock_style'); ?>
+								<?php $argon_disable_codeblock_style = mrcxy_get_theme_option('disable_codeblock_style'); ?>
 								<option value="false" <?php if ($argon_disable_codeblock_style=='false'){echo 'selected';} ?>><?php _e('不禁用', 'argon');?></option>
 								<option value="true" <?php if ($argon_disable_codeblock_style=='true'){echo 'selected';} ?>><?php _e('禁用', 'argon');?></option>
 							</select>
@@ -1801,23 +1776,19 @@ window.pjaxLoaded = function(){
 						<th><label><?php _e('检测更新源', 'argon');?></label></th>
 						<td>
 							<select name="argon_update_source">
-								<?php $argon_update_source = get_option('argon_update_source'); ?>
-								<option value="github" <?php if ($argon_update_source=='github'){echo 'selected';} ?>>Github</option>
-								<option value="fastgit" <?php if ($argon_update_source=='fastgit'){echo 'selected';} ?>>Fastgit</option>
-								<option value="cfworker" <?php if ($argon_update_source=='cfworker'){echo 'selected';} ?>>CF Worker</option>
-								<option value="mrcxy" <?php if ($argon_update_source=='mrcxy'){echo 'selected';} ?>>solstice23.top</option>
-								<option value="stop" <?php if ($argon_update_source=='stop'){echo 'selected';} ?>><?php _e('暂停更新 (不推荐)', 'argon');?></option>
+								<?php $argon_update_source = mrcxy_get_theme_option('update_source'); ?>
+								<option value="stop" selected><?php _e('关闭上游更新检查', 'argon');?></option>
 							</select>
-							<p class="description"><?php _e('如更新主题速度较慢，可考虑更换更新源。', 'argon');?></p>
+							<p class="description">Clarke Theme is maintained independently; upstream Argon update checks are disabled.</p>
 						</td>
 					</tr>
 					<tr>
 						<th><label><?php _e('页脚附加内容', 'argon');?></label></th>
 						<td>
 							<select name="argon_hide_footer_author">
-								<?php $argon_hide_footer_author = get_option('argon_hide_footer_author'); ?>
-								<option value="false" <?php if ($argon_hide_footer_author=='false'){echo 'selected';} ?>>MRCXY (Argon-Based)</option>
-								<option value="true" <?php if ($argon_hide_footer_author=='true'){echo 'selected';} ?>>Theme Argon</option>
+								<?php $argon_hide_footer_author = mrcxy_get_theme_option('hide_footer_author'); ?>
+								<option value="false" <?php if ($argon_hide_footer_author=='false'){echo 'selected';} ?>>Show footer extra content</option>
+								<option value="true" <?php if ($argon_hide_footer_author=='true'){echo 'selected';} ?>>Hide footer extra content</option>
 							</select>
 							<p class="description"></p>
 						</td>
@@ -2100,18 +2071,33 @@ window.pjaxLoaded = function(){
 <?php
 }
 add_action('admin_menu', 'themeoptions_admin_menu');
+function mrcxy_theme_settings_option_name($name){
+	$name = (string) $name;
+	if (strpos($name, 'argon_') === 0){
+		return 'mrcxy_' . substr($name, 6);
+	}
+	if (strpos($name, 'mrcxy_') === 0){
+		return $name;
+	}
+	return 'mrcxy_' . ltrim($name, '_');
+}
 function argon_update_option($name){
-	update_option($name, htmlspecialchars(stripslashes($_POST[$name])));
+	if (!isset($_POST[$name])){
+		return;
+	}
+	update_option(mrcxy_theme_settings_option_name($name), htmlspecialchars(stripslashes($_POST[$name])));
 }
 function argon_update_option_allow_tags($name){
-	update_option($name, stripslashes($_POST[$name]));
+	if (!isset($_POST[$name])){
+		return;
+	}
+	update_option(mrcxy_theme_settings_option_name($name), stripslashes($_POST[$name]));
 }
 function argon_update_option_checkbox($name){
-	if (isset($_POST[$name]) && $_POST[$name] == 'true'){
-		update_option($name, 'true');
-	}else{
-		update_option($name, 'false');
+	if (!isset($_POST[$name])){
+		return;
 	}
+	update_option(mrcxy_theme_settings_option_name($name), $_POST[$name] == "true" ? "true" : "false");
 }
 function argon_update_themeoptions(){
 	if (!isset($_POST['update_themeoptions'])){

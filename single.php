@@ -12,7 +12,7 @@
 
 			get_template_part( 'template-parts/content', 'single' );
 
-			if (get_option("argon_show_sharebtn") != 'false') {
+			if (mrcxy_get_theme_option('show_sharebtn') != 'false') {
 				get_template_part( 'template-parts/share' );
 			}
 
@@ -37,7 +37,7 @@
 				}
 			}
 
-			$relatedPosts = get_option('argon_related_post', 'disabled');
+			$relatedPosts = mrcxy_get_theme_option('related_post', 'disabled');
 			if ($relatedPosts != "disabled"){
 				global $post;
 				$cat_array = array();
@@ -59,9 +59,9 @@
 					}
 				}	
 				$query = new WP_Query(array(
-					'posts_per_page' => get_option('argon_related_post_limit' , '10'),
-					'order' => get_option('argon_related_post_sort_order', 'DESC'),
-					'orderby' => get_option('argon_related_post_sort_orderby', 'date'),
+					'posts_per_page' => mrcxy_get_theme_option('related_post_limit', '10'),
+					'order' => mrcxy_get_theme_option('related_post_sort_order', 'DESC'),
+					'orderby' => mrcxy_get_theme_option('related_post_sort_orderby', 'date'),
 					'meta_key' => 'views',
 					'post__not_in' => array($post -> ID),
 					'tax_query' => array(

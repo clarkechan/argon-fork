@@ -12,7 +12,7 @@
 
 			get_template_part( 'template-parts/content', 'page' );
 
-			if (get_option("argon_show_sharebtn") != 'false') {
+			if (mrcxy_get_theme_option('show_sharebtn') != 'false') {
 				get_template_part( 'template-parts/share' );
 			}
 
