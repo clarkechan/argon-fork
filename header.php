@@ -411,7 +411,7 @@
 							<div class="input-group-prepend">
 								<span class="input-group-text"><i class="fa fa-search"></i></span>
 							</div>
-							<input id="navbar_search_input_mobile" class="form-control" placeholder="搜索什么..." type="text" autocomplete="off">
+							<input id="navbar_search_input_mobile" aria-label="搜索" class="form-control" placeholder="搜索什么..." type="text" autocomplete="off">
 						</div>
 					</div>
 					<?php
@@ -473,15 +473,10 @@
 						}
 					?>
 					<ul class="navbar-nav align-items-lg-center ml-lg-auto">
-						<li id="navbar_search_container" class="nav-item" data-toggle="modal">
-							<div id="navbar_search_input_container">
-								<div class="input-group input-group-alternative">
-									<div class="input-group-prepend">
-										<span class="input-group-text"><i class="fa fa-search"></i></span>
-									</div>
-									<input id="navbar_search_input" class="form-control" placeholder="<?php _e('搜索什么...', 'argon');?>" type="text" autocomplete="off">
-								</div>
-							</div>
+						<li id="navbar_search_container" class="nav-item">
+							<button id="mrcxy_search_trigger" type="button" aria-haspopup="dialog" aria-controls="mrcxy_search_overlay" aria-label="<?php esc_attr_e('搜索', 'argon'); ?>">
+								<i class="fa fa-search" aria-hidden="true"></i>
+							</button>
 						</li>
 					</ul>
 				</div>
@@ -508,7 +503,7 @@
 		</div>
 	</div>
 </div>
-<div id="mrcxy_search_overlay" class="mrcxy-search-overlay" aria-hidden="true">
+<div id="mrcxy_search_overlay" class="mrcxy-search-overlay" aria-hidden="true" inert>
 	<div class="mrcxy-search-backdrop" data-mrcxy-search-close></div>
 	<div class="mrcxy-search-panel" role="dialog" aria-modal="true" aria-labelledby="mrcxy_search_title">
 		<div class="mrcxy-search-head">
@@ -516,11 +511,11 @@
 				<div id="mrcxy_search_title" class="mrcxy-search-title"><?php _e('搜索', 'argon');?></div>
 				<div class="mrcxy-search-subtitle"><?php _e('输入关键词后回车搜索', 'argon');?></div>
 			</div>
-			<button class="mrcxy-search-close" type="button" data-mrcxy-search-close aria-label="Close search">&times;</button>
+			<button class="mrcxy-search-close" type="button" data-mrcxy-search-close aria-label="关闭搜索">&times;</button>
 		</div>
 		<div class="mrcxy-search-box">
 			<i class="fa fa-search" aria-hidden="true"></i>
-			<input id="mrcxy_search_input" type="search" autocomplete="off" spellcheck="false" placeholder="<?php _e('搜索什么...', 'argon');?>" />
+			<input id="mrcxy_search_input" aria-labelledby="mrcxy_search_title" type="search" autocomplete="off" spellcheck="false" placeholder="<?php _e('搜索什么...', 'argon');?>" />
 			<kbd>Enter</kbd>
 		</div>
 		<div class="mrcxy-search-hints">

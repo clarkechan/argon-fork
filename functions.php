@@ -657,7 +657,7 @@ function get_article_meta($type){
 				<i class="fa fa-bookmark-o" aria-hidden="true"></i> ';
 		$categories = get_the_category();
 		foreach ($categories as $index => $category){
-			$res .= '<a href="' . get_category_link($category -> term_id) . '" target="_blank" class="post-meta-detail-catagory-link">' . $category -> cat_name . '</a>';
+			$res .= '<a href="' . get_category_link($category -> term_id) . '" target="_self" class="post-meta-detail-catagory-link">' . $category -> cat_name . '</a>';
 			if ($index != count($categories) - 1){
 				$res .= '<span class="post-meta-detail-catagory-space">,</span>';
 			}

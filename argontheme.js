@@ -313,29 +313,9 @@ function searchPosts(word){
 		});
 	}
 }
-/*顶栏搜索*/
-$(document).on("click" , "#navbar_search_input_container" , function(){
-	$(this).addClass("open");
-	$("#navbar_search_input").focus();
-});
-$(document).on("blur" , "#navbar_search_input_container" , function(){
-	$(this).removeClass("open");
-});
-$(document).on("keydown" , "#navbar_search_input_container #navbar_search_input" , function(e){
-	if (e.keyCode != 13){
-		return;
-	}
-	let word = $(this).val();
-	if (word == ""){
-		$("#navbar_search_input_container").blur();
-		return;
-	}
-	let scrolltop = $(document).scrollTop();
-	searchPosts(word);
-});
 /*顶栏搜索 (Mobile)*/
 $(document).on("keydown" , "#navbar_search_input_mobile" , function(e){
-	if (e.keyCode != 13){
+	if (e.keyCode != 13 || (e.originalEvent && e.originalEvent.isComposing)){
 		return;
 	}
 	let word = $(this).val();
@@ -2756,37 +2736,44 @@ setInterval(function(){
 
 /* MRCXY command search modal */
 (function(){
-	function mrcxyOpenSearchModal(){
+	var searchOrigin = null;
+	function mrcxyOpenSearchModal(trigger){
 		var overlay = document.getElementById("mrcxy_search_overlay");
 		var input = document.getElementById("mrcxy_search_input");
-		if (!overlay || !input){ return; }
+		if (!overlay || !input || overlay.classList.contains("open")){ return; }
+		searchOrigin = trigger || document.activeElement;
+		overlay.removeAttribute("inert");
 		overlay.classList.add("open");
 		overlay.setAttribute("aria-hidden", "false");
 		document.documentElement.classList.add("mrcxy-search-open");
 		input.value = "";
-		window.setTimeout(function(){ input.focus(); }, 30);
+		input.focus({preventScroll: true});
 	}
-	function mrcxyCloseSearchModal(){
+	function mrcxyCloseSearchModal(restore){
 		var overlay = document.getElementById("mrcxy_search_overlay");
-		var input = document.getElementById("mrcxy_search_input");
-		if (!overlay){ return; }
+		if (!overlay || !overlay.classList.contains("open")){ return; }
 		overlay.classList.remove("open");
-		overlay.setAttribute("aria-hidden", "true");
 		document.documentElement.classList.remove("mrcxy-search-open");
-		if (input && document.activeElement === input){ input.blur(); }
+		if (restore !== false && searchOrigin && searchOrigin.isConnected){
+			searchOrigin.focus({preventScroll: true});
+		}
+		searchOrigin = null;
+		if (overlay.contains(document.activeElement)){ document.activeElement.blur(); }
+		overlay.setAttribute("inert", "");
+		overlay.setAttribute("aria-hidden", "true");
 	}
 	function mrcxySubmitSearch(){
 		var input = document.getElementById("mrcxy_search_input");
 		if (!input){ return; }
 		var word = input.value.trim();
 		if (!word){ return; }
-		mrcxyCloseSearchModal();
+		mrcxyCloseSearchModal(false);
 		searchPosts(word);
 	}
-	$(document).on("click", "#navbar_search_input_container, #navbar_search_container", function(e){
+	$(document).on("click", "#mrcxy_search_trigger", function(e){
 		e.preventDefault();
 		e.stopPropagation();
-		mrcxyOpenSearchModal();
+		mrcxyOpenSearchModal(this);
 		return false;
 	});
 	$(document).on("click", "[data-mrcxy-search-close]", function(e){
@@ -2794,20 +2781,29 @@ setInterval(function(){
 		mrcxyCloseSearchModal();
 	});
 	$(document).on("keydown", "#mrcxy_search_input", function(e){
-		if (e.key === "Enter"){
+		if (e.key === "Enter" && !(e.originalEvent && e.originalEvent.isComposing)){
 			e.preventDefault();
 			mrcxySubmitSearch();
-		}
-		if (e.key === "Escape"){
-			e.preventDefault();
-			mrcxyCloseSearchModal();
 		}
 	});
 	document.addEventListener("keydown", function(e){
 		var target = e.target;
 		var tag = target && target.tagName ? target.tagName.toLowerCase() : "";
 		var typing = tag === "input" || tag === "textarea" || tag === "select" || (target && target.isContentEditable);
-		if (e.key === "Escape"){
+		if (e.isComposing){ return; }
+		var dialog = document.querySelector("#mrcxy_search_overlay.open");
+		if (dialog && e.key === "Tab"){
+			var stops = dialog.querySelectorAll("button:not(:disabled), input:not(:disabled), a[href]");
+			if (!stops.length){ return; }
+			var first = stops[0], last = stops[stops.length - 1];
+			if (!dialog.contains(target) || target === (e.shiftKey ? first : last)){
+				e.preventDefault();
+				(e.shiftKey ? last : first).focus();
+			}
+			return;
+		}
+		if (dialog && e.key === "Escape"){
+			e.preventDefault();
 			mrcxyCloseSearchModal();
 			return;
 		}

@@ -16,7 +16,7 @@
 				</style>";
 			}
 		?>
-		<a class="post-title" href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
+		<h1 class="post-title mrcxy-entry-heading"><?php the_title(); ?></h1>
 		<div class="post-meta">
 			<?php
 				$metaList = explode('|', mrcxy_get_theme_option('article_meta', 'time|views|comments|categories'));
@@ -117,7 +117,7 @@
 			<?php
 				$tags = get_the_tags();
 				foreach ($tags as $tag) {
-					echo "<a href='" . get_category_link($tag -> term_id) . "' target='_blank' class='tag badge badge-secondary post-meta-detail-tag'>" . $tag -> name . "</a>";
+					echo "<a href='" . get_category_link($tag -> term_id) . "' target='_self' class='tag badge badge-secondary post-meta-detail-tag'>" . $tag -> name . "</a>";
 				}
 			?>
 		</div>
