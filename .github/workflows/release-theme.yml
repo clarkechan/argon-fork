@@ -19,7 +19,7 @@ jobs:
           set -euo pipefail
           rm -rf build
           mkdir -p build/clarke-theme
-          rsync -a --exclude '.git' --exclude '.github' --exclude '.gitignore' --exclude 'README.md' --exclude 'LICENSE' --exclude '*.md' ./ build/clarke-theme/
+          rsync -a --exclude '.git' --exclude '.github' --exclude '.gitignore' --exclude 'build' ./ build/clarke-theme/
           (cd build && zip -rq ../clarke-theme.zip clarke-theme)
           unzip -l clarke-theme.zip | tail -3
 
