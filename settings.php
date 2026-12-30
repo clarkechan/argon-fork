@@ -6,7 +6,7 @@ function themeoptions_page(){
 	<script src="<?php bloginfo('template_url'); ?>/assets/vendor/headindex/headindex.js"></script>
 	<script>!function(n){"function"==typeof define&&define.amd?define(["jquery"],function(e){return n(e)}):"object"==typeof module&&"object"==typeof module.exports?module.exports=n(require("jquery")):n(jQuery)}(function(n){function e(n){var e=7.5625,t=2.75;return n<1/t?e*n*n:n<2/t?e*(n-=1.5/t)*n+.75:n<2.5/t?e*(n-=2.25/t)*n+.9375:e*(n-=2.625/t)*n+.984375}void 0!==n.easing&&(n.easing.jswing=n.easing.swing);var t=Math.pow,u=Math.sqrt,r=Math.sin,i=Math.cos,a=Math.PI,o=1.70158,c=1.525*o,s=2*a/3,f=2*a/4.5;return n.extend(n.easing,{def:"easeOutQuad",swing:function(e){return n.easing[n.easing.def](e)},easeInQuad:function(n){return n*n},easeOutQuad:function(n){return 1-(1-n)*(1-n)},easeInOutQuad:function(n){return n<.5?2*n*n:1-t(-2*n+2,2)/2},easeInCubic:function(n){return n*n*n},easeOutCubic:function(n){return 1-t(1-n,3)},easeInOutCubic:function(n){return n<.5?4*n*n*n:1-t(-2*n+2,3)/2},easeInQuart:function(n){return n*n*n*n},easeOutQuart:function(n){return 1-t(1-n,4)},easeInOutQuart:function(n){return n<.5?8*n*n*n*n:1-t(-2*n+2,4)/2},easeInQuint:function(n){return n*n*n*n*n},easeOutQuint:function(n){return 1-t(1-n,5)},easeInOutQuint:function(n){return n<.5?16*n*n*n*n*n:1-t(-2*n+2,5)/2},easeInSine:function(n){return 1-i(n*a/2)},easeOutSine:function(n){return r(n*a/2)},easeInOutSine:function(n){return-(i(a*n)-1)/2},easeInExpo:function(n){return 0===n?0:t(2,10*n-10)},easeOutExpo:function(n){return 1===n?1:1-t(2,-10*n)},easeInOutExpo:function(n){return 0===n?0:1===n?1:n<.5?t(2,20*n-10)/2:(2-t(2,-20*n+10))/2},easeInCirc:function(n){return 1-u(1-t(n,2))},easeOutCirc:function(n){return u(1-t(n-1,2))},easeInOutCirc:function(n){return n<.5?(1-u(1-t(2*n,2)))/2:(u(1-t(-2*n+2,2))+1)/2},easeInElastic:function(n){return 0===n?0:1===n?1:-t(2,10*n-10)*r((10*n-10.75)*s)},easeOutElastic:function(n){return 0===n?0:1===n?1:t(2,-10*n)*r((10*n-.75)*s)+1},easeInOutElastic:function(n){return 0===n?0:1===n?1:n<.5?-t(2,20*n-10)*r((20*n-11.125)*f)/2:t(2,-20*n+10)*r((20*n-11.125)*f)/2+1},easeInBack:function(n){return 2.70158*n*n*n-o*n*n},easeOutBack:function(n){return 1+2.70158*t(n-1,3)+o*t(n-1,2)},easeInOutBack:function(n){return n<.5?t(2*n,2)*(7.189819*n-c)/2:(t(2*n-2,2)*((c+1)*(2*n-2)+c)+2)/2},easeInBounce:function(n){return 1-e(1-n)},easeOutBounce:e,easeInOutBounce:function(n){return n<.5?(1-e(1-2*n))/2:(1+e(2*n-1))/2}}),n});</script>
 	<script src="<?php bloginfo('template_url'); ?>/assets/vendor/dragula/dragula.min.js"></script>
-	<div>
+	<div class="clarke-settings">
 		<style type="text/css">
 			h2{
 				font-size: 25px;
@@ -28,7 +28,7 @@ function themeoptions_page(){
 			}
 			.gu-mirror{position:fixed!important;margin:0!important;z-index:9999!important;opacity:.8;-ms-filter:"progid:DXImageTransform.Microsoft.Alpha(Opacity=80)";filter:alpha(opacity=80)}.gu-hide{display:none!important}.gu-unselectable{-webkit-user-select:none!important;-moz-user-select:none!important;-ms-user-select:none!important;user-select:none!important}.gu-transit{opacity:.2;-ms-filter:"progid:DXImageTransform.Microsoft.Alpha(Opacity=20)";filter:alpha(opacity=20)}
 		</style>
-		<h1 style="color: #5e72e4;">Clarke Theme</h1>
+		<h1>Clarke Theme</h1>
 		<p>Independent MRCXY blog theme. Night channel is based on the current production design.</p>
 		<p><?php _e("按下", 'argon'); ?> <kbd style="font-family: sans-serif;">Ctrl + F</kbd> <?php _e("或在右侧目录中来查找设置", 'argon'); ?></p>
 		<form method="POST" action="" id="main_form">
@@ -36,8 +36,8 @@ function themeoptions_page(){
 			<?php wp_nonce_field("argon_update_themeoptions", "argon_update_themeoptions_nonce");?>
 			<table class="form-table">
 				<tbody>
-					<tr><th class="subtitle"><h2><?php _e("全局", 'argon');?></h2></th></tr>
-					<tr><th class="subtitle"><h3><?php _e("主题色", 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h2><?php _e("全局", 'argon');?></h2></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e("主题色", 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e("主题颜色", 'argon');?></label></th>
 						<td>
@@ -111,7 +111,7 @@ function themeoptions_page(){
 							<style>.immersion-color-example {width: 250px;height: 150px;border-radius: 4px;display: inline-block;position: relative;box-shadow: 0 .125rem .25rem rgba(0,0,0,.075);}.immersion-color-example-arrow {margin-left: 20px;margin-right: 20px;color: #646970;}.immersion-color-example-card {position: absolute;left: 40px;right: 40px;top: 35px;bottom: 35px;background: #fff;box-shadow: 0 .125rem .25rem rgba(0,0,0,.075);}</style>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h3><?php _e('夜间模式', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('夜间模式', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('夜间模式切换方案', 'argon');?></label></th>
 						<td>
@@ -136,7 +136,7 @@ function themeoptions_page(){
 							<p class="description"><?php _e('夜间模式默认的配色方案。', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h3><?php _e('卡片', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('卡片', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('卡片圆角大小', 'argon');?></label></th>
 						<td>
@@ -161,7 +161,7 @@ function themeoptions_page(){
 							<p class="description"><?php _e('卡片默认阴影大小。', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h3><?php _e('布局', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('布局', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('页面布局', 'argon');?></label></th>
 						<td>
@@ -248,7 +248,7 @@ function themeoptions_page(){
 							</div>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h3><?php _e('字体', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('字体', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('默认字体', 'argon');?></label></th>
 						<td>
@@ -266,7 +266,7 @@ function themeoptions_page(){
 							<p class="description"><?php _e('默认使用无衬线字体/衬线字体。', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h3>CDN</h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3>CDN</h3></th></tr>
 					<tr>
 						<th><label>CDN</label></th>
 						<td>
@@ -289,7 +289,7 @@ function themeoptions_page(){
 							}).change();
 						</script>
 					</tr>
-					<tr><th class="subtitle"><h3><?php _e('子目录', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('子目录', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('Wordpress 安装目录', 'argon');?></label></th>
 						<td>
@@ -297,7 +297,7 @@ function themeoptions_page(){
 							<p class="description"><?php _e('如果 Wordpress 安装在子目录中，请在此填写子目录地址（例如', 'argon');?> <code>/blog/</code><?php _e('），注意前后各有一个斜杠。默认为', 'argon');?> <code>/</code> <?php _e('。', 'argon');?><br/><?php _e('如果不清楚该选项的用处，请保持默认。', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h3><?php _e('日期格式', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('日期格式', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('日期格式', 'argon');?></label></th>
 						<td>
@@ -310,8 +310,8 @@ function themeoptions_page(){
 							<p class="description"></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h2><?php _e('顶栏', 'argon');?></h2></th></tr>
-					<tr><th class="subtitle"><h3><?php _e('状态', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h2><?php _e('顶栏', 'argon');?></h2></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('状态', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('顶栏显示状态', 'argon');?></label></th>
 						<td>
@@ -324,7 +324,7 @@ function themeoptions_page(){
 							<p class="description"><?php _e('始终固定悬浮: 永远固定悬浮在页面最上方', 'argon');?><br/><?php _e('滚动时自动折叠: 在页面向下滚动时隐藏顶栏，向上滚动时显示顶栏', 'argon');?><br/><?php _e('不固定: 只有在滚动到页面最顶端时才显示顶栏', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h3><?php _e('标题', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('标题', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('顶栏标题', 'argon');?></label></th>
 						<td>
@@ -332,7 +332,7 @@ function themeoptions_page(){
 							<p class="description"><?php _e('留空则显示博客名称，输入 <code>--hidden--</code> 可以隐藏标题', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h3><?php _e('顶栏图标', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('顶栏图标', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('图标地址', 'argon');?></label></th>
 						<td>
@@ -347,7 +347,7 @@ function themeoptions_page(){
 							<p class="description"><?php _e('点击图标后会跳转到的链接，留空则不跳转', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h3><?php _e('外观', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('外观', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('顶栏毛玻璃效果', 'argon');?></label></th>
 						<td>
@@ -359,8 +359,8 @@ function themeoptions_page(){
 							<p class="description"><?php _e('开启会带来微小的性能损失。', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h2><?php _e('顶部 Banner (封面)', 'argon');?></h2></th></tr>
-					<tr><th class="subtitle"><h3><?php _e('内容', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h2><?php _e('顶部 Banner (封面)', 'argon');?></h2></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('内容', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('Banner 标题', 'argon');?></label></th>
 						<td>
@@ -375,7 +375,7 @@ function themeoptions_page(){
 							<p class="description"><?php _e('显示在 Banner 标题下，留空则不显示', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h3><?php _e('外观', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('外观', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('Banner 显示状态', 'argon');?></label></th>
 						<td>
@@ -448,7 +448,7 @@ function themeoptions_page(){
 							</p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h3><?php _e('动画', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('动画', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('Banner 标题打字动画', 'argon');?></label></th>
 						<td>
@@ -467,7 +467,7 @@ function themeoptions_page(){
 							<p class="description"></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h2><?php _e('页面背景', 'argon');?></h2></th></tr>
+					<tr><th class="subtitle" colspan="2"><h2><?php _e('页面背景', 'argon');?></h2></th></tr>
 					<tr>
 						<th><label><?php _e('页面背景', 'argon');?></label></th>
 						<td>
@@ -489,7 +489,7 @@ function themeoptions_page(){
 							<p class="description"><?php _e('0 ~ 1 的小数，越小透明度越高，默认为 1 不透明', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h2><?php _e('左侧栏', 'argon');?></h2></th></tr>
+					<tr><th class="subtitle" colspan="2"><h2><?php _e('左侧栏', 'argon');?></h2></th></tr>
 					<tr>
 						<th><label><?php _e('左侧栏标题', 'argon');?></label></th>
 						<td>
@@ -525,7 +525,7 @@ function themeoptions_page(){
 							<p class="description"><?php _e('留空则不显示', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h2><?php _e('博客公告', 'argon');?></h2></th></tr>
+					<tr><th class="subtitle" colspan="2"><h2><?php _e('博客公告', 'argon');?></h2></th></tr>
 					<tr>
 						<th><label><?php _e('公告内容', 'argon');?></label></th>
 						<td>
@@ -533,8 +533,8 @@ function themeoptions_page(){
 							<p class="description"><?php _e('显示在左侧栏顶部，留空则不显示，支持 HTML 标签', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h2><?php _e('浮动操作按钮', 'argon');?></h2></th></tr>
-					<tr><th class="subtitle"><p class="description"><?php _e('浮动操作按钮位于页面右下角（或左下角）', 'argon');?></p></th></tr>
+					<tr><th class="subtitle" colspan="2"><h2><?php _e('浮动操作按钮', 'argon');?></h2></th></tr>
+					<tr><th class="subtitle" colspan="2"><p class="description"><?php _e('浮动操作按钮位于页面右下角（或左下角）', 'argon');?></p></th></tr>
 					<tr>
 						<th><label><?php _e('显示设置按钮', 'argon');?></label></th>
 						<td>
@@ -568,7 +568,7 @@ function themeoptions_page(){
 							<p class="description"><?php _e('仅在允许评论的文章中显示', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h2>SEO</h2></th></tr>
+					<tr><th class="subtitle" colspan="2"><h2>SEO</h2></th></tr>
 					<tr>
 						<th><label><?php _e('网站描述 (Description Meta 标签)', 'argon');?></label></th>
 						<td>
@@ -583,8 +583,8 @@ function themeoptions_page(){
 							<p class="description"><?php _e('设置针对搜索引擎使用的关键词（Keywords Meta 标签内容）。用英文逗号隔开。不设置则不输出该 Meta 标签。', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h2><?php _e('文章', 'argon');?></h2></th></tr>
-					<tr><th class="subtitle"><h3><?php _e('文章 Meta 信息', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h2><?php _e('文章', 'argon');?></h2></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('文章 Meta 信息', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('第一行', 'argon');?></label></th>
 						<style>
@@ -664,7 +664,7 @@ function themeoptions_page(){
 							});
 						</script>
 					</tr>
-					<tr><th class="subtitle"><h4><?php _e('第二行', 'argon');?></h4></th></tr>
+					<tr><th class="subtitle" colspan="2"><h4><?php _e('第二行', 'argon');?></h4></th></tr>
 					<tr>
 						<th><label><?php _e('显示字数和预计阅读时间', 'argon');?></label></th>
 						<td>
@@ -698,7 +698,7 @@ function themeoptions_page(){
 							<p class="description"><?php _e('预计阅读时间由每分钟阅读字数计算', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h3><?php _e('文章头图 (特色图片)', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('文章头图 (特色图片)', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('文章头图的位置', 'argon');?></label></th>
 						<td>
@@ -721,7 +721,7 @@ function themeoptions_page(){
 							<p class="description"><?php _e('也可以针对每篇文章单独设置', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h3><?php _e('脚注(引用)', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('脚注(引用)', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('脚注列表标题', 'argon');?></label></th>
 						<td>
@@ -729,7 +729,7 @@ function themeoptions_page(){
 							<p class="description"><?php _e('脚注列表显示在文末，在文章中有脚注的时候会显示。<br/>使用 <code>ref</code> 短代码可以在文中插入脚注。', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h3><?php _e('分享', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('分享', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('显示文章分享按钮', 'argon');?></label></th>
 						<td>
@@ -743,7 +743,7 @@ function themeoptions_page(){
 							<p class="description"></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h3><?php _e('左侧栏文章目录', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('左侧栏文章目录', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('在目录中显示序号', 'argon');?></label></th>
 						<td>
@@ -755,7 +755,7 @@ function themeoptions_page(){
 							<p class="description"><?php _e('例：3.2.5', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h3><?php _e('赞赏', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('赞赏', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('赞赏二维码图片链接', 'argon');?></label></th>
 						<td>
@@ -763,7 +763,7 @@ function themeoptions_page(){
 							<p class="description"><?php _e('赞赏二维码图片链接，填写后会在文章最后显示赞赏按钮，留空则不显示赞赏按钮', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h3><?php _e('文末附加内容', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('文末附加内容', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('文末附加内容', 'argon');?></label></th>
 						<td>
@@ -771,7 +771,7 @@ function themeoptions_page(){
 							<p class="description"><?php _e('将会显示在每篇文章末尾，支持 HTML 标签，留空则不显示。', 'argon');?><br/><?php _e('使用 <code>%url%</code> 来代替当前页面 URL，<code>%link%</code> 来代替当前页面链接，<code>%title%</code> 来代替当前文章标题，<code>%author%</code> 来代替当前文章作者。', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h3><?php _e('相似文章推荐', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('相似文章推荐', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('相似文章推荐', 'argon');?></label></th>
 						<td>
@@ -816,7 +816,7 @@ function themeoptions_page(){
 							<p class="description"><?php _e('最多推荐多少篇文章', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h3><?php _e('文章内标题样式', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('文章内标题样式', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('文章内标题样式', 'argon');?></label></th>
 						<td>
@@ -865,7 +865,7 @@ function themeoptions_page(){
 							</p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h3><?php _e('其他', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('其他', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('文章过时信息显示', 'argon');?></label></th>
 						<td>
@@ -889,14 +889,14 @@ function themeoptions_page(){
 							<p class="description"><?php _e('天数为 -1 表示永不提示。', 'argon');?><br/><code>%date_delta%</code> <?php _e('表示文章发布/修改时间与当前时间的差距，', 'argon');?><code>%post_date_delta%</code> <?php _e('表示文章发布时间与当前时间的差距，', 'argon');?><code>%modify_date_delta%</code> <?php _e('表示文章修改时间与当前时间的差距（单位: 天）。', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h2><?php _e('归档页面', 'argon');?></h2></th></tr>
+					<tr><th class="subtitle" colspan="2"><h2><?php _e('归档页面', 'argon');?></h2></th></tr>
 					<tr>
 						<th><label><?php _e('介绍', 'argon');?></label></th>
 						<td>
 							<p class="description"><?php _e('新建一个页面，并将其模板设为 "归档时间轴"，即可创建一个归档页面。归档页面会按照时间顺序在时间轴上列出博客的所有文章。', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h3><?php _e('外观', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('外观', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('在时间轴上显示月份', 'argon');?></label></th>
 						<td>
@@ -908,7 +908,7 @@ function themeoptions_page(){
 							<p class="description"><?php _e('关闭后，时间轴只会按年份分节', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h3><?php _e('配置', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('配置', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('归档页面链接', 'argon');?></label></th>
 						<td>
@@ -916,7 +916,7 @@ function themeoptions_page(){
 							<p class="description"><?php _e('归档页面的 URL。点击左侧栏 "博客概览" 中的 "博文总数" 一栏时可跳转到该地址。', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h2><?php _e('页脚', 'argon');?></h2></th></tr>
+					<tr><th class="subtitle" colspan="2"><h2><?php _e('页脚', 'argon');?></h2></th></tr>
 					<tr>
 						<th><label><?php _e('页脚内容', 'argon');?></label></th>
 						<td>
@@ -924,7 +924,7 @@ function themeoptions_page(){
 							<p class="description"><?php _e('HTML , 支持 script 等标签', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h2><?php _e('代码高亮', 'argon');?></h2></th></tr>
+					<tr><th class="subtitle" colspan="2"><h2><?php _e('代码高亮', 'argon');?></h2></th></tr>
 					<tr>
 						<th><label><?php _e('启用 Highlight.js 代码高亮', 'argon');?></label></th>
 						<td>
@@ -994,7 +994,7 @@ function themeoptions_page(){
 						<td>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h2><?php _e('数学公式', 'argon');?></h2></th></tr>
+					<tr><th class="subtitle" colspan="2"><h2><?php _e('数学公式', 'argon');?></h2></th></tr>
 					<tr>
 						<th><label><?php _e('数学公式渲染方案', 'argon');?></label></th>
 						<td>
@@ -1053,7 +1053,7 @@ function themeoptions_page(){
 							<p class="description"></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h2>Lazyload</h2></th></tr>
+					<tr><th class="subtitle" colspan="2"><h2>Lazyload</h2></th></tr>
 					<tr>
 						<th><label><?php _e('是否启用 Lazyload', 'argon');?></label></th>
 						<td>
@@ -1105,7 +1105,7 @@ function themeoptions_page(){
 							<p class="description"><?php _e('在图片被加载之前显示的加载效果', 'argon');?> , <a target="_blank" href="<?php bloginfo('template_url'); ?>/assets/vendor/svg-loaders"><?php _e('预览所有效果', 'argon');?></a></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h2><?php _e('图片放大浏览', 'argon');?></h2></th></tr>
+					<tr><th class="subtitle" colspan="2"><h2><?php _e('图片放大浏览', 'argon');?></h2></th></tr>
 					<tr>
 						<th><label><?php _e('是否启用图片放大浏览 (Fancybox)', 'argon');?></label></th>
 						<td>
@@ -1164,7 +1164,7 @@ function themeoptions_page(){
 							<p class="description"><?php _e('图片相对于页面的最大缩放比例 (0 ~ 1 的小数)', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h2>Pangu.js</h2></th></tr>
+					<tr><th class="subtitle" colspan="2"><h2>Pangu.js</h2></th></tr>
 					<tr>
 						<th><label><?php _e('启用 Pangu.js (自动在中英文之间添加空格)', 'argon');?></label></th>
 						<td>
@@ -1182,7 +1182,7 @@ function themeoptions_page(){
 							<p class="description"><?php _e('开启后，会自动在中文和英文之间添加空格', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h2><?php _e('脚本', 'argon');?></h2></th></tr>
+					<tr><th class="subtitle" colspan="2"><h2><?php _e('脚本', 'argon');?></h2></th></tr>
 					<tr>
 						<th><label><strong style="color:#ff0000;"><?php _e('注意', 'argon');?></strong></label></th>
 						<td>
@@ -1211,7 +1211,7 @@ window.pjaxLoaded = function(){
 							<p class="description"><?php _e('HTML , 支持 script 等标签', 'argon');?><br/><?php _e('插入到 body 之后', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h2><?php _e('动画', 'argon');?></h2></th></tr>
+					<tr><th class="subtitle" colspan="2"><h2><?php _e('动画', 'argon');?></h2></th></tr>
 					<tr>
 						<th><label><?php _e('是否启用平滑滚动', 'argon');?></label></th>
 						<td>
@@ -1248,8 +1248,8 @@ window.pjaxLoaded = function(){
 							<p class="description"><?php _e('Pjax 替换页面内容后会平滑滚动到页面顶部，如果你不喜欢，可以禁用这个选项', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h2><?php _e('评论', 'argon');?></h2></th></tr>
-					<tr><th class="subtitle"><h3><?php _e('评论分页', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h2><?php _e('评论', 'argon');?></h2></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('评论分页', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('评论分页方式', 'argon');?></label></th>
 						<td>
@@ -1288,7 +1288,7 @@ window.pjaxLoaded = function(){
 							</p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h3><?php _e('发送评论', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('发送评论', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('评论表情面板', 'argon');?></label></th>
 						<td>
@@ -1394,7 +1394,7 @@ window.pjaxLoaded = function(){
 							<p class="description"><?php _e('开启后，评论者可以使用 QQ 号代替邮箱输入，头像会根据评论者的 QQ 号获取。', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h3><?php _e('评论区', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('评论区', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('评论头像垂直位置', 'argon');?></label></th>
 						<td>
@@ -1495,8 +1495,8 @@ window.pjaxLoaded = function(){
 							<p class="description"><?php _e('在评论者没有设置 Gravatar 时自动生成文字头像，头像颜色由邮箱哈希计算。生成时会在 Console 中抛出 404 错误，但没有影响。', 'argon');?></p>
 						</td>
 					</tr>
-					<tr><th class="subtitle"><h2><?php _e('搜索', 'argon');?></h2></th></tr>
-					<tr><th class="subtitle"><h3><?php _e('搜索过滤器', 'argon');?></h3></th></tr>
+					<tr><th class="subtitle" colspan="2"><h2><?php _e('搜索', 'argon');?></h2></th></tr>
+					<tr><th class="subtitle" colspan="2"><h3><?php _e('搜索过滤器', 'argon');?></h3></th></tr>
 					<tr>
 						<th><label><?php _e('启用过滤器', 'argon');?></label></th>
 						<td>	
@@ -1617,7 +1617,7 @@ window.pjaxLoaded = function(){
 							});
 						</script>
 					</tr>
-					<tr><th class="subtitle"><h2><?php _e('杂项', 'argon');?></h2></th></tr>
+					<tr><th class="subtitle" colspan="2"><h2><?php _e('杂项', 'argon');?></h2></th></tr>
 					<tr>
 						<th><label><?php _e('是否启用 Pjax', 'argon');?></label></th>
 						<td>

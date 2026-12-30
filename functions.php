@@ -49,16 +49,25 @@ function mrcxy_update_theme_option($key, $value, $autoload = null) {
 	return update_option($mrcxy_key, $value, $autoload);
 }
 
-// 修改 CSP 以允许 vendor 库使用 eval (highlight.js, argon_js_merged.js 等需要)
-// 方法1: 通过响应头
+// Keep the CSP explicit for cached and uncached pages. Emoji fallback is disabled,
+// so workers are restricted to same-origin scripts instead of allowing blob: URLs.
 function argon_modify_csp_header() {
-	header("Content-Security-Policy: script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; connect-src 'self' https:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; upgrade-insecure-requests;");
+	header("Content-Security-Policy: script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; connect-src 'self' https:; worker-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; upgrade-insecure-requests;");
 }
 add_action('send_headers', 'argon_modify_csp_header', 1);
 
-// 方法2: 通过 meta 标签（作为后备）
+// WP's emoji detector creates a blob worker, which is unnecessary on supported browsers.
+remove_action('wp_head', 'print_emoji_detection_script', 7);
+remove_action('wp_print_styles', 'print_emoji_styles');
+remove_action('admin_print_scripts', 'print_emoji_detection_script');
+remove_action('admin_print_styles', 'print_emoji_styles');
+remove_filter('the_content_feed', 'wp_staticize_emoji');
+remove_filter('comment_text_rss', 'wp_staticize_emoji');
+remove_filter('wp_mail', 'wp_staticize_emoji_for_email');
+
+// Meta CSP remains a fallback for cached pages that bypass WordPress send_headers.
 function argon_add_csp_meta() {
-	echo '<meta http-equiv="Content-Security-Policy" content="script-src \'self\' \'unsafe-inline\' \'unsafe-eval\' https:; style-src \'self\' \'unsafe-inline\' https:; img-src \'self\' data: https:; font-src \'self\' data: https:; connect-src \'self\' https:; object-src \'none\'; base-uri \'self\'; frame-ancestors \'self\'; upgrade-insecure-requests;">' . "\n";
+	echo '<meta http-equiv="Content-Security-Policy" content="script-src \'self\' \'unsafe-inline\' \'unsafe-eval\' https:; style-src \'self\' \'unsafe-inline\' https:; img-src \'self\' data: https:; font-src \'self\' data: https:; connect-src \'self\' https:; worker-src \'self\'; object-src \'none\'; base-uri \'self\'; frame-ancestors \'self\'; upgrade-insecure-requests;">' . "\n";
 }
 add_action('wp_head', 'argon_add_csp_meta', 1);
 
@@ -406,7 +415,11 @@ function session_init(){
 		session_start();
 	}
 }
-session_init();
+function argon_ensure_comment_session(){
+	if (!session_id()){
+		session_start();
+	}
+}
 //add_action('init', 'session_init');
 //页面 Description Meta
 function get_seo_description(){
@@ -771,7 +784,7 @@ function check_email_address($email){
 }
 //检验评论 Token 和用户 Token 是否一致
 function check_comment_token($id){
-	if (strlen($_COOKIE['argon_user_token']) != 32){
+	if (!is_string($_COOKIE['argon_user_token'] ?? null) || strlen($_COOKIE['argon_user_token']) != 32){
 		return false;
 	}
 	if ($_COOKIE['argon_user_token'] != get_comment_meta($id, "user_token", true)){
@@ -1177,6 +1190,7 @@ function comment_author_link_filter($html){
 add_filter('get_comment_author_link', 'comment_author_link_filter');
 //评论验证码生成 & 验证
 function get_comment_captcha_seed($refresh = false){
+	argon_ensure_comment_session();
 	if (isset($_SESSION['captchaSeed']) && !$refresh){
 		$res = $_SESSION['captchaSeed'];
 		if (empty($_POST)){
@@ -1189,7 +1203,6 @@ function get_comment_captcha_seed($refresh = false){
 	session_write_close();
 	return $captchaSeed;
 }
-get_comment_captcha_seed();
 class captcha_calculation{ //数字验证码
 	var $captchaSeed;
 	function __construct($seed) {
@@ -1974,7 +1987,7 @@ function argon_lazyload($content){
 	$lazyload_loading_style = "lazyload-style-" . $lazyload_loading_style;
 
 	if(!is_feed() && !is_robots() && !is_home()){
-		$content = preg_replace('/<img(.*?)src=[\'"](.*?)[\'"](.*?)((\/>)|(<\/img>))/i',"<img class=\"lazyload " . $lazyload_loading_style . "\" src=\"data:image/svg+xml;base64,PCEtLUFyZ29uTG9hZGluZy0tPgo8c3ZnIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgc3Ryb2tlPSIjZmZmZmZmMDAiPjxnPjwvZz4KPC9zdmc+\" \$1data-original=\"\$2\" src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsQAAA7EAZUrDhsAAAANSURBVBhXYzh8+PB/AAffA0nNPuCLAAAAAElFTkSuQmCC\"\$3$4" , $content);
+		$content = preg_replace('/<img(?![^>]*data-mrcxy-cover)(.*?)src=[\'"](.*?)[\'"](.*?)((\/>)|(<\/img>))/i',"<img class=\"lazyload " . $lazyload_loading_style . "\" src=\"data:image/svg+xml;base64,PCEtLUFyZ29uTG9hZGluZy0tPgo8c3ZnIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgc3Ryb2tlPSIjZmZmZmZmMDAiPjxnPjwvZz4KPC9zdmc+\" \$1data-original=\"\$2\" src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsQAAA7EAZUrDhsAAAANSURBVBhXYzh8+PB/AAffA0nNPuCLAAAAAElFTkSuQmCC\"\$3$4" , $content);
 		$content = preg_replace('/<img(.*?)data-full-url=[\'"]([^\'"]+)[\'"](.*)>/i',"<img$1data-full-url=\"$2\" data-original=\"$2\"$3>" , $content);
 		$content = preg_replace('/<img(.*?)srcset=[\'"](.*?)[\'"](.*?)>/i',"<img$1$3>" , $content);
 	}
@@ -3189,7 +3202,20 @@ function themeoptions_admin_menu(){
 	add_menu_page(__("Clarke Theme", 'argon'), __("Clarke Theme", 'argon'), 'edit_theme_options', basename(__FILE__), 'themeoptions_page');
 }
 include_once(get_template_directory() . '/settings.php');
+require_once get_template_directory() . '/inc/github-update.php';
 	
+
+// Clarke Theme settings page assets (admin.php?page=functions.php).
+function mrcxy_theme_settings_admin_assets($hook) {
+	if ('toplevel_page_functions.php' !== $hook) {
+		return;
+	}
+	$version = isset($GLOBALS['theme_version']) ? $GLOBALS['theme_version'] : wp_get_theme()->get('Version');
+	wp_enqueue_style('clarke-theme-settings', get_template_directory_uri() . '/assets/css/admin-settings.css', array(), $version);
+	wp_enqueue_script('clarke-theme-settings', get_template_directory_uri() . '/assets/js/admin-settings.js', array(), $version, true);
+}
+add_action('admin_enqueue_scripts', 'mrcxy_theme_settings_admin_assets');
+
 /*主题菜单*/
 add_action('init', 'init_nav_menus');
 function init_nav_menus(){

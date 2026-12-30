@@ -162,8 +162,141 @@
 	}
 	@font-face {
 		font-family: "btfFont";
-		src: url("https://static.mrcxy.com/wp-content/themes/argon/fonts/13.woff2") format("woff2");
+		src: url("<?php echo esc_url( set_url_scheme( get_template_directory_uri(), 'https' ) . '/fonts/13-part-6530a2e21817.woff2' ); ?>") format("woff2");
 		font-display: swap;
+		unicode-range: U+4E00-51FF;
+	}
+	@font-face {
+		font-family: "btfFont";
+		src: url("<?php echo esc_url( set_url_scheme( get_template_directory_uri(), 'https' ) . '/fonts/13-part-b40e7d5eb36c.woff2' ); ?>") format("woff2");
+		font-display: swap;
+		unicode-range: U+5200-55FF;
+	}
+	@font-face {
+		font-family: "btfFont";
+		src: url("<?php echo esc_url( set_url_scheme( get_template_directory_uri(), 'https' ) . '/fonts/13-part-d833d63b2f03.woff2' ); ?>") format("woff2");
+		font-display: swap;
+		unicode-range: U+5600-59FF;
+	}
+	@font-face {
+		font-family: "btfFont";
+		src: url("<?php echo esc_url( set_url_scheme( get_template_directory_uri(), 'https' ) . '/fonts/13-part-760db640a6dc.woff2' ); ?>") format("woff2");
+		font-display: swap;
+		unicode-range: U+5A00-5DFF;
+	}
+	@font-face {
+		font-family: "btfFont";
+		src: url("<?php echo esc_url( set_url_scheme( get_template_directory_uri(), 'https' ) . '/fonts/13-part-e068e8d2e07a.woff2' ); ?>") format("woff2");
+		font-display: swap;
+		unicode-range: U+5E00-61FF;
+	}
+	@font-face {
+		font-family: "btfFont";
+		src: url("<?php echo esc_url( set_url_scheme( get_template_directory_uri(), 'https' ) . '/fonts/13-part-ad61249e1af4.woff2' ); ?>") format("woff2");
+		font-display: swap;
+		unicode-range: U+6200-65FF;
+	}
+	@font-face {
+		font-family: "btfFont";
+		src: url("<?php echo esc_url( set_url_scheme( get_template_directory_uri(), 'https' ) . '/fonts/13-part-702494687db7.woff2' ); ?>") format("woff2");
+		font-display: swap;
+		unicode-range: U+6600-69FF;
+	}
+	@font-face {
+		font-family: "btfFont";
+		src: url("<?php echo esc_url( set_url_scheme( get_template_directory_uri(), 'https' ) . '/fonts/13-part-88acf778ef85.woff2' ); ?>") format("woff2");
+		font-display: swap;
+		unicode-range: U+6A00-6DFF;
+	}
+	@font-face {
+		font-family: "btfFont";
+		src: url("<?php echo esc_url( set_url_scheme( get_template_directory_uri(), 'https' ) . '/fonts/13-part-0f322192a631.woff2' ); ?>") format("woff2");
+		font-display: swap;
+		unicode-range: U+6E00-71FF;
+	}
+	@font-face {
+		font-family: "btfFont";
+		src: url("<?php echo esc_url( set_url_scheme( get_template_directory_uri(), 'https' ) . '/fonts/13-part-a7b3205c876f.woff2' ); ?>") format("woff2");
+		font-display: swap;
+		unicode-range: U+7200-75FF;
+	}
+	@font-face {
+		font-family: "btfFont";
+		src: url("<?php echo esc_url( set_url_scheme( get_template_directory_uri(), 'https' ) . '/fonts/13-part-a188089b12c1.woff2' ); ?>") format("woff2");
+		font-display: swap;
+		unicode-range: U+7600-79FF;
+	}
+	@font-face {
+		font-family: "btfFont";
+		src: url("<?php echo esc_url( set_url_scheme( get_template_directory_uri(), 'https' ) . '/fonts/13-part-a34632a249a6.woff2' ); ?>") format("woff2");
+		font-display: swap;
+		unicode-range: U+7A00-7DFF;
+	}
+	@font-face {
+		font-family: "btfFont";
+		src: url("<?php echo esc_url( set_url_scheme( get_template_directory_uri(), 'https' ) . '/fonts/13-part-320f9b622062.woff2' ); ?>") format("woff2");
+		font-display: swap;
+		unicode-range: U+7E00-81FF;
+	}
+	@font-face {
+		font-family: "btfFont";
+		src: url("<?php echo esc_url( set_url_scheme( get_template_directory_uri(), 'https' ) . '/fonts/13-part-f4a29af72412.woff2' ); ?>") format("woff2");
+		font-display: swap;
+		unicode-range: U+8200-85FF;
+	}
+	@font-face {
+		font-family: "btfFont";
+		src: url("<?php echo esc_url( set_url_scheme( get_template_directory_uri(), 'https' ) . '/fonts/13-part-f36ae89c17f4.woff2' ); ?>") format("woff2");
+		font-display: swap;
+		unicode-range: U+8600-89FF;
+	}
+	@font-face {
+		font-family: "btfFont";
+		src: url("<?php echo esc_url( set_url_scheme( get_template_directory_uri(), 'https' ) . '/fonts/13-part-76e7951358fb.woff2' ); ?>") format("woff2");
+		font-display: swap;
+		unicode-range: U+8A00-8DFF;
+	}
+	@font-face {
+		font-family: "btfFont";
+		src: url("<?php echo esc_url( set_url_scheme( get_template_directory_uri(), 'https' ) . '/fonts/13-part-372c520948c2.woff2' ); ?>") format("woff2");
+		font-display: swap;
+		unicode-range: U+8E00-91FF;
+	}
+	@font-face {
+		font-family: "btfFont";
+		src: url("<?php echo esc_url( set_url_scheme( get_template_directory_uri(), 'https' ) . '/fonts/13-part-ba936eef4790.woff2' ); ?>") format("woff2");
+		font-display: swap;
+		unicode-range: U+9200-95FF;
+	}
+	@font-face {
+		font-family: "btfFont";
+		src: url("<?php echo esc_url( set_url_scheme( get_template_directory_uri(), 'https' ) . '/fonts/13-part-c3dcf5e83d14.woff2' ); ?>") format("woff2");
+		font-display: swap;
+		unicode-range: U+9600-99FF;
+	}
+	@font-face {
+		font-family: "btfFont";
+		src: url("<?php echo esc_url( set_url_scheme( get_template_directory_uri(), 'https' ) . '/fonts/13-part-a88a0e28cb4c.woff2' ); ?>") format("woff2");
+		font-display: swap;
+		unicode-range: U+9A00-9DFF;
+	}
+	@font-face {
+		font-family: "btfFont";
+		src: url("<?php echo esc_url( set_url_scheme( get_template_directory_uri(), 'https' ) . '/fonts/13-part-8c9e7f620642.woff2' ); ?>") format("woff2");
+		font-display: swap;
+		unicode-range: U+9E00-9FFF;
+	}
+	@font-face {
+		font-family: "btfFont";
+		src: url("<?php echo esc_url( set_url_scheme( get_template_directory_uri(), 'https' ) . '/fonts/13-part-f37cbf506d92.woff2' ); ?>") format("woff2");
+		font-display: swap;
+		unicode-range: U+0,U+2,U+D,U+20-7E,U+A1-101,U+112-113,U+11A-11B,U+12A-12B,U+131,U+14C-14D,U+152-153,U+160-161,U+16A-16B,U+178,U+17D-17E,U+192,U+1CD-1DC,U+2C6-2C7,U+2C9-2CB,U+2DA,U+2DC,U+3BC,U+2013-2014,U+2018-201A,U+201C-201E,U+2020-2022,U+2025-2026,U+2030,U+2039-203A,U+2044,U+20AC,U+2103,U+2109,U+2116,U+2121-2122,U+2160-216B,U+2170-2179,U+2190-2193,U+2196-2199,U+2212,U+221A,U+221E,U+2248,U+2260,U+2460-2469,U+2474-249B,U+2500-254B,U+2550-2573,U+2581-258F,U+2593-2595,U+25A0-25A1,U+25B2-25B3,U+25BC-25BD,U+25C6-25C7,U+25CB,U+25CE-25CF,U+25E2-25E5,U+2605-2606,U+2609,U+2640,U+2642,U+2FF0-2FFB,U+3000-3002,U+3005,U+3008-3017,U+3220-3229,U+3231,U+32A3,U+338E-338F,U+339C-339E,U+33A1,U+33C4,U+33CE,U+33D1-33D2,U+33D5,U+E78D-E796,U+FB02,U+FE10-FE19,U+FE30-FE31,U+FE33-FE44,U+FE49-FE52,U+FE54-FE57,U+FE59-FE66,U+FE68-FE6B,U+FF01-FF5E,U+FFE0-FFE5;
+	}
+	@font-face {
+		font-family: "btfFont";
+		src: url("<?php echo esc_url( set_url_scheme( get_template_directory_uri(), 'https' ) . '/fonts/13-extra-ed614d67dd49.woff2' ); ?>") format("woff2");
+		font-display: swap;
+		unicode-range: U+D,U+BB,U+4E01,U+4E03,U+4E1C,U+4E32,U+4E34,U+4E4E,U+4E5D,U+4E89,U+4EAE,U+4ED8,U+4F01,U+4F1F,U+4F6C,U+4FC3,U+501F,U+503E,U+5065,U+514B,U+519B-519C,U+51B7,U+51FD,U+5237,U+524A,U+5269,U+52B1,U+5339,U+534E,U+5356,U+5361,U+536B,U+5374,U+538B,U+53CC,U+53D9,U+552E,U+558A,U+5708,U+574F,U+5784,U+57CE,U+5851,U+5951,U+5956,U+5986,U+5996,U+5999,U+5A01,U+5AC1,U+5B88,U+5B97,U+5BBD,U+5C40,U+5D29,U+5DE8,U+5E02,U+5E97,U+5E9C,U+5EB7,U+5F2F,U+5F31,U+5F80-5F81,U+60AC,U+60D5,U+60E0,U+613F,U+6218,U+623F,U+6284,U+6298,U+62A2,U+62BC,U+62CD,U+62E5,U+63D2,U+642C,U+6458,U+6491,U+653B,U+653F,U+655B,U+65E7,U+6635,U+66B4,U+66FE,U+6750,U+6808,U+68AF,U+695A,U+69DB,U+6A59,U+6B3A,U+6B66,U+6B8B,U+6B96,U+6BD2,U+6C14,U+6C7D,U+6CAB,U+6CB3,U+6CBB,U+6CE1,U+6DA8,U+6DB5,U+6DE1,U+6E21,U+6ED1,U+6EE5,U+6FC0,U+70AB,U+70E7,U+70ED,U+7236,U+73BB,U+7483,U+751A,U+76D1,U+76D7,U+76EF,U+76FE,U+77DB,U+7834,U+78B0,U+79D8,U+79DF,U+7A0D,U+7A83-7A84,U+7AD6,U+7ADE,U+7CD5,U+7CDF,U+7D2B,U+7EA2,U+7EA6,U+7EB3,U+7EC7,U+7ED5,U+7EEA,U+7EFF,U+7F13,U+7F6A,U+7F8E,U+80AF,U+80B2,U+8106,U+822A,U+827A,U+82AF,U+836F,U+84B8,U+84DD,U+853D,U+8857,U+888B,U+897F,U+8B66,U+8BA8,U+8BB2,U+8C08,U+8D22,U+8D35,U+8D54,U+8D5E,U+8D76,U+8D8B,U+8DCC,U+8DD1,U+8F85,U+8FC1,U+8FDD-8FDE,U+9006,U+9014,U+91D1,U+94C1,U+9732,U+9759,U+987E,U+997C,U+998F,U+9A97,U+9B54,U+9EC4;
 	}
 	html body,
 	html body .navbar-nav .nav-link,

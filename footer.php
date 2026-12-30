@@ -536,5 +536,4 @@ jQuery(document).ready(function($) {
 </body>
 
 <?php echo mrcxy_get_theme_option('custom_html_foot'); ?>
-<script defer src="https://umami.mrcxy.com/script.js" data-website-id="b50e06fb-3295-4c0e-b127-5d47f3e4e26a"></script>
 </html>

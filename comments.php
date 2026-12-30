@@ -13,7 +13,7 @@
 			</h2>
 			<ol class="comment-list">
 				<?php
-					mrcxy_get_theme_option('comment_pagination_type', "feed") == "feed" ?
+					mrcxy_get_theme_option('comment_pagination_type', "feed") == "feed" ? 
 					wp_list_comments(
 						array(
 							'type'      => 'comment',
@@ -139,11 +139,12 @@
 				</div>
 				<div class="<?php echo $col3_class;?>">
 					<div class="form-group">
-						<div class="input-group input-group-alternative mb-4 post-comment-captcha-container" captcha="<?php echo get_comment_captcha(get_comment_captcha_seed());?>">
+						<?php $argon_comment_captcha_enabled = (get_option('argon_comment_need_captcha') != 'false'); ?>
+						<div class="input-group input-group-alternative mb-4 post-comment-captcha-container" captcha="<?php echo $argon_comment_captcha_enabled ? get_comment_captcha(get_comment_captcha_seed()) : ''; ?>">
 							<div class="input-group-prepend">
 								<span class="input-group-text"><i class="fa fa-key"></i></span>
 							</div>
-							<input id="post_comment_captcha" class="form-control" placeholder="<?php _e('验证码', 'argon');?>" type="text" <?php if (current_user_can('level_7')) {echo('value="' . get_comment_captcha_answer(get_comment_captcha_seed()) . '" disabled');}?>>
+							<input id="post_comment_captcha" class="form-control" placeholder="<?php _e('验证码', 'argon');?>" type="text" <?php if ($argon_comment_captcha_enabled && current_user_can('level_7')) {echo('value="' . get_comment_captcha_answer(get_comment_captcha_seed()) . '" disabled');}?>>
 							<style>
 								.post-comment-captcha-container:before{
 									content: attr(captcha);
@@ -228,7 +229,7 @@
 					<?php } ?>
 				</div>
 			</div>
-			<input id="post_comment_captcha_seed" value="<?php echo $commentCaptchaSeed;?>" style="display: none;"></input>
+			<input id="post_comment_captcha_seed" value="<?php echo esc_attr($commentCaptchaSeed ?? '');?>" style="display: none;"></input>
 			<input id="post_comment_post_id" value="<?php echo get_the_ID();?>" style="display: none;"></input>
 		</form>
 	</div>

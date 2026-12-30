@@ -17,7 +17,7 @@
 				<span class="leftbar-banner-title text-white"><?php echo mrcxy_get_theme_option('sidebar_banner_title') == '' ? bloginfo('name') : mrcxy_get_theme_option('sidebar_banner_title'); ?></span>
 
 				<?php 
-					$sidebar_subtitle = mrcxy_get_theme_option('sidebar_banner_subtitle');
+					$sidebar_subtitle = mrcxy_get_theme_option('sidebar_banner_subtitle'); 
 					if ($sidebar_subtitle == "--hitokoto--"){
 						$sidebar_subtitle = "<span class='hitokoto'></span>";
 					}
