@@ -3199,7 +3199,7 @@ function argon_tinymce_add_plugin($plugins){
 //主题选项页面
 function themeoptions_admin_menu(){
 	/*后台管理面板侧栏添加选项*/
-	add_menu_page(__("Clarke Theme", 'argon'), __("Clarke Theme", 'argon'), 'edit_theme_options', basename(__FILE__), 'themeoptions_page');
+	$GLOBALS['mrcxy_theme_options_hook'] = add_menu_page(__("Clarke Theme", 'argon'), __("Clarke Theme", 'argon'), 'edit_theme_options', basename(__FILE__), 'themeoptions_page');
 }
 include_once(get_template_directory() . '/settings.php');
 require_once get_template_directory() . '/inc/github-update.php';
@@ -3207,7 +3207,8 @@ require_once get_template_directory() . '/inc/github-update.php';
 
 // Clarke Theme settings page assets (admin.php?page=functions.php).
 function mrcxy_theme_settings_admin_assets($hook) {
-	if ('toplevel_page_functions.php' !== $hook) {
+	$settings_hook = isset($GLOBALS['mrcxy_theme_options_hook']) ? $GLOBALS['mrcxy_theme_options_hook'] : '';
+	if ('' === $settings_hook || $hook !== $settings_hook) {
 		return;
 	}
 	$version = isset($GLOBALS['theme_version']) ? $GLOBALS['theme_version'] : wp_get_theme()->get('Version');
