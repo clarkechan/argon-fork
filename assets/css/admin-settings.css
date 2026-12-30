@@ -209,6 +209,35 @@ body .clarke-settings .themecolor-preview-box.is-selected .themecolor-name {
 	color: #1d2327;
 }
 
+body .clarke-settings .clarke-update-source {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+}
+
+body .clarke-settings .clarke-update-source .description {
+	flex-basis: 100%;
+	margin: 0;
+}
+
+body .clarke-settings .clarke-update-source a {
+	text-decoration: none;
+}
+
+body .clarke-settings .clarke-update-source-badge {
+	display: inline-flex;
+	align-items: center;
+	min-height: 28px;
+	padding: 3px 10px;
+	border: 1px solid rgba(34, 113, 177, 0.18);
+	border-radius: 999px;
+	background: rgba(34, 113, 177, 0.07);
+	color: var(--themecolor, #2271b1);
+	font-size: 12px;
+	font-weight: 600;
+}
+
 /* Sticky save bar. */
 body .clarke-settings #main_form > p.submit {
 	position: sticky;

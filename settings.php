@@ -1775,11 +1775,11 @@ window.pjaxLoaded = function(){
 					<tr>
 						<th><label><?php _e('检测更新源', 'argon');?></label></th>
 						<td>
-							<select name="argon_update_source">
-								<?php $argon_update_source = mrcxy_get_theme_option('update_source'); ?>
-								<option value="stop" selected><?php _e('关闭上游更新检查', 'argon');?></option>
-							</select>
-							<p class="description">Clarke Theme is maintained independently; upstream Argon update checks are disabled.</p>
+							<div class="clarke-update-source">
+								<strong class="clarke-update-source-badge">GitHub Releases</strong>
+								<p class="description">Clarke Theme 通过 GitHub Releases 检查并安装更新；关闭的是 Argon 上游更新检查，不影响主题自己的更新。</p>
+								<a href="https://github.com/clarkechan/argon-fork/releases" target="_blank" rel="noopener noreferrer">查看发布版本</a>
+							</div>
 						</td>
 					</tr>
 					<tr>

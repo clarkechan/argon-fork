@@ -12,6 +12,7 @@
 - **搜索**：`Ctrl + K` / `Ctrl + F` 呼出搜索面板
 - **主题设置页**：后台「Clarke Theme」菜单可配置主题色、卡片圆角与阴影、布局、夜间模式、页头页尾内容等
 - **GitHub 更新**：通过 GitHub Releases 检查新版本，并接入 WordPress 主题自动更新
+  - 后台「检测更新源」显示为 GitHub Releases；“关闭上游更新检查”仅指 Argon 原始上游，不会关闭 Clarke Theme 的 GitHub 更新
 
 ## 环境要求
 
